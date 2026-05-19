@@ -1,0 +1,127 @@
+[
+  {
+    "query": "Find founders in San Francisco",
+    "results": [
+      {
+        "actor_id": "linkedin:mikepatel-founder",
+        "score": 0.7175
+      },
+      {
+        "actor_id": "linkedin:sarahchen-sf",
+        "score": 0.7159
+      },
+      {
+        "actor_id": "linkedin:jessicawong-sf",
+        "score": 0.7097
+      },
+      {
+        "actor_id": "linkedin:dwane",
+        "score": 0.6985
+      },
+      {
+        "actor_id": "linkedin:anchitjaincfa",
+        "score": 0.6878
+      }
+    ]
+  },
+  {
+    "query": "Show me people who worked at Google",
+    "results": [
+      {
+        "actor_id": "linkedin:emilyrodriguez-ux",
+        "score": 0.7421
+      },
+      {
+        "actor_id": "linkedin:pradyumn-sinha-1772b53a",
+        "score": 0.7367
+      },
+      {
+        "actor_id": "linkedin:ishitva",
+        "score": 0.7305
+      },
+      {
+        "actor_id": "linkedin:rajkumar-ml",
+        "score": 0.7252
+      },
+      {
+        "actor_id": "linkedin:parullmaathur",
+        "score": 0.7187
+      }
+    ]
+  },
+  {
+    "query": "Marketing experts in fintech",
+    "results": [
+      {
+        "actor_id": "linkedin:priyashah-fintechmarketing",
+        "score": 0.789
+      },
+      {
+        "actor_id": "linkedin:davidthompson-fintech",
+        "score": 0.786
+      },
+      {
+        "actor_id": "linkedin:alexchen-b2bfintech",
+        "score": 0.754
+      },
+      {
+        "actor_id": "linkedin:sipraroy",
+        "score": 0.7312
+      },
+      {
+        "actor_id": "linkedin:fasna-feroz-363a3219b",
+        "score": 0.7165
+      }
+    ]
+  },
+  {
+    "query": "someone from blr good with ml",
+    "results": [
+      {
+        "actor_id": "linkedin:arjunmenon-ml-blr",
+        "score": 0.812
+      },
+      {
+        "actor_id": "linkedin:mehersaipreetam",
+        "score": 0.8117
+      },
+      {
+        "actor_id": "linkedin:karthikraja-mleng",
+        "score": 0.7948
+      },
+      {
+        "actor_id": "linkedin:priyankaverma-mlops",
+        "score": 0.7855
+      },
+      {
+        "actor_id": "linkedin:enrique-ferrao",
+        "score": 0.7693
+      }
+    ]
+  },
+  {
+    "query": "someone who can mentor me for my startup for vison stuff",
+    "results": [
+      {
+        "actor_id": "linkedin:robertjohnson-cvmentor",
+        "score": 0.808
+      },
+      {
+        "actor_id": "linkedin:linachen-visionai",
+        "score": 0.7972
+      },
+      {
+        "actor_id": "linkedin:startupwithomkar",
+        "score": 0.7474
+      },
+      {
+        "actor_id": "linkedin:rahulluminar",
+        "score": 0.7341
+      },
+      {
+        "actor_id": "linkedin:anchitjaincfa",
+        "score": 0.7224
+      }
+    ]
+  }
+]

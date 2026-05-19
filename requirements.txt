@@ -1,0 +1,3 @@
+# No third-party Python packages are required.
+# Runtime uses the Python standard library plus the OpenRouter HTTP API.
+# Tests run with `python3 -m unittest discover -s tests`.
