@@ -59,7 +59,7 @@ class OpenRouterClient:
         dimensions: int | None = None,
         input_type: str | None = None,
     ) -> list[list[float]]:
-        payload: dict[str, Any] = {"input": input_texts if len(input_texts) > 1 else input_texts[0]}
+        payload: dict[str, Any] = {"input": input_texts}
         payload["model"] = model or self.config.embedding_model
         if dimensions is not None:
             payload["dimensions"] = dimensions

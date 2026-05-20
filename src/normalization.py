@@ -1,10 +1,13 @@
 from __future__ import annotations
 
 from collections.abc import Iterable
+from typing import Literal
 
 from .models import ActorDocument
 from .text_utils import contains_phrase, normalize_text, tokenize, unique_preserving_order
 
+
+SearchRepresentation = Literal["profile", "full"]
 
 FINTECH_COMPANIES = {
     "affirm",
@@ -92,7 +95,7 @@ def derive_tags(text: str, work_companies: Iterable[str], current_title: str) ->
     return frozenset(tags)
 
 
-def build_actor_document(raw_actor: dict, index: int = 0) -> ActorDocument:
+def build_actor_document(raw_actor: dict, index: int = 0, representation: SearchRepresentation = "full") -> ActorDocument:
     profile = raw_actor.get("profile") or {}
     professional = raw_actor.get("professional") or {}
     current = professional.get("current_position") or {}
@@ -126,11 +129,14 @@ def build_actor_document(raw_actor: dict, index: int = 0) -> ActorDocument:
         for item in education_items
     )
 
-    base_parts = [
+    profile_parts = [
         name,
         headline,
         bio,
         location,
+    ]
+    full_parts = [
+        *profile_parts,
         current_title,
         current_company,
         " ".join(work_companies),
@@ -139,9 +145,9 @@ def build_actor_document(raw_actor: dict, index: int = 0) -> ActorDocument:
         " ".join(work_locations),
         " ".join(education),
     ]
-    base_text = " ".join(part for part in base_parts if part)
-    tags = derive_tags(base_text, work_companies, current_title)
-    search_text = " ".join([base_text, " ".join(sorted(tags))])
+    full_text = " ".join(part for part in full_parts if part)
+    tags = derive_tags(full_text, work_companies, current_title)
+    search_text = build_search_text(profile_parts, full_parts, tags, representation)
 
     return ActorDocument(
         actor_id=derive_actor_id(raw_actor, index),
@@ -159,3 +165,16 @@ def build_actor_document(raw_actor: dict, index: int = 0) -> ActorDocument:
         search_text=search_text,
     )
 
+
+def build_search_text(
+    profile_parts: Iterable[object],
+    full_parts: Iterable[object],
+    tags: Iterable[str],
+    representation: SearchRepresentation,
+) -> str:
+    if representation == "profile":
+        return " ".join(str(part) for part in profile_parts if part)
+    if representation == "full":
+        full_text = " ".join(str(part) for part in full_parts if part)
+        return " ".join([full_text, " ".join(sorted(tags))]).strip()
+    raise ValueError(f"Unsupported search representation: {representation}")

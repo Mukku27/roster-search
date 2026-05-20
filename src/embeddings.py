@@ -5,7 +5,7 @@ import hashlib
 from pathlib import Path
 from typing import Protocol
 
-from .openrouter import OpenRouterClient
+from .openrouter import OpenRouterClient, OpenRouterError
 
 
 class Embedder(Protocol):
@@ -24,7 +24,9 @@ class OpenRouterEmbedder:
     def encode(self, texts: list[str]) -> list[list[float]]:
         if not texts:
             return []
-        return self.client.embeddings(texts, model=self.model_name, input_type="search_document")
+        vectors = self.client.embeddings(texts, model=self.model_name, input_type="search_document")
+        validate_embedding_count(texts, vectors, self.model_name)
+        return vectors
 
 
 def get_embedder() -> Embedder:
@@ -42,8 +44,18 @@ def load_or_create_embeddings(texts: list[str], embedder: Embedder, cache_dir: s
     path = cache_path / f"{cache_key(texts, embedder.name)}.json"
     if path.exists():
         with path.open(encoding="utf-8") as handle:
-            return json.load(handle)
+            vectors = json.load(handle)
+        if len(vectors) == len(texts):
+            return vectors
+        path.unlink()
     vectors = embedder.encode(texts)
     with path.open("w", encoding="utf-8") as handle:
         json.dump(vectors, handle)
     return vectors
+
+
+def validate_embedding_count(texts: list[str], vectors: list[list[float]], model_name: str) -> None:
+    if len(vectors) != len(texts):
+        raise OpenRouterError(
+            f"Embedding model {model_name} returned {len(vectors)} vectors for {len(texts)} input texts."
+        )

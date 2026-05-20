@@ -4,18 +4,23 @@ import json
 import math
 import re
 from dataclasses import dataclass
+from typing import Literal
 
 from .embeddings import Embedder, get_embedder, load_or_create_embeddings
 from .models import ActorDocument, ParsedQuery, RankedResult
 from .openrouter import OpenRouterClient, OpenRouterError
 from .query_parser import parse_query
-from .text_utils import normalize_text, tokenize
+from .text_utils import min_max_normalize, normalize_text, tokenize
+
+
+SimilarityMetric = Literal["cosine", "dot_product"]
 
 
 @dataclass(frozen=True)
 class RetrievalCandidate:
     actor: ActorDocument
     semantic_score: float
+    shortlist_score: float
     summary: str
 
 
@@ -27,6 +32,9 @@ class HybridRetriever:
     client: OpenRouterClient
     retrieval_model: str
     candidate_pool_size: int = 12
+    use_signal_boosts: bool = True
+    use_reranker: bool = True
+    similarity_metric: SimilarityMetric = "cosine"
 
     @classmethod
     def build(
@@ -37,6 +45,9 @@ class HybridRetriever:
         client: OpenRouterClient | None = None,
         retrieval_model: str | None = None,
         candidate_pool_size: int = 12,
+        use_signal_boosts: bool = True,
+        use_reranker: bool = True,
+        similarity_metric: SimilarityMetric = "cosine",
     ) -> "HybridRetriever":
         client = client or OpenRouterClient()
         embedder = embedder or get_embedder()
@@ -49,15 +60,30 @@ class HybridRetriever:
             client=client,
             retrieval_model=retrieval_model or client.config.retrieval_model,
             candidate_pool_size=candidate_pool_size,
+            use_signal_boosts=use_signal_boosts,
+            use_reranker=use_reranker,
+            similarity_metric=similarity_metric,
         )
 
     def search(self, query: str, top_k: int = 5) -> list[RankedResult]:
         parsed = parse_query(query)
+        candidates = self._shortlist(parsed)
+
+        if self.use_reranker:
+            llm_rankings = self._rerank_with_llm(parsed, candidates, top_k=top_k)
+            if llm_rankings:
+                return llm_rankings
+
+        return rank_candidates_without_llm(candidates, top_k=top_k)
+
+    def shortlist(self, query: str) -> list[RetrievalCandidate]:
+        return self._shortlist(parse_query(query))
+
+    def _shortlist(self, parsed: ParsedQuery) -> list[RetrievalCandidate]:
         query_vector = self.embedder.encode([parsed.expanded])[0]
-        raw_scores = [cosine_similarity(query_vector, vector) for vector in self.actor_vectors]
-        semantic_scores = [normalize_score(score) for score in raw_scores]
+        semantic_scores = similarity_scores(query_vector, self.actor_vectors, self.similarity_metric)
         shortlist_scores = [
-            semantic_score + signal_boost(parsed, actor)
+            semantic_score + (signal_boost(parsed, actor) if self.use_signal_boosts else 0.0)
             for semantic_score, actor in zip(semantic_scores, self.actors, strict=True)
         ]
 
@@ -68,28 +94,12 @@ class HybridRetriever:
             RetrievalCandidate(
                 actor=self.actors[index],
                 semantic_score=semantic_scores[index],
+                shortlist_score=shortlist_scores[index],
                 summary=build_actor_summary(self.actors[index]),
             )
             for index in candidate_indices
         ]
-
-        llm_rankings = self._rerank_with_llm(parsed, candidates, top_k=top_k)
-        if llm_rankings:
-            return llm_rankings
-
-        fallback: list[RankedResult] = []
-        for candidate in candidates[:top_k]:
-            fallback.append(
-                RankedResult(
-                    actor=candidate.actor,
-                    score=candidate.semantic_score,
-                    semantic_score=candidate.semantic_score,
-                    retrieval_score=0.0,
-                    evidence=(f"semantic:{candidate.semantic_score:.4f}",),
-                )
-            )
-        fallback.sort(key=lambda result: result.score, reverse=True)
-        return fallback[:top_k]
+        return candidates
 
     def _rerank_with_llm(
         self,
@@ -216,6 +226,26 @@ class HybridRetriever:
         return None
 
 
+def rank_candidates_without_llm(candidates: list[RetrievalCandidate], top_k: int) -> list[RankedResult]:
+    fallback: list[RankedResult] = []
+    for candidate in candidates[:top_k]:
+        score = clamp_score(candidate.shortlist_score)
+        fallback.append(
+            RankedResult(
+                actor=candidate.actor,
+                score=score,
+                semantic_score=candidate.semantic_score,
+                retrieval_score=0.0,
+                evidence=(
+                    f"semantic:{candidate.semantic_score:.4f}",
+                    f"shortlist:{score:.4f}",
+                ),
+            )
+        )
+    fallback.sort(key=lambda result: result.score, reverse=True)
+    return fallback[:top_k]
+
+
 def build_actor_summary(actor: ActorDocument) -> str:
     parts = [
         actor.name,
@@ -240,6 +270,24 @@ def cosine_similarity(left: list[float], right: list[float]) -> float:
         return 0.0
     dot_product = sum(a * b for a, b in zip(left, right, strict=False))
     return dot_product / (left_norm * right_norm)
+
+
+def dot_product_similarity(left: list[float], right: list[float]) -> float:
+    if not left or not right:
+        return 0.0
+    return sum(a * b for a, b in zip(left, right, strict=False))
+
+
+def similarity_scores(
+    query_vector: list[float],
+    actor_vectors: list[list[float]],
+    metric: SimilarityMetric,
+) -> list[float]:
+    if metric == "cosine":
+        return [normalize_score(cosine_similarity(query_vector, vector)) for vector in actor_vectors]
+    if metric == "dot_product":
+        return min_max_normalize([dot_product_similarity(query_vector, vector) for vector in actor_vectors])
+    raise ValueError(f"Unsupported similarity metric: {metric}")
 
 
 def location_matches(location: str, actor: ActorDocument) -> bool:
