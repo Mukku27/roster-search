@@ -82,6 +82,9 @@ def main() -> None:
     except OpenRouterError as exc:
         print(f"OpenRouter configuration error: {exc}", file=sys.stderr)
         raise SystemExit(2) from exc
+    except ValueError as exc:
+        print(f"Invalid retrieval argument: {exc}", file=sys.stderr)
+        raise SystemExit(2) from exc
 
 
 if __name__ == "__main__":

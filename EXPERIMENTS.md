@@ -1,6 +1,6 @@
 # Retrieval Experiments
 
-This file archives the experiments that were run against the actor retrieval pipeline. The experiment runner has been removed from the final runtime code after the winning settings were embedded into `src.main` and `src.retriever`; the saved JSON results remain under `outputs/experiments/`. Command blocks below are historical and are not runnable in the final cleaned-up repository.
+This file summarizes the experiments that were run against the actor retrieval pipeline. The final runtime code contains only the selected retrieval path to keep the submission small; saved experiment summaries remain under `outputs/experiments/` as supporting evidence.
 
 A small final post-review ranking tweak, the skill-intent completeness boost in `src.retriever`, is reflected in `outputs/results.json` but was not part of the archived experiment runner.
 
@@ -17,16 +17,6 @@ A small final post-review ranking tweak, the skill-intent completeness boost in 
 ## Experiment 1: Representation Ablation
 
 Goal: determine whether embeddings should be generated from only the raw profile fields or from the fuller representation that includes work, education, and derived tags.
-
-Historical command before runner removal, not runnable in the final repository:
-
-```bash
-python3 -m src.experiments representation-ablation \
-  --actors random_actors.json \
-  --queries queries.csv \
-  --output outputs/experiments/representation_ablation.json \
-  --top-k 5
-```
 
 Variants:
 
@@ -50,16 +40,6 @@ Decision rule:
 
 Goal: determine whether deterministic boosts for parsed hard constraints improve the candidate shortlist before reranking.
 
-Historical command before runner removal, not runnable in the final repository:
-
-```bash
-python3 -m src.experiments exact-signal-boosts \
-  --actors random_actors.json \
-  --queries queries.csv \
-  --output outputs/experiments/exact_signal_boosts.json \
-  --top-k 5
-```
-
 Variants:
 
 - `boosts_off`: ranks the candidate pool by embedding similarity only.
@@ -81,17 +61,6 @@ Decision rule:
 ## Experiment 3: Candidate Pool Size
 
 Goal: determine whether increasing the reranker candidate pool improves recall enough to justify extra reranking context and latency.
-
-Historical command before runner removal, not runnable in the final repository:
-
-```bash
-python3 -m src.experiments candidate-pool-size \
-  --actors random_actors.json \
-  --queries queries.csv \
-  --output outputs/experiments/candidate_pool_size.json \
-  --top-k 5 \
-  --pool-sizes 8,12,20,50
-```
 
 Variants:
 
@@ -130,17 +99,6 @@ Evaluation:
 
 Goal: determine whether the OpenRouter chat reranker improves final ranking quality enough to justify the extra API calls and latency.
 
-Historical command before runner removal, not runnable in the final repository:
-
-```bash
-python3 -m src.experiments reranker-on-off \
-  --actors random_actors.json \
-  --queries queries.csv \
-  --output outputs/experiments/reranker_on_off.json \
-  --top-k 5 \
-  --candidate-pool-size 12
-```
-
 Variants:
 
 - `embedding_only`: uses deterministic shortlist ranking without chat reranking.
@@ -176,17 +134,6 @@ Evaluation:
 ## Experiment 5: Embedding Model
 
 Goal: compare embedding model quality, runtime, and setup friction under the current best retrieval settings.
-
-Historical command before runner removal, not runnable in the final repository:
-
-```bash
-python3 -m src.experiments embedding-model \
-  --actors random_actors.json \
-  --queries queries.csv \
-  --output outputs/experiments/embedding_model.json \
-  --top-k 5 \
-  --candidate-pool-size 12
-```
 
 Variants:
 
@@ -227,17 +174,6 @@ Evaluation:
 ## Experiment 6: True Cosine vs Dot Product
 
 Goal: determine whether normalizing vectors before scoring changes rankings or relevance compared with unnormalized dot-product scoring.
-
-Historical command before runner removal, not runnable in the final repository:
-
-```bash
-python3 -m src.experiments true-cosine-vs-dot-product \
-  --actors random_actors.json \
-  --queries queries.csv \
-  --output outputs/experiments/true_cosine_vs_dot_product.json \
-  --top-k 5 \
-  --candidate-pool-size 12
-```
 
 Variants:
 

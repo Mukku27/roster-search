@@ -141,6 +141,13 @@ class RetrievalPrototypeTests(unittest.TestCase):
         self.assertEqual(DEFAULT_CANDIDATE_POOL_SIZE, 12)
         self.assertEqual(len(self.retriever.shortlist("Show me people who worked at Google")), 12)
 
+    def test_top_k_is_guarded_by_candidate_pool_size(self) -> None:
+        with self.assertRaisesRegex(ValueError, "exceeds candidate_pool_size"):
+            self.retriever.search("Show me people who worked at Google", top_k=13)
+
+        with self.assertRaisesRegex(ValueError, "at least 1"):
+            self.retriever.search("Show me people who worked at Google", top_k=0)
+
     def test_end_to_end_output_schema(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             output = Path(temp_dir) / "results.json"

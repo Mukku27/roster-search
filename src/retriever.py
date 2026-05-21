@@ -46,6 +46,13 @@ class HybridRetriever:
         )
 
     def search(self, query: str, top_k: int = 5) -> list[RankedResult]:
+        if top_k < 1:
+            raise ValueError("top_k must be at least 1.")
+        if top_k > self.candidate_pool_size:
+            raise ValueError(
+                f"top_k={top_k} exceeds candidate_pool_size={self.candidate_pool_size}. "
+                "Use a smaller top_k or build the retriever with a larger candidate_pool_size."
+            )
         return rank_candidates(self._shortlist(parse_query(query)), top_k=top_k)
 
     def shortlist(self, query: str) -> list[RetrievalCandidate]:
