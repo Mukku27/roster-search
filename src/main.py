@@ -46,7 +46,9 @@ def run(args: argparse.Namespace) -> None:
             {
                 "query": query,
                 "embedder": retriever.embedder.name,
-                "retrieval_model": retriever.retrieval_model,
+                "candidate_pool_size": retriever.candidate_pool_size,
+                "signal_boosts_enabled": True,
+                "similarity_metric": "cosine",
                 "results": [
                     {
                         "actor_id": result.actor.actor_id,

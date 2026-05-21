@@ -40,14 +40,3 @@ def unique_preserving_order(values: Iterable[str]) -> tuple[str, ...]:
             seen.add(key)
             out.append(value)
     return tuple(out)
-
-
-def min_max_normalize(values: list[float]) -> list[float]:
-    if not values:
-        return []
-    low = min(values)
-    high = max(values)
-    if high <= low:
-        return [0.0 for _ in values]
-    return [(value - low) / (high - low) for value in values]
-

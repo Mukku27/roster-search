@@ -126,7 +126,7 @@ def build_actor_document(raw_actor: dict, index: int = 0) -> ActorDocument:
         for item in education_items
     )
 
-    base_parts = [
+    full_parts = [
         name,
         headline,
         bio,
@@ -139,9 +139,9 @@ def build_actor_document(raw_actor: dict, index: int = 0) -> ActorDocument:
         " ".join(work_locations),
         " ".join(education),
     ]
-    base_text = " ".join(part for part in base_parts if part)
-    tags = derive_tags(base_text, work_companies, current_title)
-    search_text = " ".join([base_text, " ".join(sorted(tags))])
+    full_text = " ".join(part for part in full_parts if part)
+    tags = derive_tags(full_text, work_companies, current_title)
+    search_text = build_search_text(full_parts, tags)
 
     return ActorDocument(
         actor_id=derive_actor_id(raw_actor, index),
@@ -159,3 +159,10 @@ def build_actor_document(raw_actor: dict, index: int = 0) -> ActorDocument:
         search_text=search_text,
     )
 
+
+def build_search_text(
+    full_parts: Iterable[object],
+    tags: Iterable[str],
+) -> str:
+    full_text = " ".join(str(part) for part in full_parts if part)
+    return " ".join([full_text, " ".join(sorted(tags))]).strip()

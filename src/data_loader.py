@@ -21,4 +21,3 @@ def load_queries(path: str | Path) -> list[str]:
             return []
         query_field = "queries" if "queries" in reader.fieldnames else reader.fieldnames[0]
         return [row[query_field].strip() for row in reader if row.get(query_field, "").strip()]
-

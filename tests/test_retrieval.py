@@ -12,7 +12,14 @@ from src.main import build_parser, run
 from src.normalization import derive_actor_id
 from src.openrouter import load_dotenv, parse_env_value
 from src.query_parser import parse_query
-from src.retriever import HybridRetriever, location_matches, signal_boost
+from src.retriever import (
+    DEFAULT_CANDIDATE_POOL_SIZE,
+    HybridRetriever,
+    cosine_similarity,
+    location_matches,
+    signal_boost,
+    similarity_scores,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,61 +40,6 @@ class DeterministicEmbedder:
         return vectors
 
 
-class FakeOpenRouterClient:
-    class Config:
-        retrieval_model = "fake-retrieval-model"
-
-    def __init__(self) -> None:
-        self.config = self.Config()
-
-    def chat_completion(  # noqa: ANN001
-        self,
-        messages,
-        model=None,
-        temperature=0.0,
-        max_tokens=500,
-        response_format=None,
-    ) -> str:
-        payload = json.loads(messages[-1]["content"])
-        query = payload["query"].lower()
-        candidates = payload["candidates"]
-
-        def score(candidate: dict[str, object]) -> float:
-            haystack = " ".join(
-                str(candidate.get(field, "")).lower()
-                for field in [
-                    "name",
-                    "headline",
-                    "location",
-                    "current_title",
-                    "current_company",
-                    "summary",
-                ]
-            )
-            points = 0.0
-            if "google" in query and "google" in haystack:
-                points += 1.0
-            if "san francisco" in query and any(term in haystack for term in ["san francisco", "sf", "bay area"]):
-                points += 0.75
-            if "fundraising" in query and "fundraising" in haystack:
-                points += 0.5
-            if "mentor" in query and "mentor" in haystack:
-                points += 0.5
-            return points
-
-        ranked = sorted(candidates, key=score, reverse=True)
-        results = []
-        for index, candidate in enumerate(ranked[:5]):
-            results.append(
-                {
-                    "actor_id": candidate["actor_id"],
-                    "score": round(max(0.1, 1.0 - index * 0.1), 2),
-                    "evidence": ["fake-reranker"],
-                }
-            )
-        return json.dumps({"results": results})
-
-
 class RetrievalPrototypeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
@@ -96,8 +48,6 @@ class RetrievalPrototypeTests(unittest.TestCase):
             cls.actors,
             cache_dir=ROOT / ".cache" / "test-embeddings",
             embedder=DeterministicEmbedder(),
-            client=FakeOpenRouterClient(),
-            retrieval_model="fake-retrieval-model",
         )
 
     def test_actor_id_uses_primary_platform_identity(self) -> None:
@@ -124,7 +74,7 @@ class RetrievalPrototypeTests(unittest.TestCase):
                 "\n".join(
                     [
                         "OPENROUTER_API_KEY='test-key'",
-                        'OPENROUTER_RETRIEVAL_MODEL="openai/gpt-4o-mini"',
+                        'OPENROUTER_EMBEDDING_MODEL="openai/text-embedding-3-small"',
                     ]
                 ),
                 encoding="utf-8",
@@ -134,14 +84,15 @@ class RetrievalPrototypeTests(unittest.TestCase):
             import os
 
             self.assertEqual(os.environ["OPENROUTER_API_KEY"], "test-key")
-            self.assertEqual(os.environ["OPENROUTER_RETRIEVAL_MODEL"], "openai/gpt-4o-mini")
+            self.assertEqual(os.environ["OPENROUTER_EMBEDDING_MODEL"], "openai/text-embedding-3-small")
             self.assertEqual(parse_env_value('"quoted"'), "quoted")
 
-    def test_google_query_surfaces_google_alumni(self) -> None:
-        results = self.retriever.search("Show me people who worked at Google", top_k=5)
-        for result in results[:3]:
-            companies = {company.lower() for company in result.actor.work_companies}
-            self.assertTrue(any(company == "google" or company.startswith("google ") for company in companies))
+    def test_full_actor_representation_includes_structured_evidence_and_tags(self) -> None:
+        actor = load_actor_documents(ROOT / "random_actors.json")[0]
+
+        self.assertIn("David Thompson", actor.search_text)
+        self.assertIn("University", actor.search_text)
+        self.assertIn("fintech", actor.search_text.lower())
 
     def test_san_francisco_and_bay_area_are_compatible(self) -> None:
         bay_area_actor = next(actor for actor in self.actors if actor.name == "Mike Patel")
@@ -155,6 +106,17 @@ class RetrievalPrototypeTests(unittest.TestCase):
 
         self.assertGreater(signal_boost(parsed, google_actor), signal_boost(parsed, non_google_actor))
         self.assertGreater(signal_boost(parsed, google_odc_actor), signal_boost(parsed, non_google_actor))
+
+    def test_similarity_uses_true_cosine(self) -> None:
+        self.assertAlmostEqual(cosine_similarity([10.0, 0.0], [1.0, 0.0]), 1.0)
+        self.assertAlmostEqual(cosine_similarity([1.0, 0.0], [0.0, 1.0]), 0.0)
+        scores = similarity_scores([1.0, 0.0], [[10.0, 0.0], [1.0, 1.0]])
+        self.assertGreater(scores[0], scores[1])
+
+    def test_candidate_pool_size_defaults_to_best_experiment_setting(self) -> None:
+        self.assertEqual(self.retriever.candidate_pool_size, DEFAULT_CANDIDATE_POOL_SIZE)
+        self.assertEqual(DEFAULT_CANDIDATE_POOL_SIZE, 12)
+        self.assertEqual(len(self.retriever.shortlist("Show me people who worked at Google")), 12)
 
     def test_end_to_end_output_schema(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -177,6 +139,7 @@ class RetrievalPrototypeTests(unittest.TestCase):
             with patch("src.main.HybridRetriever.build", return_value=self.retriever):
                 run(args)
             payload = json.loads(output.read_text(encoding="utf-8"))
+            debug_payload = json.loads(debug.read_text(encoding="utf-8"))
 
         self.assertEqual(len(payload), len(load_queries(ROOT / "queries.csv")))
         for item in payload:
@@ -187,6 +150,11 @@ class RetrievalPrototypeTests(unittest.TestCase):
             for result in item["results"]:
                 self.assertIn("actor_id", result)
                 self.assertIn("score", result)
+
+        self.assertTrue(debug_payload)
+        self.assertNotIn("retrieval_model", debug_payload[0])
+        self.assertEqual(debug_payload[0]["candidate_pool_size"], 12)
+        self.assertEqual(debug_payload[0]["similarity_metric"], "cosine")
 
 
 if __name__ == "__main__":

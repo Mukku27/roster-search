@@ -12,7 +12,6 @@ from urllib.request import Request, urlopen
 
 DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
 DEFAULT_EMBEDDING_MODEL = "openai/text-embedding-3-small"
-DEFAULT_RETRIEVAL_MODEL = "openai/gpt-4o-mini"
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -25,7 +24,6 @@ class OpenRouterConfig:
     api_key: str
     base_url: str = DEFAULT_BASE_URL
     embedding_model: str = DEFAULT_EMBEDDING_MODEL
-    retrieval_model: str = DEFAULT_RETRIEVAL_MODEL
     app_name: str = "brace-task"
 
     @classmethod
@@ -42,8 +40,6 @@ class OpenRouterConfig:
             base_url=os.getenv("OPENROUTER_BASE_URL", DEFAULT_BASE_URL).strip() or DEFAULT_BASE_URL,
             embedding_model=os.getenv("OPENROUTER_EMBEDDING_MODEL", DEFAULT_EMBEDDING_MODEL).strip()
             or DEFAULT_EMBEDDING_MODEL,
-            retrieval_model=os.getenv("OPENROUTER_RETRIEVAL_MODEL", DEFAULT_RETRIEVAL_MODEL).strip()
-            or DEFAULT_RETRIEVAL_MODEL,
             app_name=os.getenv("OPENROUTER_APP_NAME", "brace-task").strip() or "brace-task",
         )
 
@@ -59,7 +55,7 @@ class OpenRouterClient:
         dimensions: int | None = None,
         input_type: str | None = None,
     ) -> list[list[float]]:
-        payload: dict[str, Any] = {"input": input_texts if len(input_texts) > 1 else input_texts[0]}
+        payload: dict[str, Any] = {"input": input_texts}
         payload["model"] = model or self.config.embedding_model
         if dimensions is not None:
             payload["dimensions"] = dimensions
@@ -68,32 +64,6 @@ class OpenRouterClient:
         response = self._request_json("/embeddings", payload)
         data = response.get("data") or []
         return [list(map(float, item["embedding"])) for item in data]
-
-    def chat_completion(
-        self,
-        messages: list[dict[str, Any]],
-        model: str | None = None,
-        temperature: float = 0.0,
-        max_tokens: int = 500,
-        response_format: dict[str, str] | None = None,
-    ) -> str:
-        payload: dict[str, Any] = {
-            "messages": messages,
-            "model": model or self.config.retrieval_model,
-            "temperature": temperature,
-            "max_tokens": max_tokens,
-        }
-        if response_format is not None:
-            payload["response_format"] = response_format
-        response = self._request_json("/chat/completions", payload)
-        choices = response.get("choices") or []
-        if not choices:
-            raise OpenRouterError("OpenRouter chat completion returned no choices.")
-        message = choices[0].get("message") or {}
-        content = message.get("content")
-        if not isinstance(content, str):
-            raise OpenRouterError("OpenRouter chat completion returned an empty message.")
-        return content
 
     def _request_json(self, path: str, payload: dict[str, Any]) -> dict[str, Any]:
         body = json.dumps(payload).encode("utf-8")
