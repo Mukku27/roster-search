@@ -54,15 +54,15 @@
     "results": [
       {
         "actor_id": "linkedin:priyashah-fintechmarketing",
-        "score": 0.9889
+        "score": 0.989
       },
       {
         "actor_id": "linkedin:davidthompson-fintech",
-        "score": 0.986
+        "score": 0.9861
       },
       {
         "actor_id": "linkedin:alexchen-b2bfintech",
-        "score": 0.9539
+        "score": 0.954
       },
       {
         "actor_id": "linkedin:sipraroy",
@@ -70,7 +70,7 @@
       },
       {
         "actor_id": "linkedin:fasna-feroz-363a3219b",
-        "score": 0.8164
+        "score": 0.8165
       }
     ]
   },

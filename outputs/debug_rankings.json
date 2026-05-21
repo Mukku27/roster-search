@@ -148,36 +148,36 @@
         "actor_id": "linkedin:priyashah-fintechmarketing",
         "name": "Priya Shah",
         "headline": "Director of Growth Marketing at Chime | Fintech Growth Expert | Performance Marketing Specialist",
-        "score": 0.9889,
-        "semantic_score": 0.7889,
-        "retrieval_score": 0.9889,
+        "score": 0.989,
+        "semantic_score": 0.789,
+        "retrieval_score": 0.989,
         "evidence": [
-          "semantic:0.7889",
-          "hybrid:0.9889"
+          "semantic:0.7890",
+          "hybrid:0.9890"
         ]
       },
       {
         "actor_id": "linkedin:davidthompson-fintech",
         "name": "David Thompson",
         "headline": "Head of Marketing at Plaid | Fintech Marketing Expert | Ex-Stripe, Robinhood",
-        "score": 0.986,
-        "semantic_score": 0.786,
-        "retrieval_score": 0.986,
+        "score": 0.9861,
+        "semantic_score": 0.7861,
+        "retrieval_score": 0.9861,
         "evidence": [
-          "semantic:0.7860",
-          "hybrid:0.9860"
+          "semantic:0.7861",
+          "hybrid:0.9861"
         ]
       },
       {
         "actor_id": "linkedin:alexchen-b2bfintech",
         "name": "Alex Chen",
         "headline": "VP Marketing at Brex | B2B Fintech Marketing Leader | Ex-Coinbase",
-        "score": 0.9539,
-        "semantic_score": 0.7539,
-        "retrieval_score": 0.9539,
+        "score": 0.954,
+        "semantic_score": 0.754,
+        "retrieval_score": 0.954,
         "evidence": [
-          "semantic:0.7539",
-          "hybrid:0.9539"
+          "semantic:0.7540",
+          "hybrid:0.9540"
         ]
       },
       {
@@ -196,12 +196,12 @@
         "actor_id": "linkedin:fasna-feroz-363a3219b",
         "name": "Fasna Feroz",
         "headline": "Marketing Professional | Expert in Social Media Marketing, Google Analytics, and Email Marketing",
-        "score": 0.8164,
-        "semantic_score": 0.7164,
-        "retrieval_score": 0.8164,
+        "score": 0.8165,
+        "semantic_score": 0.7165,
+        "retrieval_score": 0.8165,
         "evidence": [
-          "semantic:0.7164",
-          "hybrid:0.8164"
+          "semantic:0.7165",
+          "hybrid:0.8165"
         ]
       }
     ]
