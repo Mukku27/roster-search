@@ -58,7 +58,9 @@ This avoids using nested work-experience `actor_id` values, which identify organ
 
 ## Query Understanding and Ranking
 
-The query parser is rule-based for explainability. It expands aliases such as `blr` to `bengaluru`, `sf` to `san francisco`, `ml` to machine-learning terms, and the typo `vison` to vision/computer-vision terms. It also extracts locations, companies, roles, skills, and intents.
+The query parser is intentionally rule-based for explainability. It extracts only the high-signal constraints needed for this dataset: location aliases such as `blr`, `sf`, and `bay area`; company aliases such as `google`; role aliases such as `founder`; skill aliases such as `ml`, `marketing`, `fintech`, and the typo `vison`; and intent terms such as `mentor`, `startup`, `fundraising`, `worked at`, and `good with`.
+
+It is not meant to be a broad natural-language parser. Unrecognized wording stays in the expanded query text, so embeddings still provide soft semantic matching while the explicit rules protect obvious hard constraints.
 
 Ranking works as:
 

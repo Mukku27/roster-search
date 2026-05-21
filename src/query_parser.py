@@ -1,3 +1,10 @@
+"""Small, explicit query parser for the assignment's retrieval signals.
+
+This is intentionally not a general-purpose natural-language parser. It extracts
+high-value constraints from the provided query style and leaves the original
+query text in place so embeddings can handle unsupported wording.
+"""
+
 from __future__ import annotations
 
 import re
@@ -56,6 +63,11 @@ def _contains_term(text: str, term: str) -> bool:
 
 
 def parse_query(query: str) -> ParsedQuery:
+    """Extract ranking signals and build an expanded embedding query.
+
+    Supported hard signals are locations, companies, roles, skills, and intents.
+    Everything else remains in the expanded query as soft semantic context.
+    """
     norm = normalize_text(query)
     expansions: list[str] = [query]
     locations: set[str] = set()
@@ -109,4 +121,3 @@ def parse_query(query: str) -> ParsedQuery:
         skills=frozenset(skills),
         intents=frozenset(intents),
     )
-

@@ -67,6 +67,22 @@ class RetrievalPrototypeTests(unittest.TestCase):
         self.assertIn("bengaluru", parsed.expanded)
         self.assertIn("computer vision", parsed.expanded)
 
+    def test_query_parser_extracts_documented_signal_scope(self) -> None:
+        parsed = parse_query("founders in sf who worked at Google for mentorship")
+
+        self.assertIn("san francisco", parsed.locations)
+        self.assertIn("google", parsed.companies)
+        self.assertIn("founder", parsed.roles)
+        self.assertIn("mentor", parsed.intents)
+        self.assertIn("past_company", parsed.intents)
+
+    def test_query_parser_preserves_unrecognized_terms_for_embeddings(self) -> None:
+        parsed = parse_query("people building climate hardware communities")
+
+        self.assertIn("climate hardware communities", parsed.expanded)
+        self.assertFalse(parsed.locations)
+        self.assertFalse(parsed.companies)
+
     def test_dotenv_loader_supports_common_value_formats(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir, patch.dict("os.environ", {}, clear=True):
             env_path = Path(temp_dir) / ".env"
