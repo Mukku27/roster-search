@@ -1,11 +1,14 @@
 # Retrieval Experiments
 
-This file archives the experiments that were run against the actor retrieval pipeline. The experiment runner has been removed from the final runtime code after the winning settings were embedded into `src.main` and `src.retriever`; the saved JSON results remain under `outputs/experiments/`.
+This file archives the experiments that were run against the actor retrieval pipeline. The experiment runner has been removed from the final runtime code after the winning settings were embedded into `src.main` and `src.retriever`; the saved JSON results remain under `outputs/experiments/`. Command blocks below are historical and are not runnable in the final cleaned-up repository.
+
+A small final post-review ranking tweak, the skill-intent completeness boost in `src.retriever`, is reflected in `outputs/results.json` but was not part of the archived experiment runner.
 
 | Experiment | What to change | Why | Measure | Keep if | Complexity | Status |
 |---|---|---|---|---|---|---|
 | Representation ablation | Compare profile-only vs profile+work+education+tags | Validates data modeling | Top-3 relevance per query | Full representation improves relevance | Low | Completed; final code uses full |
 | Exact signal boosts | Add small boosts for company/location/role/skill matches | Helps hard constraints | Constraint hits in top 3 | More exact matches without hurting relevance | Low | Completed; final code enables boosts |
+| Skill-intent completeness | Add a small bonus for actors matching both parsed skill and intent groups | Fixes mixed queries such as mentor + startup + vision | Manual top-3 check | Full constraint matches outrank partial matches | Low | Final post-review tweak; code enabled |
 | Candidate pool size | Try 8, 12, 20, 50 | Checks recall before final ranking | Relevant candidates entering pool, runtime | Larger pool improves recall meaningfully | Low | Completed; final code uses 12 |
 | Reranker on/off | Compare embedding-only vs LLM reranked | Tests whether LLM is useful | Top-3 relevance, consistency, cost | Reranker improves quality enough to justify API | Low | Completed; final code disables reranker |
 | Embedding model | Try OpenRouter models `google/gemini-embedding-2-preview`, `perplexity/pplx-embed-v1-0.6b`, `qwen/qwen3-embedding-4b` | Tests quality tradeoff | Relevance, setup friction, runtime | Better relevance or similar relevance with lower runtime/setup friction | Medium | Completed; final code defaults to OpenAI small |
@@ -15,7 +18,7 @@ This file archives the experiments that were run against the actor retrieval pip
 
 Goal: determine whether embeddings should be generated from only the raw profile fields or from the fuller representation that includes work, education, and derived tags.
 
-Historical command used before final cleanup:
+Historical command before runner removal, not runnable in the final repository:
 
 ```bash
 python3 -m src.experiments representation-ablation \
@@ -47,7 +50,7 @@ Decision rule:
 
 Goal: determine whether deterministic boosts for parsed hard constraints improve the candidate shortlist before reranking.
 
-Historical command used before final cleanup:
+Historical command before runner removal, not runnable in the final repository:
 
 ```bash
 python3 -m src.experiments exact-signal-boosts \
@@ -79,7 +82,7 @@ Decision rule:
 
 Goal: determine whether increasing the reranker candidate pool improves recall enough to justify extra reranking context and latency.
 
-Historical command used before final cleanup:
+Historical command before runner removal, not runnable in the final repository:
 
 ```bash
 python3 -m src.experiments candidate-pool-size \
@@ -127,7 +130,7 @@ Evaluation:
 
 Goal: determine whether the OpenRouter chat reranker improves final ranking quality enough to justify the extra API calls and latency.
 
-Historical command used before final cleanup:
+Historical command before runner removal, not runnable in the final repository:
 
 ```bash
 python3 -m src.experiments reranker-on-off \
@@ -174,7 +177,7 @@ Evaluation:
 
 Goal: compare embedding model quality, runtime, and setup friction under the current best retrieval settings.
 
-Historical command used before final cleanup:
+Historical command before runner removal, not runnable in the final repository:
 
 ```bash
 python3 -m src.experiments embedding-model \
@@ -225,7 +228,7 @@ Evaluation:
 
 Goal: determine whether normalizing vectors before scoring changes rankings or relevance compared with unnormalized dot-product scoring.
 
-Historical command used before final cleanup:
+Historical command before runner removal, not runnable in the final repository:
 
 ```bash
 python3 -m src.experiments true-cosine-vs-dot-product \

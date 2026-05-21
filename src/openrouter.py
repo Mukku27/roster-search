@@ -33,7 +33,7 @@ class OpenRouterConfig:
         if not api_key:
             raise OpenRouterError(
                 "OPENROUTER_API_KEY is required for OpenRouter-backed retrieval. "
-                "Add it to /Users/mukku27/Desktop/brace/task/.env or export it in your shell."
+                "Add it to a .env file in the repository root or export it in your shell."
             )
         return cls(
             api_key=api_key,

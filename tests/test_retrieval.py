@@ -123,6 +123,13 @@ class RetrievalPrototypeTests(unittest.TestCase):
         self.assertGreater(signal_boost(parsed, google_actor), signal_boost(parsed, non_google_actor))
         self.assertGreater(signal_boost(parsed, google_odc_actor), signal_boost(parsed, non_google_actor))
 
+    def test_skill_intent_completeness_boost_prefers_full_constraint_matches(self) -> None:
+        parsed = parse_query("someone who can mentor me for my startup for vison stuff")
+        full_match = next(actor for actor in self.actors if actor.name == "Shivkumar Kalyanaraman")
+        partial_match = next(actor for actor in self.actors if actor.name == "Omkar Kulkarni")
+
+        self.assertGreater(signal_boost(parsed, full_match), signal_boost(parsed, partial_match))
+
     def test_similarity_uses_true_cosine(self) -> None:
         self.assertAlmostEqual(cosine_similarity([10.0, 0.0], [1.0, 0.0]), 1.0)
         self.assertAlmostEqual(cosine_similarity([1.0, 0.0], [0.0, 1.0]), 0.0)

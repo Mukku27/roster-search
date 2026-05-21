@@ -54,15 +54,15 @@
     "results": [
       {
         "actor_id": "linkedin:priyashah-fintechmarketing",
-        "score": 0.989
+        "score": 0.9889
       },
       {
         "actor_id": "linkedin:davidthompson-fintech",
-        "score": 0.9861
+        "score": 0.986
       },
       {
         "actor_id": "linkedin:alexchen-b2bfintech",
-        "score": 0.954
+        "score": 0.9539
       },
       {
         "actor_id": "linkedin:sipraroy",
@@ -70,7 +70,7 @@
       },
       {
         "actor_id": "linkedin:fasna-feroz-363a3219b",
-        "score": 0.8165
+        "score": 0.8164
       }
     ]
   },
@@ -108,19 +108,19 @@
       },
       {
         "actor_id": "linkedin:linachen-visionai",
-        "score": 0.9903
+        "score": 0.9911
+      },
+      {
+        "actor_id": "linkedin:shivkumar-kalyanaraman-1942451",
+        "score": 0.8817
       },
       {
         "actor_id": "linkedin:startupwithomkar",
-        "score": 0.9453
+        "score": 0.8671
       },
       {
         "actor_id": "linkedin:rahulluminar",
-        "score": 0.9333
-      },
-      {
-        "actor_id": "linkedin:anchitjaincfa",
-        "score": 0.9227
+        "score": 0.856
       }
     ]
   }

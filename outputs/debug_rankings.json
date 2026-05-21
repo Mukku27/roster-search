@@ -148,36 +148,36 @@
         "actor_id": "linkedin:priyashah-fintechmarketing",
         "name": "Priya Shah",
         "headline": "Director of Growth Marketing at Chime | Fintech Growth Expert | Performance Marketing Specialist",
-        "score": 0.989,
-        "semantic_score": 0.789,
-        "retrieval_score": 0.989,
+        "score": 0.9889,
+        "semantic_score": 0.7889,
+        "retrieval_score": 0.9889,
         "evidence": [
-          "semantic:0.7890",
-          "hybrid:0.9890"
+          "semantic:0.7889",
+          "hybrid:0.9889"
         ]
       },
       {
         "actor_id": "linkedin:davidthompson-fintech",
         "name": "David Thompson",
         "headline": "Head of Marketing at Plaid | Fintech Marketing Expert | Ex-Stripe, Robinhood",
-        "score": 0.9861,
-        "semantic_score": 0.7861,
-        "retrieval_score": 0.9861,
+        "score": 0.986,
+        "semantic_score": 0.786,
+        "retrieval_score": 0.986,
         "evidence": [
-          "semantic:0.7861",
-          "hybrid:0.9861"
+          "semantic:0.7860",
+          "hybrid:0.9860"
         ]
       },
       {
         "actor_id": "linkedin:alexchen-b2bfintech",
         "name": "Alex Chen",
         "headline": "VP Marketing at Brex | B2B Fintech Marketing Leader | Ex-Coinbase",
-        "score": 0.954,
-        "semantic_score": 0.754,
-        "retrieval_score": 0.954,
+        "score": 0.9539,
+        "semantic_score": 0.7539,
+        "retrieval_score": 0.9539,
         "evidence": [
-          "semantic:0.7540",
-          "hybrid:0.9540"
+          "semantic:0.7539",
+          "hybrid:0.9539"
         ]
       },
       {
@@ -196,12 +196,12 @@
         "actor_id": "linkedin:fasna-feroz-363a3219b",
         "name": "Fasna Feroz",
         "headline": "Marketing Professional | Expert in Social Media Marketing, Google Analytics, and Email Marketing",
-        "score": 0.8165,
-        "semantic_score": 0.7165,
-        "retrieval_score": 0.8165,
+        "score": 0.8164,
+        "semantic_score": 0.7164,
+        "retrieval_score": 0.8164,
         "evidence": [
-          "semantic:0.7165",
-          "hybrid:0.8165"
+          "semantic:0.7164",
+          "hybrid:0.8164"
         ]
       }
     ]
@@ -291,28 +291,40 @@
         "retrieval_score": 1.0,
         "evidence": [
           "semantic:0.8080",
-          "hybrid:1.1080"
+          "hybrid:1.2080"
         ]
       },
       {
         "actor_id": "linkedin:linachen-visionai",
         "name": "Lina Chen",
         "headline": "Co-Founder at VisionAI Labs (acq. by Microsoft) | Computer Vision Mentor | Angel Investor",
-        "score": 0.9903,
+        "score": 0.9911,
         "semantic_score": 0.7972,
-        "retrieval_score": 0.9903,
+        "retrieval_score": 0.9911,
         "evidence": [
           "semantic:0.7972",
-          "hybrid:1.0972"
+          "hybrid:1.1972"
+        ]
+      },
+      {
+        "actor_id": "linkedin:shivkumar-kalyanaraman-1942451",
+        "name": "Shivkumar Kalyanaraman",
+        "headline": "CEO, Anusandhan National Research Foundation (ANRF), Govt of India | Distinguished Alumnus (IIT Madras & Ohio State)",
+        "score": 0.8817,
+        "semantic_score": 0.6651,
+        "retrieval_score": 0.8817,
+        "evidence": [
+          "semantic:0.6651",
+          "hybrid:1.0651"
         ]
       },
       {
         "actor_id": "linkedin:startupwithomkar",
         "name": "Omkar Kulkarni",
         "headline": "CEO @ Maha Accelerator | VC & Global Ecosystem Builder | Helped 200+ Startups Raise Funding",
-        "score": 0.9453,
+        "score": 0.8671,
         "semantic_score": 0.7474,
-        "retrieval_score": 0.9453,
+        "retrieval_score": 0.8671,
         "evidence": [
           "semantic:0.7474",
           "hybrid:1.0474"
@@ -322,24 +334,12 @@
         "actor_id": "linkedin:rahulluminar",
         "name": "Rahul Mohanakumar",
         "headline": "Founder & MD at Luminar Technolab | Helping Students to Land IT Jobs | 7000+ IT Fresher Placements Within 6 Years",
-        "score": 0.9333,
+        "score": 0.856,
         "semantic_score": 0.7341,
-        "retrieval_score": 0.9333,
+        "retrieval_score": 0.856,
         "evidence": [
           "semantic:0.7341",
           "hybrid:1.0341"
-        ]
-      },
-      {
-        "actor_id": "linkedin:anchitjaincfa",
-        "name": "Anchit Jain, CFA",
-        "headline": "Making Insurance Smarter, Cheaper & Decentralized | Fintech + Defi + AI | MBA, UC Berkeley | Ex-Goldman Sachs",
-        "score": 0.9227,
-        "semantic_score": 0.7224,
-        "retrieval_score": 0.9227,
-        "evidence": [
-          "semantic:0.7224",
-          "hybrid:1.0224"
         ]
       }
     ]

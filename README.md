@@ -4,6 +4,13 @@ This prototype reads natural-language queries from `queries.csv`, searches the p
 
 ## How to Run
 
+Use Python 3.10+ and an OpenRouter API key. The project has no third-party Python package requirements.
+
+```bash
+cp .env.example .env
+# Add OPENROUTER_API_KEY to .env
+```
+
 ```bash
 python3 -m src.main --actors random_actors.json --queries queries.csv --output outputs/results.json --top-k 5
 ```
@@ -27,7 +34,7 @@ The runtime reads these environment variables:
 
 The final system is a local Python CLI because the assignment asks for local JSON outputs, not a frontend or API. A server or vector database would add infrastructure without improving the 113-record benchmark.
 
-The chosen retrieval path is the best-performing configuration from the experiments:
+The chosen retrieval path uses the best-performing configuration from the experiments plus one final completeness tie-breaker:
 
 | Choice | Selected value | Reason |
 | --- | --- | --- |
@@ -35,6 +42,7 @@ The chosen retrieval path is the best-performing configuration from the experime
 | Embedding model | `openai/text-embedding-3-small` | Tied the successful alternatives on relevance and constraint coverage while being fastest. |
 | Similarity | True cosine similarity | Tied dot product, produced identical top-3 rankings, and matches the stated math. |
 | Exact signals | Enabled | Tied quality while being faster in validation and protects hard constraints such as company and location. |
+| Constraint completeness | Enabled | Adds a small deterministic bonus when a result satisfies both parsed skill and intent groups. |
 | Candidate pool | 12 | Only tested pool with perfect top-3 relevance and perfect constraint coverage. |
 | LLM reranker | Disabled | It did not improve the benchmark and added API calls and latency. |
 
@@ -66,21 +74,31 @@ Ranking works as:
 
 1. Embed the expanded query with OpenRouter.
 2. Compute true cosine similarity against each actor document embedding.
-3. Add small deterministic boosts for exact location, company, role, skill, and intent matches.
+3. Add small deterministic boosts for exact location, company, role, skill, intent, and skill-intent completeness matches.
 4. Return the top results from the best 12-candidate shortlist, with scores normalized within the query.
 
 This hybrid approach keeps fuzzy semantic matching while making hard constraints visible. For example, `worked at Google` is helped by exact company-history matching, while `startup for vison stuff` benefits from semantic search plus derived `startup`, `mentor`, and `computer vision` tags.
 
 ## Evaluation Snapshot
 
-Using the saved experiment results, the final configuration achieved:
+Using the saved experiment results, the base embedding-only configuration achieved:
 
 - Top-3 relevance: `0.9333`
 - Top-3 constraint hit rate: `0.9778`
 - Queries with at least one relevant top-3 result: `5/5`
 - Average runtime in the final embedding-only experiment: `1.8088s` per query
 
-The only experiment with `1.0000` top-3 relevance and `1.0000` constraint hit rate was the 12-candidate-pool run; that pool size is now the baked-in default.
+After adding the final constraint-completeness boost, the current generated output in `outputs/results.json` passes this compact manual check:
+
+| Query | Expected signals | Top-3 check |
+| --- | --- | --- |
+| `Find founders in San Francisco` | founder, San Francisco | 3/3 match |
+| `Show me people who worked at Google` | past Google experience | 3/3 match |
+| `Marketing experts in fintech` | marketing, fintech | 3/3 match |
+| `someone from blr good with ml` | Bengaluru, machine learning | 3/3 match |
+| `someone who can mentor me for my startup for vison stuff` | mentor, startup, computer vision | 3/3 match |
+
+The only archived experiment with `1.0000` top-3 relevance and `1.0000` constraint hit rate was the 12-candidate-pool run; that pool size is now the baked-in default.
 
 ## Contrarian Choices
 

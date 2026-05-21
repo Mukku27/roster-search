@@ -166,7 +166,31 @@ def signal_boost(parsed: ParsedQuery, actor: ActorDocument) -> float:
     if matching_tags:
         boost += 0.10 * min(len(matching_tags), 3)
 
+    if matches_skill_intent_requirements(parsed, actor):
+        boost += 0.10
+
     return boost
+
+
+def matches_skill_intent_requirements(parsed: ParsedQuery, actor: ActorDocument) -> bool:
+    if not parsed.skills:
+        return False
+
+    skill_match = bool(actor.derived_tags.intersection(parsed.skills))
+    if not skill_match:
+        return False
+
+    intent_groups = []
+    if {"mentor", "advisor"}.intersection(parsed.intents):
+        intent_groups.append({"mentor", "advisor"})
+    if "startup" in parsed.intents:
+        intent_groups.append({"startup"})
+    if {"fundraising", "raise funding"}.intersection(parsed.intents):
+        intent_groups.append({"fundraising"})
+
+    if not intent_groups:
+        return False
+    return all(actor.derived_tags.intersection(group) for group in intent_groups)
 
 
 def company_matches(requested_company: str, actor_company: str) -> bool:
