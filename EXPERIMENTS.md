@@ -1,21 +1,21 @@
 # Retrieval Experiments
 
-This file tracks the experiments to run one at a time against the actor retrieval pipeline. Each experiment should write its outputs under `outputs/experiments/` so the result can be compared before moving to the next change.
+This file archives the experiments that were run against the actor retrieval pipeline. The experiment runner has been removed from the final runtime code after the winning settings were embedded into `src.main` and `src.retriever`; the saved JSON results remain under `outputs/experiments/`.
 
 | Experiment | What to change | Why | Measure | Keep if | Complexity | Status |
 |---|---|---|---|---|---|---|
-| Representation ablation | Compare profile-only vs profile+work+education+tags | Validates data modeling | Top-3 relevance per query | Full representation improves relevance | Low | Implemented in `src.experiments` |
-| Exact signal boosts | Add small boosts for company/location/role/skill matches | Helps hard constraints | Constraint hits in top 3 | More exact matches without hurting relevance | Low | Implemented in `src.experiments` |
-| Candidate pool size | Try 8, 12, 20, 50 | Checks recall before reranking | Relevant candidates entering pool, runtime | Larger pool improves recall meaningfully | Low | Implemented in `src.experiments` |
-| Reranker on/off | Compare embedding-only vs LLM reranked | Tests whether LLM is useful | Top-3 relevance, consistency, cost | Reranker improves quality enough to justify API | Low | Implemented in `src.experiments` |
-| Embedding model | Try OpenRouter models `google/gemini-embedding-2-preview`, `perplexity/pplx-embed-v1-0.6b`, `qwen/qwen3-embedding-4b` | Tests quality tradeoff | Relevance, setup friction, runtime | Better relevance or similar relevance with lower runtime/setup friction | Medium | Implemented in `src.experiments` |
-| True cosine vs dot product | Normalize vectors before scoring | Aligns implementation with README | Ranking changes and relevance | Rankings improve or remain stable with clearer math | Low | Implemented in `src.experiments` |
+| Representation ablation | Compare profile-only vs profile+work+education+tags | Validates data modeling | Top-3 relevance per query | Full representation improves relevance | Low | Completed; final code uses full |
+| Exact signal boosts | Add small boosts for company/location/role/skill matches | Helps hard constraints | Constraint hits in top 3 | More exact matches without hurting relevance | Low | Completed; final code enables boosts |
+| Candidate pool size | Try 8, 12, 20, 50 | Checks recall before final ranking | Relevant candidates entering pool, runtime | Larger pool improves recall meaningfully | Low | Completed; final code uses 12 |
+| Reranker on/off | Compare embedding-only vs LLM reranked | Tests whether LLM is useful | Top-3 relevance, consistency, cost | Reranker improves quality enough to justify API | Low | Completed; final code disables reranker |
+| Embedding model | Try OpenRouter models `google/gemini-embedding-2-preview`, `perplexity/pplx-embed-v1-0.6b`, `qwen/qwen3-embedding-4b` | Tests quality tradeoff | Relevance, setup friction, runtime | Better relevance or similar relevance with lower runtime/setup friction | Medium | Completed; final code defaults to OpenAI small |
+| True cosine vs dot product | Normalize vectors before scoring | Aligns implementation with README | Ranking changes and relevance | Rankings improve or remain stable with clearer math | Low | Completed; final code uses cosine |
 
 ## Experiment 1: Representation Ablation
 
 Goal: determine whether embeddings should be generated from only the raw profile fields or from the fuller representation that includes work, education, and derived tags.
 
-Command:
+Historical command used before final cleanup:
 
 ```bash
 python3 -m src.experiments representation-ablation \
@@ -47,7 +47,7 @@ Decision rule:
 
 Goal: determine whether deterministic boosts for parsed hard constraints improve the candidate shortlist before reranking.
 
-Command:
+Historical command used before final cleanup:
 
 ```bash
 python3 -m src.experiments exact-signal-boosts \
@@ -79,7 +79,7 @@ Decision rule:
 
 Goal: determine whether increasing the reranker candidate pool improves recall enough to justify extra reranking context and latency.
 
-Command:
+Historical command used before final cleanup:
 
 ```bash
 python3 -m src.experiments candidate-pool-size \
@@ -127,7 +127,7 @@ Evaluation:
 
 Goal: determine whether the OpenRouter chat reranker improves final ranking quality enough to justify the extra API calls and latency.
 
-Command:
+Historical command used before final cleanup:
 
 ```bash
 python3 -m src.experiments reranker-on-off \
@@ -174,7 +174,7 @@ Evaluation:
 
 Goal: compare embedding model quality, runtime, and setup friction under the current best retrieval settings.
 
-Command:
+Historical command used before final cleanup:
 
 ```bash
 python3 -m src.experiments embedding-model \
@@ -225,7 +225,7 @@ Evaluation:
 
 Goal: determine whether normalizing vectors before scoring changes rankings or relevance compared with unnormalized dot-product scoring.
 
-Command:
+Historical command used before final cleanup:
 
 ```bash
 python3 -m src.experiments true-cosine-vs-dot-product \

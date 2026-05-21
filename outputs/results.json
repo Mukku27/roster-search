@@ -4,23 +4,23 @@
     "results": [
       {
         "actor_id": "linkedin:mikepatel-founder",
-        "score": 0.7175
+        "score": 0.9575
       },
       {
         "actor_id": "linkedin:sarahchen-sf",
-        "score": 0.7159
+        "score": 0.9559
       },
       {
         "actor_id": "linkedin:jessicawong-sf",
-        "score": 0.7097
+        "score": 0.9497
       },
       {
         "actor_id": "linkedin:dwane",
-        "score": 0.6985
+        "score": 0.9386
       },
       {
         "actor_id": "linkedin:anchitjaincfa",
-        "score": 0.6878
+        "score": 0.9278
       }
     ]
   },
@@ -29,23 +29,23 @@
     "results": [
       {
         "actor_id": "linkedin:emilyrodriguez-ux",
-        "score": 0.7421
+        "score": 0.8821
       },
       {
         "actor_id": "linkedin:pradyumn-sinha-1772b53a",
-        "score": 0.7367
+        "score": 0.875
       },
       {
         "actor_id": "linkedin:ishitva",
-        "score": 0.7305
+        "score": 0.8721
       },
       {
         "actor_id": "linkedin:rajkumar-ml",
-        "score": 0.7252
+        "score": 0.8652
       },
       {
         "actor_id": "linkedin:parullmaathur",
-        "score": 0.7187
+        "score": 0.8587
       }
     ]
   },
@@ -54,23 +54,23 @@
     "results": [
       {
         "actor_id": "linkedin:priyashah-fintechmarketing",
-        "score": 0.789
+        "score": 0.989
       },
       {
         "actor_id": "linkedin:davidthompson-fintech",
-        "score": 0.786
+        "score": 0.9861
       },
       {
         "actor_id": "linkedin:alexchen-b2bfintech",
-        "score": 0.754
+        "score": 0.954
       },
       {
         "actor_id": "linkedin:sipraroy",
-        "score": 0.7312
+        "score": 0.8313
       },
       {
         "actor_id": "linkedin:fasna-feroz-363a3219b",
-        "score": 0.7165
+        "score": 0.8165
       }
     ]
   },
@@ -78,24 +78,24 @@
     "query": "someone from blr good with ml",
     "results": [
       {
-        "actor_id": "linkedin:arjunmenon-ml-blr",
-        "score": 0.812
+        "actor_id": "linkedin:mehersaipreetam",
+        "score": 1.0
       },
       {
-        "actor_id": "linkedin:mehersaipreetam",
-        "score": 0.8117
+        "actor_id": "linkedin:arjunmenon-ml-blr",
+        "score": 0.9988
       },
       {
         "actor_id": "linkedin:karthikraja-mleng",
-        "score": 0.7948
+        "score": 0.985
       },
       {
         "actor_id": "linkedin:priyankaverma-mlops",
-        "score": 0.7855
+        "score": 0.9768
       },
       {
         "actor_id": "linkedin:enrique-ferrao",
-        "score": 0.7693
+        "score": 0.9625
       }
     ]
   },
@@ -104,23 +104,23 @@
     "results": [
       {
         "actor_id": "linkedin:robertjohnson-cvmentor",
-        "score": 0.808
+        "score": 1.0
       },
       {
         "actor_id": "linkedin:linachen-visionai",
-        "score": 0.7972
+        "score": 0.9903
       },
       {
         "actor_id": "linkedin:startupwithomkar",
-        "score": 0.7474
+        "score": 0.9453
       },
       {
         "actor_id": "linkedin:rahulluminar",
-        "score": 0.7341
+        "score": 0.9333
       },
       {
         "actor_id": "linkedin:anchitjaincfa",
-        "score": 0.7224
+        "score": 0.9227
       }
     ]
   }

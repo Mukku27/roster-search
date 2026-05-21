@@ -18,40 +18,15 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--debug-output", default="outputs/debug_rankings.json", help="Path for optional debug output.")
     parser.add_argument("--top-k", type=int, default=5, help="Number of actors to return per query.")
     parser.add_argument("--cache-dir", default=".cache/embeddings", help="Embedding cache directory.")
-    parser.add_argument(
-        "--representation",
-        choices=["profile", "full"],
-        default="full",
-        help="Actor text representation used for embeddings.",
-    )
-    parser.add_argument(
-        "--disable-signal-boosts",
-        action="store_true",
-        help="Disable deterministic exact-match boosts during candidate shortlisting.",
-    )
-    parser.add_argument(
-        "--disable-reranker",
-        action="store_true",
-        help="Disable OpenRouter chat reranking and return deterministic shortlist ranking.",
-    )
-    parser.add_argument(
-        "--similarity-metric",
-        choices=["cosine", "dot_product"],
-        default="cosine",
-        help="Vector similarity metric used for candidate shortlisting.",
-    )
     return parser
 
 
 def run(args: argparse.Namespace) -> None:
-    actors = load_actor_documents(args.actors, representation=args.representation)
+    actors = load_actor_documents(args.actors)
     queries = load_queries(args.queries)
     retriever = HybridRetriever.build(
         actors,
         cache_dir=args.cache_dir,
-        use_signal_boosts=not args.disable_signal_boosts,
-        use_reranker=not args.disable_reranker,
-        similarity_metric=args.similarity_metric,
     )
 
     output = []
@@ -71,10 +46,9 @@ def run(args: argparse.Namespace) -> None:
             {
                 "query": query,
                 "embedder": retriever.embedder.name,
-                "retrieval_model": retriever.retrieval_model,
-                "signal_boosts_enabled": retriever.use_signal_boosts,
-                "reranker_enabled": retriever.use_reranker,
-                "similarity_metric": retriever.similarity_metric,
+                "candidate_pool_size": retriever.candidate_pool_size,
+                "signal_boosts_enabled": True,
+                "similarity_metric": "cosine",
                 "results": [
                     {
                         "actor_id": result.actor.actor_id,

@@ -2,66 +2,68 @@
   {
     "query": "Find founders in San Francisco",
     "embedder": "openai/text-embedding-3-small",
-    "retrieval_model": "openai/gpt-4o-mini",
+    "candidate_pool_size": 12,
+    "signal_boosts_enabled": true,
+    "similarity_metric": "cosine",
     "results": [
       {
         "actor_id": "linkedin:mikepatel-founder",
         "name": "Mike Patel",
         "headline": "Founder at HealthTech Innovations | YC S21 | Building AI-powered healthcare solutions",
-        "score": 0.7175,
+        "score": 0.9575,
         "semantic_score": 0.7175,
-        "retrieval_score": 0.7175,
+        "retrieval_score": 0.9575,
         "evidence": [
-          "Founder at HealthTech Innovations",
-          "Location: San Francisco Bay Area"
+          "semantic:0.7175",
+          "hybrid:0.9575"
         ]
       },
       {
         "actor_id": "linkedin:sarahchen-sf",
         "name": "Sarah Chen",
         "headline": "Co-Founder & CEO at CloudFlow AI | Ex-Stripe | Building the future of fintech infrastructure",
-        "score": 0.7159,
+        "score": 0.9559,
         "semantic_score": 0.7159,
-        "retrieval_score": 0.7159,
+        "retrieval_score": 0.9559,
         "evidence": [
-          "Co-Founder & CEO at CloudFlow AI",
-          "Location: San Francisco, California, United States"
+          "semantic:0.7159",
+          "hybrid:0.9559"
         ]
       },
       {
         "actor_id": "linkedin:jessicawong-sf",
         "name": "Jessica Wong",
         "headline": "Co-Founder at EcoCommerce | Sustainable e-commerce platform | Forbes 30 Under 30",
-        "score": 0.7097,
+        "score": 0.9497,
         "semantic_score": 0.7097,
-        "retrieval_score": 0.7097,
+        "retrieval_score": 0.9497,
         "evidence": [
-          "Co-Founder at EcoCommerce",
-          "Location: San Francisco, California, United States"
+          "semantic:0.7097",
+          "hybrid:0.9497"
         ]
       },
       {
         "actor_id": "linkedin:dwane",
         "name": "Anne Dwane",
         "headline": "Co-Founder & Partner at Village Global",
-        "score": 0.6985,
-        "semantic_score": 0.6985,
-        "retrieval_score": 0.6985,
+        "score": 0.9386,
+        "semantic_score": 0.6986,
+        "retrieval_score": 0.9386,
         "evidence": [
-          "Co-Founder & Partner at Village Global",
-          "Location: San Francisco, California, United States"
+          "semantic:0.6986",
+          "hybrid:0.9386"
         ]
       },
       {
         "actor_id": "linkedin:anchitjaincfa",
         "name": "Anchit Jain, CFA",
         "headline": "Making Insurance Smarter, Cheaper & Decentralized | Fintech + Defi + AI | MBA, UC Berkeley | Ex-Goldman Sachs",
-        "score": 0.6878,
+        "score": 0.9278,
         "semantic_score": 0.6878,
-        "retrieval_score": 0.6878,
+        "retrieval_score": 0.9278,
         "evidence": [
-          "BUIDLing at Satsurance",
-          "Location: San Francisco Bay Area"
+          "semantic:0.6878",
+          "hybrid:0.9278"
         ]
       }
     ]
@@ -69,61 +71,68 @@
   {
     "query": "Show me people who worked at Google",
     "embedder": "openai/text-embedding-3-small",
-    "retrieval_model": "openai/gpt-4o-mini",
+    "candidate_pool_size": 12,
+    "signal_boosts_enabled": true,
+    "similarity_metric": "cosine",
     "results": [
       {
         "actor_id": "linkedin:emilyrodriguez-ux",
         "name": "Emily Rodriguez",
         "headline": "Principal UX Designer at Adobe | Ex-Google | Design Systems Expert",
-        "score": 0.7421,
+        "score": 0.8821,
         "semantic_score": 0.7421,
-        "retrieval_score": 0.7421,
+        "retrieval_score": 0.8821,
         "evidence": [
-          "Principal UX Designer at Adobe | Ex-Google | Design Systems Expert"
+          "semantic:0.7421",
+          "hybrid:0.8821"
         ]
       },
       {
         "actor_id": "linkedin:pradyumn-sinha-1772b53a",
         "name": "Pradyumn Sinha",
         "headline": "Quant Dev at Millennium | ex-Google, Tower Research Capital",
-        "score": 0.7367,
-        "semantic_score": 0.7367,
-        "retrieval_score": 0.7367,
+        "score": 0.875,
+        "semantic_score": 0.735,
+        "retrieval_score": 0.875,
         "evidence": [
-          "Quant Dev at Millennium | ex-Google, Tower Research Capital"
+          "semantic:0.7350",
+          "hybrid:0.8750"
         ]
       },
       {
         "actor_id": "linkedin:ishitva",
         "name": "Ishitva Goel",
         "headline": "Lead, Technology at Nagarro",
-        "score": 0.7305,
-        "semantic_score": 0.7305,
-        "retrieval_score": 0.7305,
+        "score": 0.8721,
+        "semantic_score": 0.7321,
+        "retrieval_score": 0.8721,
         "evidence": [
-          "Associate Lead, Technology | Tools Developer at Google (Offshore Development Centre) via GlobalLogic"
+          "semantic:0.7321",
+          "hybrid:0.8721"
         ]
       },
       {
         "actor_id": "linkedin:rajkumar-ml",
         "name": "Raj Kumar",
         "headline": "Senior ML Engineer at Netflix | Ex-Google Brain | PhD Stanford",
-        "score": 0.7252,
+        "score": 0.8652,
         "semantic_score": 0.7252,
-        "retrieval_score": 0.7252,
+        "retrieval_score": 0.8652,
         "evidence": [
-          "Senior ML Engineer at Netflix | Ex-Google Brain"
+          "semantic:0.7252",
+          "hybrid:0.8652"
         ]
       },
       {
         "actor_id": "linkedin:parullmaathur",
         "name": "Parul M.",
         "headline": "Vice President, Talent",
-        "score": 0.7187,
+        "score": 0.8587,
         "semantic_score": 0.7187,
-        "retrieval_score": 0.7187,
+        "retrieval_score": 0.8587,
         "evidence": [
-          "Vice President, Talent | Ex-Google"
+          "semantic:0.7187",
+          "hybrid:0.8587"
         ]
       }
     ]
@@ -131,69 +140,68 @@
   {
     "query": "Marketing experts in fintech",
     "embedder": "openai/text-embedding-3-small",
-    "retrieval_model": "openai/gpt-4o-mini",
+    "candidate_pool_size": 12,
+    "signal_boosts_enabled": true,
+    "similarity_metric": "cosine",
     "results": [
       {
         "actor_id": "linkedin:priyashah-fintechmarketing",
         "name": "Priya Shah",
         "headline": "Director of Growth Marketing at Chime | Fintech Growth Expert | Performance Marketing Specialist",
-        "score": 0.789,
+        "score": 0.989,
         "semantic_score": 0.789,
-        "retrieval_score": 0.789,
+        "retrieval_score": 0.989,
         "evidence": [
-          "Director of Growth Marketing at Chime",
-          "Fintech Growth Expert",
-          "Performance Marketing Specialist"
+          "semantic:0.7890",
+          "hybrid:0.9890"
         ]
       },
       {
         "actor_id": "linkedin:davidthompson-fintech",
         "name": "David Thompson",
         "headline": "Head of Marketing at Plaid | Fintech Marketing Expert | Ex-Stripe, Robinhood",
-        "score": 0.786,
-        "semantic_score": 0.786,
-        "retrieval_score": 0.786,
+        "score": 0.9861,
+        "semantic_score": 0.7861,
+        "retrieval_score": 0.9861,
         "evidence": [
-          "Head of Marketing at Plaid",
-          "Fintech Marketing Expert",
-          "Ex-Stripe, Robinhood"
+          "semantic:0.7861",
+          "hybrid:0.9861"
         ]
       },
       {
         "actor_id": "linkedin:alexchen-b2bfintech",
         "name": "Alex Chen",
         "headline": "VP Marketing at Brex | B2B Fintech Marketing Leader | Ex-Coinbase",
-        "score": 0.754,
+        "score": 0.954,
         "semantic_score": 0.754,
-        "retrieval_score": 0.754,
+        "retrieval_score": 0.954,
         "evidence": [
-          "VP Marketing at Brex",
-          "B2B Fintech Marketing Leader",
-          "Ex-Coinbase"
+          "semantic:0.7540",
+          "hybrid:0.9540"
         ]
       },
       {
         "actor_id": "linkedin:sipraroy",
         "name": "Sipra Roy Halteman",
         "headline": "Growth & Marketing Leader | Working Mom",
-        "score": 0.7312,
-        "semantic_score": 0.7312,
-        "retrieval_score": 0.7312,
+        "score": 0.8313,
+        "semantic_score": 0.7313,
+        "retrieval_score": 0.8313,
         "evidence": [
-          "Head of Marketing at Jump - Advisor AI",
-          "Growth & Marketing Leader"
+          "semantic:0.7313",
+          "hybrid:0.8313"
         ]
       },
       {
         "actor_id": "linkedin:fasna-feroz-363a3219b",
         "name": "Fasna Feroz",
         "headline": "Marketing Professional | Expert in Social Media Marketing, Google Analytics, and Email Marketing",
-        "score": 0.7165,
+        "score": 0.8165,
         "semantic_score": 0.7165,
-        "retrieval_score": 0.7165,
+        "retrieval_score": 0.8165,
         "evidence": [
-          "Marketing Professional",
-          "Expert in Social Media Marketing, Google Analytics, and Email Marketing"
+          "semantic:0.7165",
+          "hybrid:0.8165"
         ]
       }
     ]
@@ -201,75 +209,68 @@
   {
     "query": "someone from blr good with ml",
     "embedder": "openai/text-embedding-3-small",
-    "retrieval_model": "openai/gpt-4o-mini",
+    "candidate_pool_size": 12,
+    "signal_boosts_enabled": true,
+    "similarity_metric": "cosine",
     "results": [
-      {
-        "actor_id": "linkedin:arjunmenon-ml-blr",
-        "name": "Arjun Menon",
-        "headline": "Senior ML Engineer at Flipkart | Building recommendation systems at scale | IIT Bombay | Bangalore",
-        "score": 0.812,
-        "semantic_score": 0.812,
-        "retrieval_score": 0.812,
-        "evidence": [
-          "Senior ML Engineer at Flipkart",
-          "Building recommendation systems at scale",
-          "Located in Bengaluru",
-          "Skills in artificial intelligence and machine learning"
-        ]
-      },
       {
         "actor_id": "linkedin:mehersaipreetam",
         "name": "Meher Sai Preetam Madiraju",
         "headline": "Data Scientist at Tiger Analytics | Georgia Tech Graduate Student",
-        "score": 0.8117,
+        "score": 1.0,
         "semantic_score": 0.8117,
-        "retrieval_score": 0.8117,
+        "retrieval_score": 1.0,
         "evidence": [
-          "Data Scientist at Tiger Analytics",
-          "Georgia Tech Graduate Student",
-          "Located in Bengaluru",
-          "Skills in artificial intelligence and machine learning"
+          "semantic:0.8117",
+          "hybrid:1.1317"
+        ]
+      },
+      {
+        "actor_id": "linkedin:arjunmenon-ml-blr",
+        "name": "Arjun Menon",
+        "headline": "Senior ML Engineer at Flipkart | Building recommendation systems at scale | IIT Bombay | Bangalore",
+        "score": 0.9988,
+        "semantic_score": 0.8104,
+        "retrieval_score": 0.9988,
+        "evidence": [
+          "semantic:0.8104",
+          "hybrid:1.1304"
         ]
       },
       {
         "actor_id": "linkedin:karthikraja-mleng",
         "name": "Karthik Raja",
         "headline": "Staff ML Engineer at Swiggy | Building food delivery optimization with AI | Bangalore",
-        "score": 0.7948,
+        "score": 0.985,
         "semantic_score": 0.7948,
-        "retrieval_score": 0.7948,
+        "retrieval_score": 0.985,
         "evidence": [
-          "Staff ML Engineer at Swiggy",
-          "Building food delivery optimization with AI",
-          "Located in Bengaluru",
-          "Skills in artificial intelligence and machine learning"
+          "semantic:0.7948",
+          "hybrid:1.1148"
         ]
       },
       {
         "actor_id": "linkedin:priyankaverma-mlops",
         "name": "Priyanka Verma",
         "headline": "ML Research Scientist at Microsoft Research India | NLP & Computer Vision | PhD IISc | Bangalore",
-        "score": 0.7855,
+        "score": 0.9768,
         "semantic_score": 0.7855,
-        "retrieval_score": 0.7855,
+        "retrieval_score": 0.9768,
         "evidence": [
-          "ML Research Scientist at Microsoft Research India",
-          "NLP & Computer Vision",
-          "Located in Bengaluru",
-          "Skills in artificial intelligence and machine learning"
+          "semantic:0.7855",
+          "hybrid:1.1055"
         ]
       },
       {
         "actor_id": "linkedin:enrique-ferrao",
         "name": "Enrique Ferrao",
         "headline": "Co-Founder, CTO at Pipeshift (YC S24)",
-        "score": 0.7693,
+        "score": 0.9625,
         "semantic_score": 0.7693,
-        "retrieval_score": 0.7693,
+        "retrieval_score": 0.9625,
         "evidence": [
-          "Co-Founder, CTO at Pipeshift (YC S24)",
-          "Located in Bengaluru",
-          "Skills in artificial intelligence and machine learning"
+          "semantic:0.7693",
+          "hybrid:1.0893"
         ]
       }
     ]
@@ -277,66 +278,68 @@
   {
     "query": "someone who can mentor me for my startup for vison stuff",
     "embedder": "openai/text-embedding-3-small",
-    "retrieval_model": "openai/gpt-4o-mini",
+    "candidate_pool_size": 12,
+    "signal_boosts_enabled": true,
+    "similarity_metric": "cosine",
     "results": [
       {
         "actor_id": "linkedin:robertjohnson-cvmentor",
         "name": "Robert Johnson",
         "headline": "Computer Vision Expert | Ex-Tesla Autopilot | Startup Advisor | Helping founders build vision AI products",
-        "score": 0.808,
+        "score": 1.0,
         "semantic_score": 0.808,
-        "retrieval_score": 0.808,
+        "retrieval_score": 1.0,
         "evidence": [
-          "Computer Vision Expert | Ex-Tesla Autopilot | Startup Advisor | Helping founders build vision AI products",
-          "Independent Computer Vision Consultant & Startup Advisor"
+          "semantic:0.8080",
+          "hybrid:1.1080"
         ]
       },
       {
         "actor_id": "linkedin:linachen-visionai",
         "name": "Lina Chen",
         "headline": "Co-Founder at VisionAI Labs (acq. by Microsoft) | Computer Vision Mentor | Angel Investor",
-        "score": 0.7972,
+        "score": 0.9903,
         "semantic_score": 0.7972,
-        "retrieval_score": 0.7972,
+        "retrieval_score": 0.9903,
         "evidence": [
-          "Co-Founder at VisionAI Labs (acq. by Microsoft) | Computer Vision Mentor | Angel Investor",
-          "Startup Advisor & Angel Investor"
+          "semantic:0.7972",
+          "hybrid:1.0972"
         ]
       },
       {
         "actor_id": "linkedin:startupwithomkar",
         "name": "Omkar Kulkarni",
         "headline": "CEO @ Maha Accelerator | VC & Global Ecosystem Builder | Helped 200+ Startups Raise Funding",
-        "score": 0.7474,
+        "score": 0.9453,
         "semantic_score": 0.7474,
-        "retrieval_score": 0.7474,
+        "retrieval_score": 0.9453,
         "evidence": [
-          "CEO @ Maha Accelerator | VC & Global Ecosystem Builder | Helped 200+ Startups Raise Funding",
-          "Chief Executive Officer"
+          "semantic:0.7474",
+          "hybrid:1.0474"
         ]
       },
       {
         "actor_id": "linkedin:rahulluminar",
         "name": "Rahul Mohanakumar",
         "headline": "Founder & MD at Luminar Technolab | Helping Students to Land IT Jobs | 7000+ IT Fresher Placements Within 6 Years",
-        "score": 0.7341,
+        "score": 0.9333,
         "semantic_score": 0.7341,
-        "retrieval_score": 0.7341,
+        "retrieval_score": 0.9333,
         "evidence": [
-          "Founder & MD at Luminar Technolab | Helping Students to Land IT Jobs | 7000+ IT Fresher Placements Within 6 Years",
-          "Founder & MD"
+          "semantic:0.7341",
+          "hybrid:1.0341"
         ]
       },
       {
         "actor_id": "linkedin:anchitjaincfa",
         "name": "Anchit Jain, CFA",
         "headline": "Making Insurance Smarter, Cheaper & Decentralized | Fintech + Defi + AI | MBA, UC Berkeley | Ex-Goldman Sachs",
-        "score": 0.7224,
+        "score": 0.9227,
         "semantic_score": 0.7224,
-        "retrieval_score": 0.7224,
+        "retrieval_score": 0.9227,
         "evidence": [
-          "Making Insurance Smarter, Cheaper & Decentralized | Fintech + Defi + AI | MBA, UC Berkeley | Ex-Goldman Sachs",
-          "BUIDLing"
+          "semantic:0.7224",
+          "hybrid:1.0224"
         ]
       }
     ]
