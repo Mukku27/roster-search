@@ -103,6 +103,7 @@ def run_batch(
                         "headline": result.actor.headline,
                         "score": round(result.score, 4),
                         "dense_score": round(result.dense_score, 4),
+                        "lexical_score": round(result.lexical_score, 4),
                         "evidence": list(result.evidence),
                     }
                     for result in ranked

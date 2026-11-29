@@ -1,6 +1,6 @@
 # Roster
 
-Roster ranks people in a professional directory from a natural-language query. It combines a dense embedding of each profile with structured facets for location, employer, role, skill, and intent, then returns a score and the evidence behind it.
+Roster ranks people in a professional directory from a natural-language query. It combines a dense embedding, BM25, and structured facets for location, employer, role, skill, and intent, then returns a score and the evidence behind it.
 
 The checked-in directory is fictional, so the project runs from a clone with no API key and no external services. A semantic embedding model is optional.
 
@@ -35,14 +35,19 @@ Commands expect to be run from the repository root, where `data/` lives.
   "results": [
     {
       "actor_id": "directory:jonah-ellison",
-      "score": 0.788,
-      "evidence": ["dense:0.7307", "location:san francisco", "role:founder"]
+      "score": 0.8414,
+      "evidence": [
+        "dense:0.7307",
+        "lexical:0.9974",
+        "location:san francisco",
+        "role:founder"
+      ]
     }
   ]
 }
 ```
 
-`actor_id` is the primary platform identity, not an id buried in a job record. `score` is in `[0, 1]`. `evidence` lists the dense similarity and each facet that fired. `outputs/debug_rankings.json` adds the name and headline for reading the ranking by hand.
+`actor_id` is the primary platform identity, not an id buried in a job record. `score` is in `[0, 1]`. `evidence` lists the dense similarity, the normalized BM25 score, and each facet that fired. `outputs/debug_rankings.json` adds the name and headline for reading the ranking by hand.
 
 ## How a profile becomes searchable
 
@@ -63,13 +68,17 @@ A company in the fintech employer list (Stripe, Plaid, Brex, and the rest of tha
 
 ## How ranking works
 
-For every profile:
+Every profile is scored. There is no approximate index and no model reranker.
 
-1. Embed the expanded query and compare it to the profile vector with cosine similarity, rescaled from `[-1, 1]` to `[0, 1]`.
-2. Combine that similarity with the facet hits: `0.75 * dense + location + company + role + skills + intents + completeness`.
-3. Clamp the sum to `[0, 1]` and sort. Ties break on the unclamped sum, then on `actor_id`.
+```text
+score = clamp(0.55 * dense + 0.20 * lexical + facet weights)
+```
 
-Facet weights live in `roster/features.py`: 0.12 location, 0.14 company, 0.12 founder, 0.10 per skill group, 0.08 per intent group, and 0.10 when every requested skill group and every requested intent group matches. The evidence list shows the unscaled dense similarity, not the 0.75 term.
+- `dense` is cosine similarity rescaled from `[-1, 1]` to `[0, 1]`.
+- `lexical` is Okapi BM25, min-max normalized across the directory for that query.
+- Facet weights, from `roster/features.py`: 0.12 location, 0.14 company, 0.12 founder, 0.10 per skill group, 0.08 per intent group, and 0.10 when every requested skill group and every requested intent group matches.
+
+Ties break on the unclamped sum, then on `actor_id`. Evidence lists the unweighted dense and lexical values plus each facet that fired. The longer version, including why the default embedder and BM25 are correlated, is in [docs/architecture.md](docs/architecture.md).
 
 The default embedder is `hashing-v1`, a signed feature hash over tokens and token pairs. It is deterministic and local. It is not a semantic model: profiles that share words score well, and paraphrases that share no words do not. Use it for tests, demos, and as a stand-in when no API key is available.
 
@@ -96,7 +105,8 @@ An LLM reranker is not part of the path. On a directory this size the facet feat
 ```text
 roster/           retrieval library and CLI
 data/             fictional directory, demo queries, and the schema notes
-tests/            unit tests and the directory tag contract
+docs/             retrieval architecture
+tests/            unit tests, BM25 checks, and the directory ranking contract
 outputs/          generated rankings from `roster run`
 ```
 

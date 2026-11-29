@@ -45,4 +45,5 @@ class RankedResult:
     actor: ActorDocument
     score: float
     dense_score: float
+    lexical_score: float
     evidence: tuple[str, ...]

@@ -1,8 +1,8 @@
-"""Exact dense retrieval plus structured facet features.
+"""Exact hybrid retrieval: dense similarity, BM25, and structured facets.
 
 The directory checked in with this project is small, so every profile is
-scored. The embedder is replaceable; the feature layer does not care which
-model produced the vectors.
+scored. The embedder is replaceable; BM25 and the feature layer do not care
+which model produced the vectors.
 """
 
 from __future__ import annotations
@@ -10,15 +10,18 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
+from .bm25 import BM25Index, normalize_scores
 from .embeddings import Embedder, get_embedder, load_or_create_embeddings
 from .facets import company_vocabulary, parse_query
 from .features import feature_hits
 from .models import ActorDocument, ParsedQuery, RankedResult
+from .text import content_tokens
 
 
-# Dense similarity is already in [0, 1]. Scaling it leaves room for facet
-# weights so a fully matched profile does not collapse to a clamped 1.0.
-DENSE_WEIGHT = 0.75
+# Dense similarity and normalized BM25 are both in [0, 1]. These weights leave
+# room for facet bonuses so a fully matched profile does not clamp to 1.0.
+DENSE_WEIGHT = 0.55
+LEXICAL_WEIGHT = 0.20
 
 
 def cosine_similarity(left: list[float], right: list[float]) -> float:
@@ -51,6 +54,7 @@ class HybridRetriever:
     actors: list[ActorDocument]
     embedder: Embedder
     actor_vectors: list[list[float]]
+    lexical_index: BM25Index
     company_names: tuple[str, ...]
 
     @classmethod
@@ -69,6 +73,7 @@ class HybridRetriever:
             actors=actors,
             embedder=chosen,
             actor_vectors=vectors,
+            lexical_index=BM25Index([content_tokens(actor.search_text) for actor in actors]),
             company_names=company_vocabulary(companies),
         )
 
@@ -82,20 +87,22 @@ class HybridRetriever:
 
     def _rank(self, parsed: ParsedQuery) -> list[RankedResult]:
         query_vector = self.embedder.encode([parsed.expanded], input_type="search_query")[0]
-        rows: list[tuple[float, float, ActorDocument, tuple[str, ...]]] = []
-        for actor, vector in zip(self.actors, self.actor_vectors, strict=True):
+        lexical_scores = normalize_scores(self.lexical_index.scores(content_tokens(parsed.expanded)))
+        rows: list[tuple[float, float, float, ActorDocument, tuple[str, ...]]] = []
+        for actor, vector, lexical_score in zip(self.actors, self.actor_vectors, lexical_scores, strict=True):
             dense_score = dense_similarity(query_vector, vector)
             hits = feature_hits(parsed, actor)
-            raw = DENSE_WEIGHT * dense_score + sum(hit.weight for hit in hits)
-            evidence = (f"dense:{dense_score:.4f}", *(hit.key for hit in hits))
-            rows.append((raw, dense_score, actor, evidence))
-        rows.sort(key=lambda row: (-row[0], row[2].actor_id))
+            raw = DENSE_WEIGHT * dense_score + LEXICAL_WEIGHT * lexical_score + sum(hit.weight for hit in hits)
+            evidence = (f"dense:{dense_score:.4f}", f"lexical:{lexical_score:.4f}", *(hit.key for hit in hits))
+            rows.append((raw, dense_score, lexical_score, actor, evidence))
+        rows.sort(key=lambda row: (-row[0], row[3].actor_id))
         return [
             RankedResult(
                 actor=actor,
                 score=clamp_score(raw),
                 dense_score=dense_score,
+                lexical_score=lexical_score,
                 evidence=evidence,
             )
-            for raw, dense_score, actor, evidence in rows
+            for raw, dense_score, lexical_score, actor, evidence in rows
         ]

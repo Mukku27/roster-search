@@ -5,44 +5,49 @@
     "results": [
       {
         "actor_id": "directory:jonah-ellison",
-        "score": 0.788,
+        "score": 0.8414,
         "evidence": [
           "dense:0.7307",
+          "lexical:0.9974",
           "location:san francisco",
           "role:founder"
         ]
       },
       {
         "actor_id": "directory:lena-ortiz",
-        "score": 0.7862,
+        "score": 0.8406,
         "evidence": [
           "dense:0.7283",
+          "lexical:1.0000",
           "location:san francisco",
           "role:founder"
         ]
       },
       {
         "actor_id": "directory:maya-kapoor",
-        "score": 0.7657,
+        "score": 0.8234,
         "evidence": [
           "dense:0.7010",
+          "lexical:0.9895",
           "location:san francisco",
           "role:founder"
         ]
       },
       {
         "actor_id": "directory:samir-shah",
-        "score": 0.667,
+        "score": 0.6447,
         "evidence": [
           "dense:0.7293",
+          "lexical:0.6179",
           "location:san francisco"
         ]
       },
       {
         "actor_id": "directory:felix-nguyen",
-        "score": 0.6544,
+        "score": 0.633,
         "evidence": [
           "dense:0.7125",
+          "lexical:0.6059",
           "location:san francisco"
         ]
       }
@@ -53,42 +58,47 @@
     "embedder": "hashing-v1-256",
     "results": [
       {
-        "actor_id": "directory:leo-martins",
-        "score": 0.5732,
-        "evidence": [
-          "dense:0.5777",
-          "company:google"
-        ]
-      },
-      {
-        "actor_id": "directory:farah-qureshi",
-        "score": 0.5641,
-        "evidence": [
-          "dense:0.5655",
-          "company:google"
-        ]
-      },
-      {
         "actor_id": "directory:nina-choudhury",
-        "score": 0.5569,
+        "score": 0.6458,
         "evidence": [
           "dense:0.5559",
+          "lexical:1.0000",
           "company:google"
         ]
       },
       {
         "actor_id": "directory:hannah-brooks",
-        "score": 0.5425,
+        "score": 0.6255,
         "evidence": [
           "dense:0.5367",
+          "lexical:0.9513",
           "company:google"
         ]
       },
       {
-        "actor_id": "directory:ruth-keller",
-        "score": 0.4478,
+        "actor_id": "directory:leo-martins",
+        "score": 0.574,
         "evidence": [
-          "dense:0.5970"
+          "dense:0.5777",
+          "lexical:0.5813",
+          "company:google"
+        ]
+      },
+      {
+        "actor_id": "directory:farah-qureshi",
+        "score": 0.5673,
+        "evidence": [
+          "dense:0.5655",
+          "lexical:0.5813",
+          "company:google"
+        ]
+      },
+      {
+        "actor_id": "directory:owen-blake",
+        "score": 0.3662,
+        "evidence": [
+          "dense:0.5521",
+          "lexical:0.3124"
         ]
       }
     ]
@@ -99,45 +109,50 @@
     "results": [
       {
         "actor_id": "directory:priya-shah",
-        "score": 0.7498,
+        "score": 0.8026,
         "evidence": [
           "dense:0.7331",
-          "skill:fintech",
-          "skill:marketing"
-        ]
-      },
-      {
-        "actor_id": "directory:rebecca-stone",
-        "score": 0.6889,
-        "evidence": [
-          "dense:0.6519",
+          "lexical:0.9968",
           "skill:fintech",
           "skill:marketing"
         ]
       },
       {
         "actor_id": "directory:noah-klein",
-        "score": 0.6885,
+        "score": 0.7582,
         "evidence": [
           "dense:0.6514",
+          "lexical:1.0000",
+          "skill:fintech",
+          "skill:marketing"
+        ]
+      },
+      {
+        "actor_id": "directory:rebecca-stone",
+        "score": 0.7554,
+        "evidence": [
+          "dense:0.6519",
+          "lexical:0.9844",
           "skill:fintech",
           "skill:marketing"
         ]
       },
       {
         "actor_id": "directory:elena-vasquez",
-        "score": 0.6305,
+        "score": 0.7111,
         "evidence": [
           "dense:0.5740",
+          "lexical:0.9772",
           "skill:fintech",
           "skill:marketing"
         ]
       },
       {
         "actor_id": "directory:david-okonkwo",
-        "score": 0.5713,
+        "score": 0.5581,
         "evidence": [
           "dense:0.6283",
+          "lexical:0.5626",
           "skill:marketing"
         ]
       }
@@ -149,45 +164,50 @@
     "results": [
       {
         "actor_id": "directory:meera-iyer",
-        "score": 0.7206,
+        "score": 0.7862,
         "evidence": [
           "dense:0.6675",
+          "lexical:0.9957",
           "location:bengaluru",
           "skill:machine learning"
         ]
       },
       {
         "actor_id": "directory:yuki-tanaka",
-        "score": 0.6995,
+        "score": 0.7621,
         "evidence": [
           "dense:0.6394",
+          "lexical:0.9524",
           "location:bengaluru",
           "skill:machine learning"
         ]
       },
       {
         "actor_id": "directory:rohan-gupta",
-        "score": 0.6958,
+        "score": 0.7602,
         "evidence": [
           "dense:0.6344",
-          "location:bengaluru",
-          "skill:machine learning"
-        ]
-      },
-      {
-        "actor_id": "directory:anika-bose",
-        "score": 0.6832,
-        "evidence": [
-          "dense:0.6176",
+          "lexical:0.9565",
           "location:bengaluru",
           "skill:machine learning"
         ]
       },
       {
         "actor_id": "directory:farah-qureshi",
-        "score": 0.6745,
+        "score": 0.7533,
         "evidence": [
           "dense:0.6060",
+          "lexical:1.0000",
+          "location:bengaluru",
+          "skill:machine learning"
+        ]
+      },
+      {
+        "actor_id": "directory:anika-bose",
+        "score": 0.7395,
+        "evidence": [
+          "dense:0.6176",
+          "lexical:0.8991",
           "location:bengaluru",
           "skill:machine learning"
         ]
@@ -200,20 +220,10 @@
     "results": [
       {
         "actor_id": "directory:victor-alvarez",
-        "score": 0.8237,
+        "score": 0.9,
         "evidence": [
           "dense:0.6182",
-          "skill:computer vision",
-          "intent:mentor",
-          "intent:startup",
-          "completeness:skill+intent"
-        ]
-      },
-      {
-        "actor_id": "directory:helen-cho",
-        "score": 0.8192,
-        "evidence": [
-          "dense:0.6122",
+          "lexical:1.0000",
           "skill:computer vision",
           "intent:mentor",
           "intent:startup",
@@ -222,9 +232,22 @@
       },
       {
         "actor_id": "directory:paul-adler",
-        "score": 0.8007,
+        "score": 0.88,
         "evidence": [
           "dense:0.5876",
+          "lexical:0.9841",
+          "skill:computer vision",
+          "intent:mentor",
+          "intent:startup",
+          "completeness:skill+intent"
+        ]
+      },
+      {
+        "actor_id": "directory:helen-cho",
+        "score": 0.8765,
+        "evidence": [
+          "dense:0.6122",
+          "lexical:0.8986",
           "skill:computer vision",
           "intent:mentor",
           "intent:startup",
@@ -233,18 +256,20 @@
       },
       {
         "actor_id": "directory:tom-becker",
-        "score": 0.6609,
+        "score": 0.6507,
         "evidence": [
           "dense:0.6679",
+          "lexical:0.6169",
           "intent:mentor",
           "intent:startup"
         ]
       },
       {
-        "actor_id": "directory:nora-feldman",
-        "score": 0.6171,
+        "actor_id": "directory:ruth-keller",
+        "score": 0.5977,
         "evidence": [
-          "dense:0.6094",
+          "dense:0.6041",
+          "lexical:0.5273",
           "intent:mentor",
           "intent:startup"
         ]
@@ -257,9 +282,10 @@
     "results": [
       {
         "actor_id": "directory:tom-becker",
-        "score": 0.7682,
+        "score": 0.8273,
         "evidence": [
           "dense:0.7043",
+          "lexical:1.0000",
           "intent:mentor",
           "intent:startup",
           "intent:fundraising"
@@ -267,9 +293,10 @@
       },
       {
         "actor_id": "directory:ruth-keller",
-        "score": 0.735,
+        "score": 0.7811,
         "evidence": [
           "dense:0.6600",
+          "lexical:0.8904",
           "intent:mentor",
           "intent:startup",
           "intent:fundraising"
@@ -277,9 +304,10 @@
       },
       {
         "actor_id": "directory:nora-feldman",
-        "score": 0.7149,
+        "score": 0.759,
         "evidence": [
           "dense:0.6332",
+          "lexical:0.8538",
           "intent:mentor",
           "intent:startup",
           "intent:fundraising"
@@ -287,20 +315,22 @@
       },
       {
         "actor_id": "directory:yuki-tanaka",
-        "score": 0.6747,
+        "score": 0.6513,
         "evidence": [
           "dense:0.6863",
+          "lexical:0.5693",
           "intent:mentor",
           "intent:startup"
         ]
       },
       {
-        "actor_id": "directory:amira-hassan",
-        "score": 0.6081,
+        "actor_id": "directory:victor-alvarez",
+        "score": 0.5894,
         "evidence": [
-          "dense:0.5974",
-          "intent:startup",
-          "intent:fundraising"
+          "dense:0.5764",
+          "lexical:0.5620",
+          "intent:mentor",
+          "intent:startup"
         ]
       }
     ]
@@ -311,45 +341,50 @@
     "results": [
       {
         "actor_id": "directory:rita-alvarez",
-        "score": 0.8386,
+        "score": 0.8737,
         "evidence": [
           "dense:0.8248",
+          "lexical:1.0000",
           "location:san francisco",
           "skill:machine learning"
         ]
       },
       {
         "actor_id": "directory:felix-nguyen",
-        "score": 0.8324,
+        "score": 0.8691,
         "evidence": [
           "dense:0.8165",
+          "lexical:1.0000",
           "location:san francisco",
           "skill:machine learning"
         ]
       },
       {
         "actor_id": "directory:caleb-ward",
-        "score": 0.82,
+        "score": 0.8586,
         "evidence": [
           "dense:0.8000",
+          "lexical:0.9931",
           "location:san francisco",
           "skill:machine learning"
         ]
       },
       {
-        "actor_id": "directory:chris-dalton",
-        "score": 0.622,
+        "actor_id": "directory:anika-bose",
+        "score": 0.6034,
         "evidence": [
-          "dense:0.6693",
-          "location:san francisco"
+          "dense:0.6720",
+          "lexical:0.6690",
+          "skill:machine learning"
         ]
       },
       {
-        "actor_id": "directory:maya-kapoor",
-        "score": 0.6188,
+        "actor_id": "directory:meera-iyer",
+        "score": 0.5844,
         "evidence": [
-          "dense:0.6651",
-          "location:san francisco"
+          "dense:0.6397",
+          "lexical:0.6630",
+          "skill:machine learning"
         ]
       }
     ]
@@ -360,40 +395,45 @@
     "results": [
       {
         "actor_id": "directory:jordan-hale",
-        "score": 0.5834,
+        "score": 0.6589,
         "evidence": [
           "dense:0.5912",
-          "company:stripe"
-        ]
-      },
-      {
-        "actor_id": "directory:priya-shah",
-        "score": 0.5484,
-        "evidence": [
-          "dense:0.5445",
+          "lexical:0.9688",
           "company:stripe"
         ]
       },
       {
         "actor_id": "directory:samir-shah",
-        "score": 0.538,
+        "score": 0.6319,
         "evidence": [
           "dense:0.5307",
+          "lexical:1.0000",
           "company:stripe"
         ]
       },
       {
-        "actor_id": "directory:david-okonkwo",
-        "score": 0.4138,
+        "actor_id": "directory:priya-shah",
+        "score": 0.6019,
         "evidence": [
-          "dense:0.5517"
+          "dense:0.5445",
+          "lexical:0.8122",
+          "company:stripe"
         ]
       },
       {
-        "actor_id": "directory:noah-klein",
-        "score": 0.3994,
+        "actor_id": "directory:nina-choudhury",
+        "score": 0.3942,
         "evidence": [
-          "dense:0.5325"
+          "dense:0.4760",
+          "lexical:0.6619"
+        ]
+      },
+      {
+        "actor_id": "directory:hannah-brooks",
+        "score": 0.3936,
+        "evidence": [
+          "dense:0.4916",
+          "lexical:0.6159"
         ]
       }
     ]
