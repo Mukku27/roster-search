@@ -7,10 +7,12 @@
         "actor_id": "directory:jonah-ellison",
         "name": "Jonah Ellison",
         "headline": "Co-founder at Lumenfield | San Francisco",
-        "score": 0.788,
+        "score": 0.8414,
         "dense_score": 0.7307,
+        "lexical_score": 0.9974,
         "evidence": [
           "dense:0.7307",
+          "lexical:0.9974",
           "location:san francisco",
           "role:founder"
         ]
@@ -19,10 +21,12 @@
         "actor_id": "directory:lena-ortiz",
         "name": "Lena Ortiz",
         "headline": "Founder at Fieldnote | San Francisco Bay Area",
-        "score": 0.7862,
+        "score": 0.8406,
         "dense_score": 0.7283,
+        "lexical_score": 1.0,
         "evidence": [
           "dense:0.7283",
+          "lexical:1.0000",
           "location:san francisco",
           "role:founder"
         ]
@@ -31,10 +35,12 @@
         "actor_id": "directory:maya-kapoor",
         "name": "Maya Kapoor",
         "headline": "Founder at Northwind Health | San Francisco",
-        "score": 0.7657,
+        "score": 0.8234,
         "dense_score": 0.701,
+        "lexical_score": 0.9895,
         "evidence": [
           "dense:0.7010",
+          "lexical:0.9895",
           "location:san francisco",
           "role:founder"
         ]
@@ -43,10 +49,12 @@
         "actor_id": "directory:samir-shah",
         "name": "Samir Shah",
         "headline": "Backend engineer at Stripe | San Francisco",
-        "score": 0.667,
+        "score": 0.6447,
         "dense_score": 0.7293,
+        "lexical_score": 0.6179,
         "evidence": [
           "dense:0.7293",
+          "lexical:0.6179",
           "location:san francisco"
         ]
       },
@@ -54,10 +62,12 @@
         "actor_id": "directory:felix-nguyen",
         "name": "Felix Nguyen",
         "headline": "Machine learning engineer | San Francisco",
-        "score": 0.6544,
+        "score": 0.633,
         "dense_score": 0.7125,
+        "lexical_score": 0.6059,
         "evidence": [
           "dense:0.7125",
+          "lexical:0.6059",
           "location:san francisco"
         ]
       }
@@ -68,35 +78,15 @@
     "embedder": "hashing-v1-256",
     "results": [
       {
-        "actor_id": "directory:leo-martins",
-        "name": "Leo Martins",
-        "headline": "Software engineer at Google | Mountain View",
-        "score": 0.5732,
-        "dense_score": 0.5777,
-        "evidence": [
-          "dense:0.5777",
-          "company:google"
-        ]
-      },
-      {
-        "actor_id": "directory:farah-qureshi",
-        "name": "Farah Qureshi",
-        "headline": "Machine learning engineer at Google | Bengaluru",
-        "score": 0.5641,
-        "dense_score": 0.5655,
-        "evidence": [
-          "dense:0.5655",
-          "company:google"
-        ]
-      },
-      {
         "actor_id": "directory:nina-choudhury",
         "name": "Nina Choudhury",
         "headline": "Product manager | Ex-Google | London",
-        "score": 0.5569,
+        "score": 0.6458,
         "dense_score": 0.5559,
+        "lexical_score": 1.0,
         "evidence": [
           "dense:0.5559",
+          "lexical:1.0000",
           "company:google"
         ]
       },
@@ -104,21 +94,51 @@
         "actor_id": "directory:hannah-brooks",
         "name": "Hannah Brooks",
         "headline": "Staff software engineer | Ex-Google | Seattle",
-        "score": 0.5425,
+        "score": 0.6255,
         "dense_score": 0.5367,
+        "lexical_score": 0.9513,
         "evidence": [
           "dense:0.5367",
+          "lexical:0.9513",
           "company:google"
         ]
       },
       {
-        "actor_id": "directory:ruth-keller",
-        "name": "Ruth Keller",
-        "headline": "Startup fundraising advisor | Denver",
-        "score": 0.4478,
-        "dense_score": 0.597,
+        "actor_id": "directory:leo-martins",
+        "name": "Leo Martins",
+        "headline": "Software engineer at Google | Mountain View",
+        "score": 0.574,
+        "dense_score": 0.5777,
+        "lexical_score": 0.5813,
         "evidence": [
-          "dense:0.5970"
+          "dense:0.5777",
+          "lexical:0.5813",
+          "company:google"
+        ]
+      },
+      {
+        "actor_id": "directory:farah-qureshi",
+        "name": "Farah Qureshi",
+        "headline": "Machine learning engineer at Google | Bengaluru",
+        "score": 0.5673,
+        "dense_score": 0.5655,
+        "lexical_score": 0.5813,
+        "evidence": [
+          "dense:0.5655",
+          "lexical:0.5813",
+          "company:google"
+        ]
+      },
+      {
+        "actor_id": "directory:owen-blake",
+        "name": "Owen Blake",
+        "headline": "Operations consultant | Austin",
+        "score": 0.3662,
+        "dense_score": 0.5521,
+        "lexical_score": 0.3124,
+        "evidence": [
+          "dense:0.5521",
+          "lexical:0.3124"
         ]
       }
     ]
@@ -131,22 +151,12 @@
         "actor_id": "directory:priya-shah",
         "name": "Priya Shah",
         "headline": "Head of Marketing at Plaid | Fintech | Ex-Stripe",
-        "score": 0.7498,
+        "score": 0.8026,
         "dense_score": 0.7331,
+        "lexical_score": 0.9968,
         "evidence": [
           "dense:0.7331",
-          "skill:fintech",
-          "skill:marketing"
-        ]
-      },
-      {
-        "actor_id": "directory:rebecca-stone",
-        "name": "Rebecca Stone",
-        "headline": "Growth marketing lead at Brex | Fintech | Austin",
-        "score": 0.6889,
-        "dense_score": 0.6519,
-        "evidence": [
-          "dense:0.6519",
+          "lexical:0.9968",
           "skill:fintech",
           "skill:marketing"
         ]
@@ -155,10 +165,26 @@
         "actor_id": "directory:noah-klein",
         "name": "Noah Klein",
         "headline": "Marketing lead at Coinbase | Fintech | London",
-        "score": 0.6885,
+        "score": 0.7582,
         "dense_score": 0.6514,
+        "lexical_score": 1.0,
         "evidence": [
           "dense:0.6514",
+          "lexical:1.0000",
+          "skill:fintech",
+          "skill:marketing"
+        ]
+      },
+      {
+        "actor_id": "directory:rebecca-stone",
+        "name": "Rebecca Stone",
+        "headline": "Growth marketing lead at Brex | Fintech | Austin",
+        "score": 0.7554,
+        "dense_score": 0.6519,
+        "lexical_score": 0.9844,
+        "evidence": [
+          "dense:0.6519",
+          "lexical:0.9844",
           "skill:fintech",
           "skill:marketing"
         ]
@@ -167,10 +193,12 @@
         "actor_id": "directory:elena-vasquez",
         "name": "Elena Vasquez",
         "headline": "VP of Marketing at Affirm | Fintech | New York",
-        "score": 0.6305,
+        "score": 0.7111,
         "dense_score": 0.574,
+        "lexical_score": 0.9772,
         "evidence": [
           "dense:0.5740",
+          "lexical:0.9772",
           "skill:fintech",
           "skill:marketing"
         ]
@@ -179,10 +207,12 @@
         "actor_id": "directory:david-okonkwo",
         "name": "David Okonkwo",
         "headline": "Marketing director at Northwind Goods | Chicago",
-        "score": 0.5713,
+        "score": 0.5581,
         "dense_score": 0.6283,
+        "lexical_score": 0.5626,
         "evidence": [
           "dense:0.6283",
+          "lexical:0.5626",
           "skill:marketing"
         ]
       }
@@ -196,10 +226,12 @@
         "actor_id": "directory:meera-iyer",
         "name": "Meera Iyer",
         "headline": "Machine learning engineer | Bengaluru",
-        "score": 0.7206,
+        "score": 0.7862,
         "dense_score": 0.6675,
+        "lexical_score": 0.9957,
         "evidence": [
           "dense:0.6675",
+          "lexical:0.9957",
           "location:bengaluru",
           "skill:machine learning"
         ]
@@ -208,10 +240,12 @@
         "actor_id": "directory:yuki-tanaka",
         "name": "Yuki Tanaka",
         "headline": "Machine learning engineer and startup mentor | Bengaluru",
-        "score": 0.6995,
+        "score": 0.7621,
         "dense_score": 0.6394,
+        "lexical_score": 0.9524,
         "evidence": [
           "dense:0.6394",
+          "lexical:0.9524",
           "location:bengaluru",
           "skill:machine learning"
         ]
@@ -220,22 +254,12 @@
         "actor_id": "directory:rohan-gupta",
         "name": "Rohan Gupta",
         "headline": "Machine learning engineer at Cashmere Pay | Fintech | Bengaluru",
-        "score": 0.6958,
+        "score": 0.7602,
         "dense_score": 0.6344,
+        "lexical_score": 0.9565,
         "evidence": [
           "dense:0.6344",
-          "location:bengaluru",
-          "skill:machine learning"
-        ]
-      },
-      {
-        "actor_id": "directory:anika-bose",
-        "name": "Anika Bose",
-        "headline": "Machine learning engineer | Bangalore",
-        "score": 0.6832,
-        "dense_score": 0.6176,
-        "evidence": [
-          "dense:0.6176",
+          "lexical:0.9565",
           "location:bengaluru",
           "skill:machine learning"
         ]
@@ -244,10 +268,26 @@
         "actor_id": "directory:farah-qureshi",
         "name": "Farah Qureshi",
         "headline": "Machine learning engineer at Google | Bengaluru",
-        "score": 0.6745,
+        "score": 0.7533,
         "dense_score": 0.606,
+        "lexical_score": 1.0,
         "evidence": [
           "dense:0.6060",
+          "lexical:1.0000",
+          "location:bengaluru",
+          "skill:machine learning"
+        ]
+      },
+      {
+        "actor_id": "directory:anika-bose",
+        "name": "Anika Bose",
+        "headline": "Machine learning engineer | Bangalore",
+        "score": 0.7395,
+        "dense_score": 0.6176,
+        "lexical_score": 0.8991,
+        "evidence": [
+          "dense:0.6176",
+          "lexical:0.8991",
           "location:bengaluru",
           "skill:machine learning"
         ]
@@ -262,24 +302,12 @@
         "actor_id": "directory:victor-alvarez",
         "name": "Victor Alvarez",
         "headline": "Computer vision researcher and startup mentor | New York",
-        "score": 0.8237,
+        "score": 0.9,
         "dense_score": 0.6182,
+        "lexical_score": 1.0,
         "evidence": [
           "dense:0.6182",
-          "skill:computer vision",
-          "intent:mentor",
-          "intent:startup",
-          "completeness:skill+intent"
-        ]
-      },
-      {
-        "actor_id": "directory:helen-cho",
-        "name": "Helen Cho",
-        "headline": "Founder at Milltable | Computer vision startup advisor | San Jose",
-        "score": 0.8192,
-        "dense_score": 0.6122,
-        "evidence": [
-          "dense:0.6122",
+          "lexical:1.0000",
           "skill:computer vision",
           "intent:mentor",
           "intent:startup",
@@ -290,10 +318,28 @@
         "actor_id": "directory:paul-adler",
         "name": "Paul Adler",
         "headline": "Computer vision startup advisor | London",
-        "score": 0.8007,
+        "score": 0.88,
         "dense_score": 0.5876,
+        "lexical_score": 0.9841,
         "evidence": [
           "dense:0.5876",
+          "lexical:0.9841",
+          "skill:computer vision",
+          "intent:mentor",
+          "intent:startup",
+          "completeness:skill+intent"
+        ]
+      },
+      {
+        "actor_id": "directory:helen-cho",
+        "name": "Helen Cho",
+        "headline": "Founder at Milltable | Computer vision startup advisor | San Jose",
+        "score": 0.8765,
+        "dense_score": 0.6122,
+        "lexical_score": 0.8986,
+        "evidence": [
+          "dense:0.6122",
+          "lexical:0.8986",
           "skill:computer vision",
           "intent:mentor",
           "intent:startup",
@@ -304,22 +350,26 @@
         "actor_id": "directory:tom-becker",
         "name": "Tom Becker",
         "headline": "Startup mentor and fundraising advisor | Boston",
-        "score": 0.6609,
+        "score": 0.6507,
         "dense_score": 0.6679,
+        "lexical_score": 0.6169,
         "evidence": [
           "dense:0.6679",
+          "lexical:0.6169",
           "intent:mentor",
           "intent:startup"
         ]
       },
       {
-        "actor_id": "directory:nora-feldman",
-        "name": "Nora Feldman",
-        "headline": "Angel investor and startup fundraising advisor | Boston",
-        "score": 0.6171,
-        "dense_score": 0.6094,
+        "actor_id": "directory:ruth-keller",
+        "name": "Ruth Keller",
+        "headline": "Startup fundraising advisor | Denver",
+        "score": 0.5977,
+        "dense_score": 0.6041,
+        "lexical_score": 0.5273,
         "evidence": [
-          "dense:0.6094",
+          "dense:0.6041",
+          "lexical:0.5273",
           "intent:mentor",
           "intent:startup"
         ]
@@ -334,10 +384,12 @@
         "actor_id": "directory:tom-becker",
         "name": "Tom Becker",
         "headline": "Startup mentor and fundraising advisor | Boston",
-        "score": 0.7682,
+        "score": 0.8273,
         "dense_score": 0.7043,
+        "lexical_score": 1.0,
         "evidence": [
           "dense:0.7043",
+          "lexical:1.0000",
           "intent:mentor",
           "intent:startup",
           "intent:fundraising"
@@ -347,10 +399,12 @@
         "actor_id": "directory:ruth-keller",
         "name": "Ruth Keller",
         "headline": "Startup fundraising advisor | Denver",
-        "score": 0.735,
+        "score": 0.7811,
         "dense_score": 0.66,
+        "lexical_score": 0.8904,
         "evidence": [
           "dense:0.6600",
+          "lexical:0.8904",
           "intent:mentor",
           "intent:startup",
           "intent:fundraising"
@@ -360,10 +414,12 @@
         "actor_id": "directory:nora-feldman",
         "name": "Nora Feldman",
         "headline": "Angel investor and startup fundraising advisor | Boston",
-        "score": 0.7149,
+        "score": 0.759,
         "dense_score": 0.6332,
+        "lexical_score": 0.8538,
         "evidence": [
           "dense:0.6332",
+          "lexical:0.8538",
           "intent:mentor",
           "intent:startup",
           "intent:fundraising"
@@ -373,24 +429,28 @@
         "actor_id": "directory:yuki-tanaka",
         "name": "Yuki Tanaka",
         "headline": "Machine learning engineer and startup mentor | Bengaluru",
-        "score": 0.6747,
+        "score": 0.6513,
         "dense_score": 0.6863,
+        "lexical_score": 0.5693,
         "evidence": [
           "dense:0.6863",
+          "lexical:0.5693",
           "intent:mentor",
           "intent:startup"
         ]
       },
       {
-        "actor_id": "directory:amira-hassan",
-        "name": "Amira Hassan",
-        "headline": "Fundraising lead for growth-stage startups | Dubai",
-        "score": 0.6081,
-        "dense_score": 0.5974,
+        "actor_id": "directory:victor-alvarez",
+        "name": "Victor Alvarez",
+        "headline": "Computer vision researcher and startup mentor | New York",
+        "score": 0.5894,
+        "dense_score": 0.5764,
+        "lexical_score": 0.562,
         "evidence": [
-          "dense:0.5974",
-          "intent:startup",
-          "intent:fundraising"
+          "dense:0.5764",
+          "lexical:0.5620",
+          "intent:mentor",
+          "intent:startup"
         ]
       }
     ]
@@ -403,10 +463,12 @@
         "actor_id": "directory:rita-alvarez",
         "name": "Rita Alvarez",
         "headline": "Machine learning engineer at Wavelet | San Francisco",
-        "score": 0.8386,
+        "score": 0.8737,
         "dense_score": 0.8248,
+        "lexical_score": 1.0,
         "evidence": [
           "dense:0.8248",
+          "lexical:1.0000",
           "location:san francisco",
           "skill:machine learning"
         ]
@@ -415,10 +477,12 @@
         "actor_id": "directory:felix-nguyen",
         "name": "Felix Nguyen",
         "headline": "Machine learning engineer | San Francisco",
-        "score": 0.8324,
+        "score": 0.8691,
         "dense_score": 0.8165,
+        "lexical_score": 1.0,
         "evidence": [
           "dense:0.8165",
+          "lexical:1.0000",
           "location:san francisco",
           "skill:machine learning"
         ]
@@ -427,34 +491,40 @@
         "actor_id": "directory:caleb-ward",
         "name": "Caleb Ward",
         "headline": "Machine learning engineer at Harbor Optics | San Francisco",
-        "score": 0.82,
+        "score": 0.8586,
         "dense_score": 0.8,
+        "lexical_score": 0.9931,
         "evidence": [
           "dense:0.8000",
+          "lexical:0.9931",
           "location:san francisco",
           "skill:machine learning"
         ]
       },
       {
-        "actor_id": "directory:chris-dalton",
-        "name": "Chris Dalton",
-        "headline": "Senior software engineer at Harborline | San Francisco",
-        "score": 0.622,
-        "dense_score": 0.6693,
+        "actor_id": "directory:anika-bose",
+        "name": "Anika Bose",
+        "headline": "Machine learning engineer | Bangalore",
+        "score": 0.6034,
+        "dense_score": 0.672,
+        "lexical_score": 0.669,
         "evidence": [
-          "dense:0.6693",
-          "location:san francisco"
+          "dense:0.6720",
+          "lexical:0.6690",
+          "skill:machine learning"
         ]
       },
       {
-        "actor_id": "directory:maya-kapoor",
-        "name": "Maya Kapoor",
-        "headline": "Founder at Northwind Health | San Francisco",
-        "score": 0.6188,
-        "dense_score": 0.6651,
+        "actor_id": "directory:meera-iyer",
+        "name": "Meera Iyer",
+        "headline": "Machine learning engineer | Bengaluru",
+        "score": 0.5844,
+        "dense_score": 0.6397,
+        "lexical_score": 0.663,
         "evidence": [
-          "dense:0.6651",
-          "location:san francisco"
+          "dense:0.6397",
+          "lexical:0.6630",
+          "skill:machine learning"
         ]
       }
     ]
@@ -467,21 +537,12 @@
         "actor_id": "directory:jordan-hale",
         "name": "Jordan Hale",
         "headline": "Product designer | Ex-Stripe | New York",
-        "score": 0.5834,
+        "score": 0.6589,
         "dense_score": 0.5912,
+        "lexical_score": 0.9688,
         "evidence": [
           "dense:0.5912",
-          "company:stripe"
-        ]
-      },
-      {
-        "actor_id": "directory:priya-shah",
-        "name": "Priya Shah",
-        "headline": "Head of Marketing at Plaid | Fintech | Ex-Stripe",
-        "score": 0.5484,
-        "dense_score": 0.5445,
-        "evidence": [
-          "dense:0.5445",
+          "lexical:0.9688",
           "company:stripe"
         ]
       },
@@ -489,31 +550,50 @@
         "actor_id": "directory:samir-shah",
         "name": "Samir Shah",
         "headline": "Backend engineer at Stripe | San Francisco",
-        "score": 0.538,
+        "score": 0.6319,
         "dense_score": 0.5307,
+        "lexical_score": 1.0,
         "evidence": [
           "dense:0.5307",
+          "lexical:1.0000",
           "company:stripe"
         ]
       },
       {
-        "actor_id": "directory:david-okonkwo",
-        "name": "David Okonkwo",
-        "headline": "Marketing director at Northwind Goods | Chicago",
-        "score": 0.4138,
-        "dense_score": 0.5517,
+        "actor_id": "directory:priya-shah",
+        "name": "Priya Shah",
+        "headline": "Head of Marketing at Plaid | Fintech | Ex-Stripe",
+        "score": 0.6019,
+        "dense_score": 0.5445,
+        "lexical_score": 0.8122,
         "evidence": [
-          "dense:0.5517"
+          "dense:0.5445",
+          "lexical:0.8122",
+          "company:stripe"
         ]
       },
       {
-        "actor_id": "directory:noah-klein",
-        "name": "Noah Klein",
-        "headline": "Marketing lead at Coinbase | Fintech | London",
-        "score": 0.3994,
-        "dense_score": 0.5325,
+        "actor_id": "directory:nina-choudhury",
+        "name": "Nina Choudhury",
+        "headline": "Product manager | Ex-Google | London",
+        "score": 0.3942,
+        "dense_score": 0.476,
+        "lexical_score": 0.6619,
         "evidence": [
-          "dense:0.5325"
+          "dense:0.4760",
+          "lexical:0.6619"
+        ]
+      },
+      {
+        "actor_id": "directory:hannah-brooks",
+        "name": "Hannah Brooks",
+        "headline": "Staff software engineer | Ex-Google | Seattle",
+        "score": 0.3936,
+        "dense_score": 0.4916,
+        "lexical_score": 0.6159,
+        "evidence": [
+          "dense:0.4916",
+          "lexical:0.6159"
         ]
       }
     ]
