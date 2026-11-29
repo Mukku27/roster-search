@@ -37,4 +37,6 @@ The stable person id is `{platform}:{platform_id}` from the identity marked `is_
 
 `queries.csv` holds the demo queries. The first row is the column name `queries`.
 
+`labels.json` is the regression set for those queries. A person is relevant when they satisfy every constraint on the query. The ids are the profiles in this directory that meet that bar. Partial matches are left out on purpose: marketing without fintech, a Google mention without employment, computer vision without mentorship.
+
 Do not put contact details, private file URLs, or access keys in a directory you commit.

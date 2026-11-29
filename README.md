@@ -105,10 +105,27 @@ An LLM reranker is not part of the path. On a directory this size the facet feat
 ```text
 roster/           retrieval library and CLI
 data/             fictional directory, demo queries, and the schema notes
-docs/             retrieval architecture
+docs/             retrieval architecture and evaluation notes
 tests/            unit tests, BM25 checks, and the directory ranking contract
 outputs/          generated rankings from `roster run`
 ```
+
+## Evaluation
+
+`python -m roster eval` scores `data/labels.json` with the default hashing embedder and writes `outputs/eval_report.json`.
+
+| Metric | Result |
+| --- | ---: |
+| Precision@3 | 1.000 |
+| Recall@3 | 0.8875 |
+| Recall@5 | 1.000 |
+| MRR | 1.000 |
+| nDCG@3 | 1.000 |
+| Constraint hit rate@3 | 1.000 |
+
+Recall@3 is below 1 because three queries have more than three relevant people. Recall@5 is 1: every labeled person is inside the top five, ahead of the near misses. With binary labels and at least three relevant people, nDCG@3 is 1 whenever precision@3 is 1, so recall@5 is the number that moves if a relevant person falls behind a distractor.
+
+These queries are a constructed regression set, not a held-out sample. The directory was written so each query has a clear relevant set and a clear near miss. The table says the default configuration still separates them. It does not estimate performance on wording nobody has read. Details are in [docs/evaluation.md](docs/evaluation.md).
 
 ## Development
 

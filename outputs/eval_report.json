@@ -1,0 +1,133 @@
+{
+  "embedder": "hashing-v1-256",
+  "k": 3,
+  "query_count": 8,
+  "precision_at_k": 1.0,
+  "recall_at_k": 0.8875,
+  "recall_at_5": 1.0,
+  "mrr": 1.0,
+  "ndcg_at_k": 1.0,
+  "constraint_hit_rate": 1.0,
+  "queries": [
+    {
+      "query": "Find founders in San Francisco",
+      "relevant_count": 3,
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "constraint_hit_rate": 1.0,
+      "top_ids": [
+        "directory:jonah-ellison",
+        "directory:lena-ortiz",
+        "directory:maya-kapoor"
+      ]
+    },
+    {
+      "query": "Show me people who worked at Google",
+      "relevant_count": 4,
+      "precision_at_k": 1.0,
+      "recall_at_k": 0.75,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "constraint_hit_rate": 1.0,
+      "top_ids": [
+        "directory:nina-choudhury",
+        "directory:hannah-brooks",
+        "directory:leo-martins"
+      ]
+    },
+    {
+      "query": "Marketing experts in fintech",
+      "relevant_count": 4,
+      "precision_at_k": 1.0,
+      "recall_at_k": 0.75,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "constraint_hit_rate": 1.0,
+      "top_ids": [
+        "directory:priya-shah",
+        "directory:noah-klein",
+        "directory:rebecca-stone"
+      ]
+    },
+    {
+      "query": "someone from blr good with ml",
+      "relevant_count": 5,
+      "precision_at_k": 1.0,
+      "recall_at_k": 0.6,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "constraint_hit_rate": 1.0,
+      "top_ids": [
+        "directory:meera-iyer",
+        "directory:yuki-tanaka",
+        "directory:rohan-gupta"
+      ]
+    },
+    {
+      "query": "someone who can mentor me for my startup for vison stuff",
+      "relevant_count": 3,
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "constraint_hit_rate": 1.0,
+      "top_ids": [
+        "directory:victor-alvarez",
+        "directory:paul-adler",
+        "directory:helen-cho"
+      ]
+    },
+    {
+      "query": "fundraising advisors for a startup",
+      "relevant_count": 3,
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "constraint_hit_rate": 1.0,
+      "top_ids": [
+        "directory:tom-becker",
+        "directory:ruth-keller",
+        "directory:nora-feldman"
+      ]
+    },
+    {
+      "query": "machine learning engineers in San Francisco",
+      "relevant_count": 3,
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "constraint_hit_rate": 1.0,
+      "top_ids": [
+        "directory:rita-alvarez",
+        "directory:felix-nguyen",
+        "directory:caleb-ward"
+      ]
+    },
+    {
+      "query": "people who worked at Stripe",
+      "relevant_count": 3,
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "constraint_hit_rate": 1.0,
+      "top_ids": [
+        "directory:jordan-hale",
+        "directory:samir-shah",
+        "directory:priya-shah"
+      ]
+    }
+  ]
+}
