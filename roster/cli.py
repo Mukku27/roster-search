@@ -9,6 +9,7 @@ import sys
 from roster import __version__
 from roster.corpus import load_actor_documents, load_queries, write_json
 from roster.embeddings import get_embedder
+from roster.evaluate import evaluate_retriever, load_labels
 from roster.models import RankedResult
 from roster.openrouter import EmbeddingError
 from roster.ranker import HybridRetriever
@@ -35,12 +36,19 @@ def build_parser() -> argparse.ArgumentParser:
     search_parser = commands.add_parser("search", help="Rank one query and print JSON.")
     _add_common_arguments(search_parser)
     search_parser.add_argument("query", help="Natural-language query.")
+
+    eval_parser = commands.add_parser("eval", help="Score labeled queries and write a report.")
+    _add_common_arguments(eval_parser, top_k=False)
+    eval_parser.add_argument("--labels", default="data/labels.json", help="Labeled query file.")
+    eval_parser.add_argument("--report", default="outputs/eval_report.json", help="Metric report path.")
+    eval_parser.add_argument("--k", type=int, default=None, help="Cutoff. Defaults to the label file, then 3.")
     return parser
 
 
-def _add_common_arguments(parser: argparse.ArgumentParser) -> None:
+def _add_common_arguments(parser: argparse.ArgumentParser, *, top_k: bool = True) -> None:
     parser.add_argument("--profiles", default="data/profiles.json", help="Directory JSON file.")
-    parser.add_argument("--top-k", type=int, default=5, help="Number of people to return for each query.")
+    if top_k:
+        parser.add_argument("--top-k", type=int, default=5, help="Number of people to return for each query.")
     parser.add_argument("--cache-dir", default=".cache/embeddings", help="Embedding cache directory.")
     parser.add_argument(
         "--embedder",
@@ -61,6 +69,8 @@ def main(argv: list[str] | None = None) -> None:
             payload = query_payload(args.query, retriever.search(args.query, top_k=args.top_k), retriever.embedder.name)
             json.dump(payload, sys.stdout, indent=2)
             sys.stdout.write("\n")
+        elif args.command == "eval":
+            run_eval(retriever, args.labels, args.report, args.k)
         else:
             parser.error(f"Unknown command {args.command}.")
     except EmbeddingError as exc:
@@ -112,6 +122,25 @@ def run_batch(
         )
     write_json(output_path, results)
     write_json(debug_path, debug)
+
+
+def run_eval(retriever: HybridRetriever, labels_path: str, report_path: str, k: int | None) -> None:
+    labels = load_labels(labels_path)
+    cutoff = k if k is not None else int(labels.get("k", 3))
+    report = evaluate_retriever(retriever, labels, cutoff)
+    write_json(report_path, report)
+    print(
+        " ".join(
+            [
+                f"precision@{cutoff}={report['precision_at_k']:.4f}",
+                f"recall@{cutoff}={report['recall_at_k']:.4f}",
+                f"recall@5={report['recall_at_5']:.4f}",
+                f"mrr={report['mrr']:.4f}",
+                f"ndcg@{cutoff}={report['ndcg_at_k']:.4f}",
+                f"constraint_hit_rate={report['constraint_hit_rate']:.4f}",
+            ]
+        )
+    )
 
 
 def query_payload(query: str, ranked: list[RankedResult], embedder_name: str) -> dict[str, object]:

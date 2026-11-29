@@ -1,0 +1,105 @@
+{
+  "k": 3,
+  "queries": [
+    {
+      "query": "Find founders in San Francisco",
+      "relevant_ids": [
+        "directory:maya-kapoor",
+        "directory:jonah-ellison",
+        "directory:lena-ortiz"
+      ],
+      "constraints": [
+        {"kind": "location", "value": "san francisco"},
+        {"kind": "role", "value": "founder"}
+      ]
+    },
+    {
+      "query": "Show me people who worked at Google",
+      "relevant_ids": [
+        "directory:hannah-brooks",
+        "directory:leo-martins",
+        "directory:nina-choudhury",
+        "directory:farah-qureshi"
+      ],
+      "constraints": [
+        {"kind": "company", "value": "google"}
+      ]
+    },
+    {
+      "query": "Marketing experts in fintech",
+      "relevant_ids": [
+        "directory:priya-shah",
+        "directory:elena-vasquez",
+        "directory:rebecca-stone",
+        "directory:noah-klein"
+      ],
+      "constraints": [
+        {"kind": "skill", "value": "marketing"},
+        {"kind": "skill", "value": "fintech"}
+      ]
+    },
+    {
+      "query": "someone from blr good with ml",
+      "relevant_ids": [
+        "directory:meera-iyer",
+        "directory:rohan-gupta",
+        "directory:anika-bose",
+        "directory:farah-qureshi",
+        "directory:yuki-tanaka"
+      ],
+      "constraints": [
+        {"kind": "location", "value": "bengaluru"},
+        {"kind": "skill", "value": "machine learning"}
+      ]
+    },
+    {
+      "query": "someone who can mentor me for my startup for vison stuff",
+      "relevant_ids": [
+        "directory:helen-cho",
+        "directory:victor-alvarez",
+        "directory:paul-adler"
+      ],
+      "constraints": [
+        {"kind": "skill", "value": "computer vision"},
+        {"kind": "intent", "value": "mentor"},
+        {"kind": "intent", "value": "startup"}
+      ]
+    },
+    {
+      "query": "fundraising advisors for a startup",
+      "relevant_ids": [
+        "directory:tom-becker",
+        "directory:nora-feldman",
+        "directory:ruth-keller"
+      ],
+      "constraints": [
+        {"kind": "intent", "value": "mentor"},
+        {"kind": "intent", "value": "startup"},
+        {"kind": "intent", "value": "fundraising"}
+      ]
+    },
+    {
+      "query": "machine learning engineers in San Francisco",
+      "relevant_ids": [
+        "directory:felix-nguyen",
+        "directory:caleb-ward",
+        "directory:rita-alvarez"
+      ],
+      "constraints": [
+        {"kind": "location", "value": "san francisco"},
+        {"kind": "skill", "value": "machine learning"}
+      ]
+    },
+    {
+      "query": "people who worked at Stripe",
+      "relevant_ids": [
+        "directory:priya-shah",
+        "directory:samir-shah",
+        "directory:jordan-hale"
+      ],
+      "constraints": [
+        {"kind": "company", "value": "stripe"}
+      ]
+    }
+  ]
+}
