@@ -1,3 +1,5 @@
+"""Value types for directory documents, parsed queries, and ranked hits."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -15,6 +17,7 @@ class ActorDocument:
     current_company: str
     work_companies: tuple[str, ...]
     work_titles: tuple[str, ...]
+    work_descriptions: tuple[str, ...]
     education: tuple[str, ...]
     derived_tags: frozenset[str]
     search_text: str
@@ -32,9 +35,14 @@ class ParsedQuery:
 
 
 @dataclass(frozen=True)
+class FeatureHit:
+    key: str
+    weight: float
+
+
+@dataclass(frozen=True)
 class RankedResult:
     actor: ActorDocument
     score: float
-    semantic_score: float
-    retrieval_score: float
+    dense_score: float
     evidence: tuple[str, ...]

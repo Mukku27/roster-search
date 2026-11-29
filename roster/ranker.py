@@ -1,0 +1,101 @@
+"""Exact dense retrieval plus structured facet features.
+
+The directory checked in with this project is small, so every profile is
+scored. The embedder is replaceable; the feature layer does not care which
+model produced the vectors.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+
+from .embeddings import Embedder, get_embedder, load_or_create_embeddings
+from .facets import company_vocabulary, parse_query
+from .features import feature_hits
+from .models import ActorDocument, ParsedQuery, RankedResult
+
+
+# Dense similarity is already in [0, 1]. Scaling it leaves room for facet
+# weights so a fully matched profile does not collapse to a clamped 1.0.
+DENSE_WEIGHT = 0.75
+
+
+def cosine_similarity(left: list[float], right: list[float]) -> float:
+    if not left or not right or len(left) != len(right):
+        return 0.0
+    left_norm = math.sqrt(sum(value * value for value in left))
+    right_norm = math.sqrt(sum(value * value for value in right))
+    if not math.isfinite(left_norm) or not math.isfinite(right_norm) or left_norm == 0.0 or right_norm == 0.0:
+        return 0.0
+    value = sum(left_value * right_value for left_value, right_value in zip(left, right)) / (left_norm * right_norm)
+    if not math.isfinite(value):
+        return 0.0
+    return value
+
+
+def dense_similarity(left: list[float], right: list[float]) -> float:
+    """Map cosine from [-1, 1] onto [0, 1] so it can be added to facet weights."""
+
+    return (cosine_similarity(left, right) + 1.0) / 2.0
+
+
+def clamp_score(value: float) -> float:
+    if not math.isfinite(value):
+        return 0.0
+    return max(0.0, min(1.0, value))
+
+
+@dataclass
+class HybridRetriever:
+    actors: list[ActorDocument]
+    embedder: Embedder
+    actor_vectors: list[list[float]]
+    company_names: tuple[str, ...]
+
+    @classmethod
+    def build(
+        cls,
+        actors: list[ActorDocument],
+        cache_dir: str = ".cache/embeddings",
+        embedder: Embedder | None = None,
+    ) -> "HybridRetriever":
+        chosen = embedder or get_embedder()
+        vectors = load_or_create_embeddings([actor.search_text for actor in actors], chosen, cache_dir)
+        companies: list[str] = []
+        for actor in actors:
+            companies.extend((actor.current_company, *actor.work_companies))
+        return cls(
+            actors=actors,
+            embedder=chosen,
+            actor_vectors=vectors,
+            company_names=company_vocabulary(companies),
+        )
+
+    def search(self, query: str, top_k: int = 5) -> list[RankedResult]:
+        if top_k < 1:
+            raise ValueError("top_k must be at least 1.")
+        return self.rank(query)[:top_k]
+
+    def rank(self, query: str) -> list[RankedResult]:
+        return self._rank(parse_query(query, company_names=self.company_names))
+
+    def _rank(self, parsed: ParsedQuery) -> list[RankedResult]:
+        query_vector = self.embedder.encode([parsed.expanded], input_type="search_query")[0]
+        rows: list[tuple[float, float, ActorDocument, tuple[str, ...]]] = []
+        for actor, vector in zip(self.actors, self.actor_vectors, strict=True):
+            dense_score = dense_similarity(query_vector, vector)
+            hits = feature_hits(parsed, actor)
+            raw = DENSE_WEIGHT * dense_score + sum(hit.weight for hit in hits)
+            evidence = (f"dense:{dense_score:.4f}", *(hit.key for hit in hits))
+            rows.append((raw, dense_score, actor, evidence))
+        rows.sort(key=lambda row: (-row[0], row[2].actor_id))
+        return [
+            RankedResult(
+                actor=actor,
+                score=clamp_score(raw),
+                dense_score=dense_score,
+                evidence=evidence,
+            )
+            for raw, dense_score, actor, evidence in rows
+        ]

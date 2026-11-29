@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roster"
+version = "0.1.0"
+description = "Natural-language retrieval over a professional directory."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Mukesh Vemulapalli" }]
+keywords = ["retrieval", "embeddings", "search", "people-search"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+roster = "roster.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["roster*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

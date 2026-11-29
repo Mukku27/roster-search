@@ -1,115 +1,114 @@
-# Brace Actor Retrieval Prototype
+# Roster
 
-This prototype reads natural-language queries from `queries.csv`, searches the people in `random_actors.json`, and writes ranked local JSON output to `outputs/results.json`.
+Roster ranks people in a professional directory from a natural-language query. It combines a dense embedding of each profile with structured facets for location, employer, role, skill, and intent, then returns a score and the evidence behind it.
 
-## How to Run
+The checked-in directory is fictional, so the project runs from a clone with no API key and no external services. A semantic embedding model is optional.
 
-Use Python 3.10+ and an OpenRouter API key. The project has no third-party Python package requirements.
+## Quickstart
+
+Python 3.11 or newer.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+python -m roster search "marketing experts in fintech" --top-k 3
+```
+
+Rank every demo query and write JSON:
+
+```bash
+python -m roster run
+pytest
+```
+
+Commands expect to be run from the repository root, where `data/` lives.
+
+## What gets returned
+
+`outputs/results.json` contains one block per query:
+
+```json
+{
+  "query": "Find founders in San Francisco",
+  "embedder": "hashing-v1-256",
+  "results": [
+    {
+      "actor_id": "directory:jonah-ellison",
+      "score": 0.788,
+      "evidence": ["dense:0.7307", "location:san francisco", "role:founder"]
+    }
+  ]
+}
+```
+
+`actor_id` is the primary platform identity, not an id buried in a job record. `score` is in `[0, 1]`. `evidence` lists the dense similarity and each facet that fired. `outputs/debug_rankings.json` adds the name and headline for reading the ranking by hand.
+
+## How a profile becomes searchable
+
+Each person is one document. The indexed text includes:
+
+- name, headline, bio, and current location
+- current title and company
+- past titles, companies, descriptions, and locations
+- education
+- canonical tags such as `founder`, `marketing`, `fintech`, `machine learning`, and `computer vision`
+- location aliases, so a profile that says Bangalore also carries `bengaluru` and `blr`
+
+Job records are not separate documents. Constraints like "a founder in San Francisco" or "a marketer who worked at a fintech company" only make sense on the whole person.
+
+Tags come from a controlled vocabulary in `roster/facets.py`. The same vocabulary parses the query. `ml` and the typo `vison` fold to canonical skills. `sf`, `bay area`, and `blr` fold to canonical locations. Employer names are read from the directory itself, with a few aliases (`Google Research` and `Alphabet` count as Google).
+
+A company in the fintech employer list (Stripe, Plaid, Brex, and the rest of that list) sets the `fintech` tag even when the biography never uses the word.
+
+## How ranking works
+
+For every profile:
+
+1. Embed the expanded query and compare it to the profile vector with cosine similarity, rescaled from `[-1, 1]` to `[0, 1]`.
+2. Combine that similarity with the facet hits: `0.75 * dense + location + company + role + skills + intents + completeness`.
+3. Clamp the sum to `[0, 1]` and sort. Ties break on the unclamped sum, then on `actor_id`.
+
+Facet weights live in `roster/features.py`: 0.12 location, 0.14 company, 0.12 founder, 0.10 per skill group, 0.08 per intent group, and 0.10 when every requested skill group and every requested intent group matches. The evidence list shows the unscaled dense similarity, not the 0.75 term.
+
+The default embedder is `hashing-v1`, a signed feature hash over tokens and token pairs. It is deterministic and local. It is not a semantic model: profiles that share words score well, and paraphrases that share no words do not. Use it for tests, demos, and as a stand-in when no API key is available.
+
+To score with a hosted embedding model:
 
 ```bash
 cp .env.example .env
-# Add OPENROUTER_API_KEY to .env
+# set OPENROUTER_API_KEY
+python -m roster run --embedder openrouter
 ```
 
-```bash
-python3 -m src.main --actors random_actors.json --queries queries.csv --output outputs/results.json --top-k 5
-```
+Query text is sent as `search_query` and profile text as `search_document`, which matters for models that use different encoders for the two sides. Set `OPENROUTER_EMBEDDING_MODEL` to change the model. Vectors are cached under `.cache/embeddings/` by model name and document text.
 
-Set `OPENROUTER_API_KEY` before running. The retrieval path uses OpenRouter only for embeddings; final ranking is deterministic local Python.
+## Why this shape
 
-```bash
-python3 -m unittest discover -s tests
-```
+The directory is small enough that an exact in-memory scan is the right index. Parsing, features, and the embedder are separate from that scan, so a larger corpus can move the same vectors into an approximate index without changing the facet layer.
 
-## Environment
+Facet weights are there because cosine alone misses hard constraints. "Worked at Google" should prefer employment evidence over a biography that merely mentions the company. Each hit is named in the output.
 
-The runtime reads these environment variables:
+An LLM reranker is not part of the path. On a directory this size the facet features are cheaper to inspect and do not add another model call to the latency.
 
-- `OPENROUTER_API_KEY`
-- `OPENROUTER_BASE_URL`, defaulting to `https://openrouter.ai/api/v1`
-- `OPENROUTER_EMBEDDING_MODEL`, defaulting to `openai/text-embedding-3-small`
-- `OPENROUTER_APP_NAME`, used in request headers
-
-## Approach
-
-The final system is a local Python CLI because the assignment asks for local JSON outputs, not a frontend or API. A server or vector database would add infrastructure without improving the 113-record benchmark.
-
-The chosen retrieval path uses the best-performing configuration from the experiments plus one final completeness tie-breaker:
-
-| Choice | Selected value | Reason |
-| --- | --- | --- |
-| Actor representation | Full profile + work + education + tags | Tied profile-only on metrics, ran faster, and gives clearer evidence for company/history queries. |
-| Embedding model | `openai/text-embedding-3-small` | Tied the successful alternatives on relevance and constraint coverage while being fastest. |
-| Similarity | True cosine similarity | Tied dot product, produced identical top-3 rankings, and matches the stated math. |
-| Exact signals | Enabled | Tied quality while being faster in validation and protects hard constraints such as company and location. |
-| Constraint completeness | Enabled | Adds a small deterministic bonus when a result satisfies both parsed skill and intent groups. |
-| Candidate pool | 12 | Only tested pool with perfect top-3 relevance and perfect constraint coverage. |
-| LLM reranker | Disabled | It did not improve the benchmark and added API calls and latency. |
-
-## Data Representation
-
-Each actor becomes one searchable document containing:
-
-- Name, headline, bio, and location.
-- Current title and company.
-- Past work titles, companies, descriptions, and locations.
-- Education fields.
-- Derived tags such as `founder`, `marketing`, `fintech`, `machine learning`, `computer vision`, `mentor`, `advisor`, `startup`, and `fundraising`.
-
-The same full representation is embedded and used for local ranking evidence. Actor IDs use the primary platform identity, for example:
+## Project layout
 
 ```text
-linkedin:davidthompson-fintech
+roster/           retrieval library and CLI
+data/             fictional directory, demo queries, and the schema notes
+tests/            unit tests and the directory tag contract
+outputs/          generated rankings from `roster run`
 ```
 
-This avoids using nested work-experience `actor_id` values, which identify organizations rather than the person.
+## Development
 
-## Query Understanding and Ranking
+```bash
+pytest
+python -m roster --help
+```
 
-The query parser is intentionally rule-based for explainability. It extracts only the high-signal constraints needed for this dataset: location aliases such as `blr`, `sf`, and `bay area`; company aliases such as `google`; role aliases such as `founder`; skill aliases such as `ml`, `marketing`, `fintech`, and the typo `vison`; and intent terms such as `mentor`, `startup`, `fundraising`, `worked at`, and `good with`.
+The default test run never calls the network. OpenRouter is covered with a fake HTTP response.
 
-It is not meant to be a broad natural-language parser. Unrecognized wording stays in the expanded query text, so embeddings still provide soft semantic matching while the explicit rules protect obvious hard constraints.
+## License
 
-Ranking works as:
-
-1. Embed the expanded query with OpenRouter.
-2. Compute true cosine similarity against each actor document embedding.
-3. Add small deterministic boosts for exact location, company, role, skill, intent, and skill-intent completeness matches.
-4. Return the top results from the best 12-candidate shortlist, with scores normalized within the query.
-
-This hybrid approach keeps fuzzy semantic matching while making hard constraints visible. For example, `worked at Google` is helped by exact company-history matching, while `startup for vison stuff` benefits from semantic search plus derived `startup`, `mentor`, and `computer vision` tags.
-
-## Evaluation Snapshot
-
-Using the saved experiment results, the base embedding-only configuration achieved:
-
-- Top-3 relevance: `0.9333`
-- Top-3 constraint hit rate: `0.9778`
-- Queries with at least one relevant top-3 result: `5/5`
-- Average runtime in the final embedding-only experiment: `1.8088s` per query
-
-After adding the final constraint-completeness boost, the current generated output in `outputs/results.json` passes this compact manual check:
-
-| Query | Expected signals | Top-3 check |
-| --- | --- | --- |
-| `Find founders in San Francisco` | founder, San Francisco | 3/3 match |
-| `Show me people who worked at Google` | past Google experience | 3/3 match |
-| `Marketing experts in fintech` | marketing, fintech | 3/3 match |
-| `someone from blr good with ml` | Bengaluru, machine learning | 3/3 match |
-| `someone who can mentor me for my startup for vison stuff` | mentor, startup, computer vision | 3/3 match |
-
-The only archived experiment with `1.0000` top-3 relevance and `1.0000` constraint hit rate was the 12-candidate-pool run; that pool size is now the baked-in default.
-
-## Contrarian Choices
-
-Why not use a vector database?
-
-The dataset has only 113 static records. In-memory cosine search is simpler, faster to review, and easier to explain. If the dataset grows, the embedding layer can move to FAISS, Chroma, Pinecone, or pgvector without changing the representation strategy.
-
-Why not use only embeddings?
-
-Pure embeddings can miss exact constraints. A company-history query should respect structured work evidence, not only semantic closeness.
-
-Why not keep the LLM reranker?
-
-The reranker tied the deterministic ranker on relevance and constraint coverage but was much slower and required chat-completion calls. For this benchmark, the simpler deterministic hybrid ranker is the stronger engineering choice.
+MIT. See [LICENSE](LICENSE).

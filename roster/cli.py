@@ -1,0 +1,128 @@
+"""Command line entry points for batch ranking and single queries."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from roster import __version__
+from roster.corpus import load_actor_documents, load_queries, write_json
+from roster.embeddings import get_embedder
+from roster.models import RankedResult
+from roster.openrouter import EmbeddingError
+from roster.ranker import HybridRetriever
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="roster",
+        description="Rank people in a professional directory from natural-language queries.",
+    )
+    parser.add_argument("--version", action="version", version=f"roster {__version__}")
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    run_parser = commands.add_parser("run", help="Rank every query in a CSV file.")
+    _add_common_arguments(run_parser)
+    run_parser.add_argument("--queries", default="data/queries.csv", help="CSV file with a queries column.")
+    run_parser.add_argument("--output", default="outputs/results.json", help="Ranked JSON output.")
+    run_parser.add_argument(
+        "--debug-output",
+        default="outputs/debug_rankings.json",
+        help="Ranked JSON output with names and headlines.",
+    )
+
+    search_parser = commands.add_parser("search", help="Rank one query and print JSON.")
+    _add_common_arguments(search_parser)
+    search_parser.add_argument("query", help="Natural-language query.")
+    return parser
+
+
+def _add_common_arguments(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--profiles", default="data/profiles.json", help="Directory JSON file.")
+    parser.add_argument("--top-k", type=int, default=5, help="Number of people to return for each query.")
+    parser.add_argument("--cache-dir", default=".cache/embeddings", help="Embedding cache directory.")
+    parser.add_argument(
+        "--embedder",
+        choices=("hashing", "openrouter"),
+        default=None,
+        help="Vector provider. Defaults to hashing, or ROSTER_EMBEDDER when that is set.",
+    )
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        retriever = build_retriever(args.profiles, args.embedder, args.cache_dir)
+        if args.command == "run":
+            run_batch(retriever, args.queries, args.output, args.debug_output, args.top_k)
+        elif args.command == "search":
+            payload = query_payload(args.query, retriever.search(args.query, top_k=args.top_k), retriever.embedder.name)
+            json.dump(payload, sys.stdout, indent=2)
+            sys.stdout.write("\n")
+        else:
+            parser.error(f"Unknown command {args.command}.")
+    except EmbeddingError as exc:
+        print(f"Embedding error: {exc}", file=sys.stderr)
+        raise SystemExit(2) from exc
+    except (FileNotFoundError, ValueError) as exc:
+        print(f"Invalid retrieval input: {exc}", file=sys.stderr)
+        raise SystemExit(2) from exc
+
+
+def build_retriever(profiles: str, embedder_name: str | None, cache_dir: str) -> HybridRetriever:
+    actors = load_actor_documents(profiles)
+    if not actors:
+        raise ValueError(f"No profiles found in {profiles}.")
+    return HybridRetriever.build(actors, cache_dir=cache_dir, embedder=get_embedder(embedder_name))
+
+
+def run_batch(
+    retriever: HybridRetriever,
+    queries_path: str,
+    output_path: str,
+    debug_path: str,
+    top_k: int,
+) -> None:
+    queries = load_queries(queries_path)
+    results = []
+    debug = []
+    for query in queries:
+        ranked = retriever.search(query, top_k=top_k)
+        block = query_payload(query, ranked, retriever.embedder.name)
+        results.append(block)
+        debug.append(
+            {
+                "query": query,
+                "embedder": retriever.embedder.name,
+                "results": [
+                    {
+                        "actor_id": result.actor.actor_id,
+                        "name": result.actor.name,
+                        "headline": result.actor.headline,
+                        "score": round(result.score, 4),
+                        "dense_score": round(result.dense_score, 4),
+                        "evidence": list(result.evidence),
+                    }
+                    for result in ranked
+                ],
+            }
+        )
+    write_json(output_path, results)
+    write_json(debug_path, debug)
+
+
+def query_payload(query: str, ranked: list[RankedResult], embedder_name: str) -> dict[str, object]:
+    return {
+        "query": query,
+        "embedder": embedder_name,
+        "results": [
+            {
+                "actor_id": result.actor.actor_id,
+                "score": round(result.score, 4),
+                "evidence": list(result.evidence),
+            }
+            for result in ranked
+        ],
+    }

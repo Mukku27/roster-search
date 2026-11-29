@@ -1,126 +1,400 @@
 [
   {
     "query": "Find founders in San Francisco",
+    "embedder": "hashing-v1-256",
     "results": [
       {
-        "actor_id": "linkedin:mikepatel-founder",
-        "score": 0.9575
+        "actor_id": "directory:jonah-ellison",
+        "score": 0.788,
+        "evidence": [
+          "dense:0.7307",
+          "location:san francisco",
+          "role:founder"
+        ]
       },
       {
-        "actor_id": "linkedin:sarahchen-sf",
-        "score": 0.9559
+        "actor_id": "directory:lena-ortiz",
+        "score": 0.7862,
+        "evidence": [
+          "dense:0.7283",
+          "location:san francisco",
+          "role:founder"
+        ]
       },
       {
-        "actor_id": "linkedin:jessicawong-sf",
-        "score": 0.9497
+        "actor_id": "directory:maya-kapoor",
+        "score": 0.7657,
+        "evidence": [
+          "dense:0.7010",
+          "location:san francisco",
+          "role:founder"
+        ]
       },
       {
-        "actor_id": "linkedin:dwane",
-        "score": 0.9386
+        "actor_id": "directory:samir-shah",
+        "score": 0.667,
+        "evidence": [
+          "dense:0.7293",
+          "location:san francisco"
+        ]
       },
       {
-        "actor_id": "linkedin:anchitjaincfa",
-        "score": 0.9278
+        "actor_id": "directory:felix-nguyen",
+        "score": 0.6544,
+        "evidence": [
+          "dense:0.7125",
+          "location:san francisco"
+        ]
       }
     ]
   },
   {
     "query": "Show me people who worked at Google",
+    "embedder": "hashing-v1-256",
     "results": [
       {
-        "actor_id": "linkedin:emilyrodriguez-ux",
-        "score": 0.8821
+        "actor_id": "directory:leo-martins",
+        "score": 0.5732,
+        "evidence": [
+          "dense:0.5777",
+          "company:google"
+        ]
       },
       {
-        "actor_id": "linkedin:pradyumn-sinha-1772b53a",
-        "score": 0.875
+        "actor_id": "directory:farah-qureshi",
+        "score": 0.5641,
+        "evidence": [
+          "dense:0.5655",
+          "company:google"
+        ]
       },
       {
-        "actor_id": "linkedin:ishitva",
-        "score": 0.8721
+        "actor_id": "directory:nina-choudhury",
+        "score": 0.5569,
+        "evidence": [
+          "dense:0.5559",
+          "company:google"
+        ]
       },
       {
-        "actor_id": "linkedin:rajkumar-ml",
-        "score": 0.8652
+        "actor_id": "directory:hannah-brooks",
+        "score": 0.5425,
+        "evidence": [
+          "dense:0.5367",
+          "company:google"
+        ]
       },
       {
-        "actor_id": "linkedin:parullmaathur",
-        "score": 0.8587
+        "actor_id": "directory:ruth-keller",
+        "score": 0.4478,
+        "evidence": [
+          "dense:0.5970"
+        ]
       }
     ]
   },
   {
     "query": "Marketing experts in fintech",
+    "embedder": "hashing-v1-256",
     "results": [
       {
-        "actor_id": "linkedin:priyashah-fintechmarketing",
-        "score": 0.989
+        "actor_id": "directory:priya-shah",
+        "score": 0.7498,
+        "evidence": [
+          "dense:0.7331",
+          "skill:fintech",
+          "skill:marketing"
+        ]
       },
       {
-        "actor_id": "linkedin:davidthompson-fintech",
-        "score": 0.9861
+        "actor_id": "directory:rebecca-stone",
+        "score": 0.6889,
+        "evidence": [
+          "dense:0.6519",
+          "skill:fintech",
+          "skill:marketing"
+        ]
       },
       {
-        "actor_id": "linkedin:alexchen-b2bfintech",
-        "score": 0.954
+        "actor_id": "directory:noah-klein",
+        "score": 0.6885,
+        "evidence": [
+          "dense:0.6514",
+          "skill:fintech",
+          "skill:marketing"
+        ]
       },
       {
-        "actor_id": "linkedin:sipraroy",
-        "score": 0.8313
+        "actor_id": "directory:elena-vasquez",
+        "score": 0.6305,
+        "evidence": [
+          "dense:0.5740",
+          "skill:fintech",
+          "skill:marketing"
+        ]
       },
       {
-        "actor_id": "linkedin:fasna-feroz-363a3219b",
-        "score": 0.8165
+        "actor_id": "directory:david-okonkwo",
+        "score": 0.5713,
+        "evidence": [
+          "dense:0.6283",
+          "skill:marketing"
+        ]
       }
     ]
   },
   {
     "query": "someone from blr good with ml",
+    "embedder": "hashing-v1-256",
     "results": [
       {
-        "actor_id": "linkedin:mehersaipreetam",
-        "score": 1.0
+        "actor_id": "directory:meera-iyer",
+        "score": 0.7206,
+        "evidence": [
+          "dense:0.6675",
+          "location:bengaluru",
+          "skill:machine learning"
+        ]
       },
       {
-        "actor_id": "linkedin:arjunmenon-ml-blr",
-        "score": 0.9988
+        "actor_id": "directory:yuki-tanaka",
+        "score": 0.6995,
+        "evidence": [
+          "dense:0.6394",
+          "location:bengaluru",
+          "skill:machine learning"
+        ]
       },
       {
-        "actor_id": "linkedin:karthikraja-mleng",
-        "score": 0.985
+        "actor_id": "directory:rohan-gupta",
+        "score": 0.6958,
+        "evidence": [
+          "dense:0.6344",
+          "location:bengaluru",
+          "skill:machine learning"
+        ]
       },
       {
-        "actor_id": "linkedin:priyankaverma-mlops",
-        "score": 0.9768
+        "actor_id": "directory:anika-bose",
+        "score": 0.6832,
+        "evidence": [
+          "dense:0.6176",
+          "location:bengaluru",
+          "skill:machine learning"
+        ]
       },
       {
-        "actor_id": "linkedin:enrique-ferrao",
-        "score": 0.9625
+        "actor_id": "directory:farah-qureshi",
+        "score": 0.6745,
+        "evidence": [
+          "dense:0.6060",
+          "location:bengaluru",
+          "skill:machine learning"
+        ]
       }
     ]
   },
   {
     "query": "someone who can mentor me for my startup for vison stuff",
+    "embedder": "hashing-v1-256",
     "results": [
       {
-        "actor_id": "linkedin:robertjohnson-cvmentor",
-        "score": 1.0
+        "actor_id": "directory:victor-alvarez",
+        "score": 0.8237,
+        "evidence": [
+          "dense:0.6182",
+          "skill:computer vision",
+          "intent:mentor",
+          "intent:startup",
+          "completeness:skill+intent"
+        ]
       },
       {
-        "actor_id": "linkedin:linachen-visionai",
-        "score": 0.9911
+        "actor_id": "directory:helen-cho",
+        "score": 0.8192,
+        "evidence": [
+          "dense:0.6122",
+          "skill:computer vision",
+          "intent:mentor",
+          "intent:startup",
+          "completeness:skill+intent"
+        ]
       },
       {
-        "actor_id": "linkedin:shivkumar-kalyanaraman-1942451",
-        "score": 0.8817
+        "actor_id": "directory:paul-adler",
+        "score": 0.8007,
+        "evidence": [
+          "dense:0.5876",
+          "skill:computer vision",
+          "intent:mentor",
+          "intent:startup",
+          "completeness:skill+intent"
+        ]
       },
       {
-        "actor_id": "linkedin:startupwithomkar",
-        "score": 0.8671
+        "actor_id": "directory:tom-becker",
+        "score": 0.6609,
+        "evidence": [
+          "dense:0.6679",
+          "intent:mentor",
+          "intent:startup"
+        ]
       },
       {
-        "actor_id": "linkedin:rahulluminar",
-        "score": 0.856
+        "actor_id": "directory:nora-feldman",
+        "score": 0.6171,
+        "evidence": [
+          "dense:0.6094",
+          "intent:mentor",
+          "intent:startup"
+        ]
+      }
+    ]
+  },
+  {
+    "query": "fundraising advisors for a startup",
+    "embedder": "hashing-v1-256",
+    "results": [
+      {
+        "actor_id": "directory:tom-becker",
+        "score": 0.7682,
+        "evidence": [
+          "dense:0.7043",
+          "intent:mentor",
+          "intent:startup",
+          "intent:fundraising"
+        ]
+      },
+      {
+        "actor_id": "directory:ruth-keller",
+        "score": 0.735,
+        "evidence": [
+          "dense:0.6600",
+          "intent:mentor",
+          "intent:startup",
+          "intent:fundraising"
+        ]
+      },
+      {
+        "actor_id": "directory:nora-feldman",
+        "score": 0.7149,
+        "evidence": [
+          "dense:0.6332",
+          "intent:mentor",
+          "intent:startup",
+          "intent:fundraising"
+        ]
+      },
+      {
+        "actor_id": "directory:yuki-tanaka",
+        "score": 0.6747,
+        "evidence": [
+          "dense:0.6863",
+          "intent:mentor",
+          "intent:startup"
+        ]
+      },
+      {
+        "actor_id": "directory:amira-hassan",
+        "score": 0.6081,
+        "evidence": [
+          "dense:0.5974",
+          "intent:startup",
+          "intent:fundraising"
+        ]
+      }
+    ]
+  },
+  {
+    "query": "machine learning engineers in San Francisco",
+    "embedder": "hashing-v1-256",
+    "results": [
+      {
+        "actor_id": "directory:rita-alvarez",
+        "score": 0.8386,
+        "evidence": [
+          "dense:0.8248",
+          "location:san francisco",
+          "skill:machine learning"
+        ]
+      },
+      {
+        "actor_id": "directory:felix-nguyen",
+        "score": 0.8324,
+        "evidence": [
+          "dense:0.8165",
+          "location:san francisco",
+          "skill:machine learning"
+        ]
+      },
+      {
+        "actor_id": "directory:caleb-ward",
+        "score": 0.82,
+        "evidence": [
+          "dense:0.8000",
+          "location:san francisco",
+          "skill:machine learning"
+        ]
+      },
+      {
+        "actor_id": "directory:chris-dalton",
+        "score": 0.622,
+        "evidence": [
+          "dense:0.6693",
+          "location:san francisco"
+        ]
+      },
+      {
+        "actor_id": "directory:maya-kapoor",
+        "score": 0.6188,
+        "evidence": [
+          "dense:0.6651",
+          "location:san francisco"
+        ]
+      }
+    ]
+  },
+  {
+    "query": "people who worked at Stripe",
+    "embedder": "hashing-v1-256",
+    "results": [
+      {
+        "actor_id": "directory:jordan-hale",
+        "score": 0.5834,
+        "evidence": [
+          "dense:0.5912",
+          "company:stripe"
+        ]
+      },
+      {
+        "actor_id": "directory:priya-shah",
+        "score": 0.5484,
+        "evidence": [
+          "dense:0.5445",
+          "company:stripe"
+        ]
+      },
+      {
+        "actor_id": "directory:samir-shah",
+        "score": 0.538,
+        "evidence": [
+          "dense:0.5307",
+          "company:stripe"
+        ]
+      },
+      {
+        "actor_id": "directory:david-okonkwo",
+        "score": 0.4138,
+        "evidence": [
+          "dense:0.5517"
+        ]
+      },
+      {
+        "actor_id": "directory:noah-klein",
+        "score": 0.3994,
+        "evidence": [
+          "dense:0.5325"
+        ]
       }
     ]
   }
