@@ -1,3 +1,9 @@
+"""Minimal OpenRouter embeddings client.
+
+The client is optional. The default embedder never constructs it, so the
+directory can be searched without an API key.
+"""
+
 from __future__ import annotations
 
 import json
@@ -12,10 +18,13 @@ from urllib.request import Request, urlopen
 
 DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
 DEFAULT_EMBEDDING_MODEL = "openai/text-embedding-3-small"
-REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
-class OpenRouterError(RuntimeError):
+class EmbeddingError(RuntimeError):
+    pass
+
+
+class OpenRouterError(EmbeddingError):
     pass
 
 
@@ -24,23 +33,22 @@ class OpenRouterConfig:
     api_key: str
     base_url: str = DEFAULT_BASE_URL
     embedding_model: str = DEFAULT_EMBEDDING_MODEL
-    app_name: str = "brace-task"
+    app_name: str = "roster"
 
     @classmethod
     def from_env(cls) -> "OpenRouterConfig":
-        load_dotenv(REPO_ROOT / ".env")
+        load_dotenv(Path.cwd() / ".env")
         api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
         if not api_key:
             raise OpenRouterError(
-                "OPENROUTER_API_KEY is required for OpenRouter-backed retrieval. "
-                "Add it to a .env file in the repository root or export it in your shell."
+                "OPENROUTER_API_KEY is required when --embedder openrouter is selected. "
+                "Add it to a .env file in the working directory or export it in the shell."
             )
         return cls(
             api_key=api_key,
-            base_url=os.getenv("OPENROUTER_BASE_URL", DEFAULT_BASE_URL).strip() or DEFAULT_BASE_URL,
-            embedding_model=os.getenv("OPENROUTER_EMBEDDING_MODEL", DEFAULT_EMBEDDING_MODEL).strip()
-            or DEFAULT_EMBEDDING_MODEL,
-            app_name=os.getenv("OPENROUTER_APP_NAME", "brace-task").strip() or "brace-task",
+            base_url=_setting("OPENROUTER_BASE_URL", DEFAULT_BASE_URL),
+            embedding_model=_setting("OPENROUTER_EMBEDDING_MODEL", DEFAULT_EMBEDDING_MODEL),
+            app_name=_setting("OPENROUTER_APP_NAME", "roster"),
         )
 
 
@@ -55,15 +63,22 @@ class OpenRouterClient:
         dimensions: int | None = None,
         input_type: str | None = None,
     ) -> list[list[float]]:
-        payload: dict[str, Any] = {"input": input_texts}
-        payload["model"] = model or self.config.embedding_model
+        payload: dict[str, Any] = {
+            "input": input_texts,
+            "model": model or self.config.embedding_model,
+        }
         if dimensions is not None:
             payload["dimensions"] = dimensions
         if input_type is not None:
             payload["input_type"] = input_type
         response = self._request_json("/embeddings", payload)
         data = response.get("data") or []
-        return [list(map(float, item["embedding"])) for item in data]
+        try:
+            vectors = [list(map(float, item["embedding"])) for item in data]
+        except (KeyError, TypeError, ValueError) as exc:
+            raise OpenRouterError("OpenRouter embeddings response did not include numeric vectors.") from exc
+        validate_embedding_count(input_texts, vectors, payload["model"])
+        return vectors
 
     def _request_json(self, path: str, payload: dict[str, Any]) -> dict[str, Any]:
         body = json.dumps(payload).encode("utf-8")
@@ -86,17 +101,30 @@ class OpenRouterClient:
             raise OpenRouterError(f"OpenRouter request failed with HTTP {exc.code}: {detail}") from exc
         except URLError as exc:
             raise OpenRouterError(f"OpenRouter request failed: {exc.reason}") from exc
-
         try:
-            return json.loads(raw)
+            parsed = json.loads(raw)
         except json.JSONDecodeError as exc:
             raise OpenRouterError("OpenRouter returned invalid JSON.") from exc
+        if not isinstance(parsed, dict):
+            raise OpenRouterError("OpenRouter returned a response that is not a JSON object.")
+        return parsed
+
+
+def validate_embedding_count(texts: list[str], vectors: list[list[float]], model_name: str) -> None:
+    if len(vectors) != len(texts):
+        raise EmbeddingError(
+            f"Embedding model {model_name} returned {len(vectors)} vectors for {len(texts)} input texts."
+        )
+    if not vectors:
+        return
+    width = len(vectors[0])
+    if width == 0 or any(len(vector) != width for vector in vectors):
+        raise EmbeddingError(f"Embedding model {model_name} returned vectors with inconsistent dimensions.")
 
 
 def load_dotenv(path: Path) -> None:
     if not path.exists():
         return
-
     for raw_line in path.read_text(encoding="utf-8").splitlines():
         line = raw_line.strip()
         if not line or line.startswith("#") or "=" not in line:
@@ -118,3 +146,8 @@ def parse_env_value(value: str) -> str:
     if len(parsed) == 1:
         return parsed[0]
     return value.strip("'\"")
+
+
+def _setting(name: str, default: str) -> str:
+    value = os.getenv(name, default).strip()
+    return value or default

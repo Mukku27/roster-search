@@ -1,0 +1,1438 @@
+[
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "maya-kapoor",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Maya Kapoor",
+      "headline": "Founder at Northwind Health | San Francisco",
+      "bio": "Maya is the founder of Northwind Health, a San Francisco company building scheduling software for outpatient clinics. She hires the early team and still writes product specs.",
+      "location": "San Francisco, California, United States"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Founder",
+        "company": "Northwind Health"
+      },
+      "work_experience": [
+        {
+          "title": "Founder",
+          "company_name": "Northwind Health",
+          "location": "San Francisco, California",
+          "description": "Founded Northwind Health and leads product for the clinical scheduling platform."
+        }
+      ],
+      "education": [
+        {
+          "school": "University of California, Berkeley",
+          "degree": "BS",
+          "field_of_study": "Cognitive Science"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "jonah-ellison",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Jonah Ellison",
+      "headline": "Co-founder at Lumenfield | San Francisco",
+      "bio": "Jonah is co-founder and chief executive of Lumenfield, a San Francisco developer-tools company. He previously led an infrastructure group at a payments vendor.",
+      "location": "San Francisco, California, United States"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Co-founder",
+        "company": "Lumenfield"
+      },
+      "work_experience": [
+        {
+          "title": "Co-founder",
+          "company_name": "Lumenfield",
+          "location": "San Francisco, California",
+          "description": "Co-founded Lumenfield and owns the developer-tools roadmap."
+        }
+      ],
+      "education": [
+        {
+          "school": "Carnegie Mellon University",
+          "degree": "BS",
+          "field_of_study": "Computer Science"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "lena-ortiz",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Lena Ortiz",
+      "headline": "Founder at Fieldnote | San Francisco Bay Area",
+      "bio": "Lena is the founder of Fieldnote in the San Francisco Bay Area. The company builds software for field-service crews.",
+      "location": "San Francisco Bay Area, California, United States"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Founder",
+        "company": "Fieldnote"
+      },
+      "work_experience": [
+        {
+          "title": "Founder",
+          "company_name": "Fieldnote",
+          "location": "San Francisco Bay Area, California",
+          "description": "Founded Fieldnote to replace paper work orders for field teams."
+        }
+      ],
+      "education": [
+        {
+          "school": "University of Washington",
+          "degree": "BA",
+          "field_of_study": "Economics"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "arun-deshpande",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Arun Deshpande",
+      "headline": "Founder at Kitepath | Bengaluru",
+      "bio": "Arun is the founder of Kitepath, a Bengaluru software company selling workflow tools to logistics teams.",
+      "location": "Bengaluru, Karnataka, India"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Founder",
+        "company": "Kitepath"
+      },
+      "work_experience": [
+        {
+          "title": "Founder",
+          "company_name": "Kitepath",
+          "location": "Bengaluru, Karnataka, India",
+          "description": "Founded Kitepath and runs product and customer onboarding."
+        }
+      ],
+      "education": [
+        {
+          "school": "Indian Institute of Technology Bombay",
+          "degree": "BTech",
+          "field_of_study": "Mechanical Engineering"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "imani-cole",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Imani Cole",
+      "headline": "Founder at Cityroot | New York",
+      "bio": "Imani is the founder of Cityroot, a New York organization that plants street trees with neighborhood partners.",
+      "location": "New York, New York, United States"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Founder",
+        "company": "Cityroot"
+      },
+      "work_experience": [
+        {
+          "title": "Founder",
+          "company_name": "Cityroot",
+          "location": "New York, New York",
+          "description": "Founded Cityroot and coordinates planting crews across the city."
+        }
+      ],
+      "education": [
+        {
+          "school": "Howard University",
+          "degree": "BA",
+          "field_of_study": "Sociology"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "helen-cho",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Helen Cho",
+      "headline": "Founder at Milltable | Computer vision startup advisor | San Jose",
+      "bio": "Helen is the founder of Milltable in San Jose and a startup advisor. She mentors teams that build computer vision systems for factory inspection.",
+      "location": "San Jose, California, United States"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Founder",
+        "company": "Milltable"
+      },
+      "work_experience": [
+        {
+          "title": "Founder",
+          "company_name": "Milltable",
+          "location": "San Jose, California",
+          "description": "Founded Milltable and advises factories deploying computer vision inspection."
+        }
+      ],
+      "education": [
+        {
+          "school": "Georgia Institute of Technology",
+          "degree": "MS",
+          "field_of_study": "Electrical Engineering"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "chris-dalton",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Chris Dalton",
+      "headline": "Senior software engineer at Harborline | San Francisco",
+      "bio": "Chris is a senior software engineer at Harborline in San Francisco. He works on billing APIs and on-call tooling.",
+      "location": "San Francisco, California, United States"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Senior Software Engineer",
+        "company": "Harborline"
+      },
+      "work_experience": [
+        {
+          "title": "Senior Software Engineer",
+          "company_name": "Harborline",
+          "location": "San Francisco, California",
+          "description": "Builds billing APIs and internal on-call tooling."
+        }
+      ],
+      "education": [
+        {
+          "school": "University of Michigan",
+          "degree": "BS",
+          "field_of_study": "Computer Science"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "priya-shah",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Priya Shah",
+      "headline": "Head of Marketing at Plaid | Fintech | Ex-Stripe",
+      "bio": "Priya leads marketing at Plaid in San Francisco, covering fintech demand generation and product marketing. She previously led growth marketing at Stripe and Robinhood.",
+      "location": "San Francisco, California, United States"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Head of Marketing",
+        "company": "Plaid"
+      },
+      "work_experience": [
+        {
+          "title": "Head of Marketing",
+          "company_name": "Plaid",
+          "location": "San Francisco, California",
+          "description": "Leads fintech marketing across demand generation and product marketing."
+        },
+        {
+          "title": "Marketing Manager",
+          "company_name": "Stripe",
+          "location": "San Francisco, California",
+          "description": "Ran growth marketing programs for fintech onboarding."
+        },
+        {
+          "title": "Marketing Manager",
+          "company_name": "Robinhood",
+          "location": "Menlo Park, California",
+          "description": "Supported lifecycle marketing during a high-growth period."
+        }
+      ],
+      "education": [
+        {
+          "school": "University of Texas at Austin",
+          "degree": "BBA",
+          "field_of_study": "Marketing"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "elena-vasquez",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Elena Vasquez",
+      "headline": "VP of Marketing at Affirm | Fintech | New York",
+      "bio": "Elena is vice president of marketing at Affirm in New York. She leads fintech acquisition and product marketing.",
+      "location": "New York, New York, United States"
+    },
+    "professional": {
+      "current_position": {
+        "title": "VP of Marketing",
+        "company": "Affirm"
+      },
+      "work_experience": [
+        {
+          "title": "VP of Marketing",
+          "company_name": "Affirm",
+          "location": "New York, New York",
+          "description": "Leads fintech marketing for acquisition and lifecycle programs."
+        }
+      ],
+      "education": [
+        {
+          "school": "New York University",
+          "degree": "BA",
+          "field_of_study": "Communications"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "rebecca-stone",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Rebecca Stone",
+      "headline": "Growth marketing lead at Brex | Fintech | Austin",
+      "bio": "Rebecca leads growth marketing at Brex in Austin. Her work is fintech demand generation for the corporate card.",
+      "location": "Austin, Texas, United States"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Growth Marketing Lead",
+        "company": "Brex"
+      },
+      "work_experience": [
+        {
+          "title": "Growth Marketing Lead",
+          "company_name": "Brex",
+          "location": "Austin, Texas",
+          "description": "Plans fintech demand generation and lifecycle campaigns."
+        }
+      ],
+      "education": [
+        {
+          "school": "University of Texas at Austin",
+          "degree": "BBA",
+          "field_of_study": "Marketing"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "noah-klein",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Noah Klein",
+      "headline": "Marketing lead at Coinbase | Fintech | London",
+      "bio": "Noah is the marketing lead at Coinbase in London. He runs fintech lifecycle campaigns for retail customers.",
+      "location": "London, United Kingdom"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Marketing Lead",
+        "company": "Coinbase"
+      },
+      "work_experience": [
+        {
+          "title": "Marketing Lead",
+          "company_name": "Coinbase",
+          "location": "London, United Kingdom",
+          "description": "Owns fintech lifecycle marketing for the London market."
+        }
+      ],
+      "education": [
+        {
+          "school": "London School of Economics",
+          "degree": "BSc",
+          "field_of_study": "Economics"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "david-okonkwo",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "David Okonkwo",
+      "headline": "Marketing director at Northwind Goods | Chicago",
+      "bio": "David is marketing director at Northwind Goods in Chicago. He runs campaigns for outdoor products and retail launches.",
+      "location": "Chicago, Illinois, United States"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Marketing Director",
+        "company": "Northwind Goods"
+      },
+      "work_experience": [
+        {
+          "title": "Marketing Director",
+          "company_name": "Northwind Goods",
+          "location": "Chicago, Illinois",
+          "description": "Directs marketing for outdoor product launches."
+        }
+      ],
+      "education": [
+        {
+          "school": "Northwestern University",
+          "degree": "BA",
+          "field_of_study": "History"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "samir-shah",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Samir Shah",
+      "headline": "Backend engineer at Stripe | San Francisco",
+      "bio": "Samir is a backend engineer at Stripe in San Francisco. He works on ledger services for payment flows.",
+      "location": "San Francisco, California, United States"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Backend Engineer",
+        "company": "Stripe"
+      },
+      "work_experience": [
+        {
+          "title": "Backend Engineer",
+          "company_name": "Stripe",
+          "location": "San Francisco, California",
+          "description": "Builds ledger services used by payment flows."
+        }
+      ],
+      "education": [
+        {
+          "school": "University of Illinois Urbana-Champaign",
+          "degree": "BS",
+          "field_of_study": "Computer Science"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "jordan-hale",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Jordan Hale",
+      "headline": "Product designer | Ex-Stripe | New York",
+      "bio": "Jordan is a product designer in New York. She previously designed merchant dashboards at Stripe.",
+      "location": "New York, New York, United States"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Product Designer",
+        "company": "Studio Hale"
+      },
+      "work_experience": [
+        {
+          "title": "Product Designer",
+          "company_name": "Studio Hale",
+          "location": "New York, New York",
+          "description": "Designs product flows for independent software teams."
+        },
+        {
+          "title": "Product Designer",
+          "company_name": "Stripe",
+          "location": "New York, New York",
+          "description": "Designed merchant dashboard flows while at Stripe."
+        }
+      ],
+      "education": [
+        {
+          "school": "Rhode Island School of Design",
+          "degree": "BFA",
+          "field_of_study": "Industrial Design"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "hannah-brooks",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Hannah Brooks",
+      "headline": "Staff software engineer | Ex-Google | Seattle",
+      "bio": "Hannah is a staff software engineer in Seattle. She spent six years at Google working on developer infrastructure.",
+      "location": "Seattle, Washington, United States"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Staff Software Engineer",
+        "company": "Cedarline"
+      },
+      "work_experience": [
+        {
+          "title": "Staff Software Engineer",
+          "company_name": "Cedarline",
+          "location": "Seattle, Washington",
+          "description": "Leads developer infrastructure for an internal platform."
+        },
+        {
+          "title": "Senior Software Engineer",
+          "company_name": "Google",
+          "location": "Seattle, Washington",
+          "description": "Worked at Google on developer infrastructure and build tools."
+        }
+      ],
+      "education": [
+        {
+          "school": "University of British Columbia",
+          "degree": "BS",
+          "field_of_study": "Computer Science"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "leo-martins",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Leo Martins",
+      "headline": "Software engineer at Google | Mountain View",
+      "bio": "Leo is a software engineer at Google in Mountain View. He builds internal data tools for operations teams.",
+      "location": "Mountain View, California, United States"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Software Engineer",
+        "company": "Google"
+      },
+      "work_experience": [
+        {
+          "title": "Software Engineer",
+          "company_name": "Google",
+          "location": "Mountain View, California",
+          "description": "Builds internal data tools at Google for operations teams."
+        }
+      ],
+      "education": [
+        {
+          "school": "University of California, San Diego",
+          "degree": "BS",
+          "field_of_study": "Computer Science"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "nina-choudhury",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Nina Choudhury",
+      "headline": "Product manager | Ex-Google | London",
+      "bio": "Nina is a product manager in London. She was previously a product manager at Google on collaboration software.",
+      "location": "London, United Kingdom"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Product Manager",
+        "company": "Halcyon Media"
+      },
+      "work_experience": [
+        {
+          "title": "Product Manager",
+          "company_name": "Halcyon Media",
+          "location": "London, United Kingdom",
+          "description": "Owns the roadmap for a media planning tool."
+        },
+        {
+          "title": "Product Manager",
+          "company_name": "Google",
+          "location": "London, United Kingdom",
+          "description": "Worked at Google as a product manager on collaboration software."
+        }
+      ],
+      "education": [
+        {
+          "school": "University of Warwick",
+          "degree": "BSc",
+          "field_of_study": "Economics"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "farah-qureshi",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Farah Qureshi",
+      "headline": "Machine learning engineer at Google | Bengaluru",
+      "bio": "Farah is a machine learning engineer at Google in Bengaluru. She trains ranking models for local search.",
+      "location": "Bengaluru, Karnataka, India"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Machine Learning Engineer",
+        "company": "Google"
+      },
+      "work_experience": [
+        {
+          "title": "Machine Learning Engineer",
+          "company_name": "Google",
+          "location": "Bengaluru, Karnataka, India",
+          "description": "Trains machine learning ranking models at Google in Bengaluru."
+        }
+      ],
+      "education": [
+        {
+          "school": "Indian Institute of Science",
+          "degree": "MTech",
+          "field_of_study": "Computer Science"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "owen-blake",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Owen Blake",
+      "headline": "Operations consultant | Austin",
+      "bio": "Owen is an operations consultant at Blake Advisory in Austin. He once wrote a case note about Google hiring memos and has never been an employee there.",
+      "location": "Austin, Texas, United States"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Operations Consultant",
+        "company": "Blake Advisory"
+      },
+      "work_experience": [
+        {
+          "title": "Operations Consultant",
+          "company_name": "Blake Advisory",
+          "location": "Austin, Texas",
+          "description": "Advises operations teams on staffing plans and vendor reviews."
+        }
+      ],
+      "education": [
+        {
+          "school": "University of Texas at Austin",
+          "degree": "MBA",
+          "field_of_study": "Operations"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "meera-iyer",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Meera Iyer",
+      "headline": "Machine learning engineer | Bengaluru",
+      "bio": "Meera is a machine learning engineer in Bengaluru. She builds forecasting models for retail demand at RetailLoop.",
+      "location": "Bengaluru, Karnataka, India"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Machine Learning Engineer",
+        "company": "RetailLoop"
+      },
+      "work_experience": [
+        {
+          "title": "Machine Learning Engineer",
+          "company_name": "RetailLoop",
+          "location": "Bengaluru, Karnataka, India",
+          "description": "Builds machine learning forecasts for retail demand."
+        }
+      ],
+      "education": [
+        {
+          "school": "Indian Institute of Technology Madras",
+          "degree": "BTech",
+          "field_of_study": "Computer Science"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "rohan-gupta",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Rohan Gupta",
+      "headline": "Machine learning engineer at Cashmere Pay | Fintech | Bengaluru",
+      "bio": "Rohan is a machine learning engineer at Cashmere Pay, a fintech company in Bengaluru. He works on fraud models.",
+      "location": "Bengaluru, Karnataka, India"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Machine Learning Engineer",
+        "company": "Cashmere Pay"
+      },
+      "work_experience": [
+        {
+          "title": "Machine Learning Engineer",
+          "company_name": "Cashmere Pay",
+          "location": "Bengaluru, Karnataka, India",
+          "description": "Builds machine learning fraud models for a fintech payments product."
+        }
+      ],
+      "education": [
+        {
+          "school": "Indian Institute of Technology Delhi",
+          "degree": "BTech",
+          "field_of_study": "Computer Science"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "anika-bose",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Anika Bose",
+      "headline": "Machine learning engineer | Bangalore",
+      "bio": "Anika is a machine learning engineer in Bangalore. She builds language models for support tools at Speakwell.",
+      "location": "Bangalore, Karnataka, India"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Machine Learning Engineer",
+        "company": "Speakwell"
+      },
+      "work_experience": [
+        {
+          "title": "Machine Learning Engineer",
+          "company_name": "Speakwell",
+          "location": "Bangalore, Karnataka, India",
+          "description": "Trains machine learning models that draft support replies."
+        }
+      ],
+      "education": [
+        {
+          "school": "University of Calcutta",
+          "degree": "BSc",
+          "field_of_study": "Statistics"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "yuki-tanaka",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Yuki Tanaka",
+      "headline": "Machine learning engineer and startup mentor | Bengaluru",
+      "bio": "Yuki is a machine learning engineer in Bengaluru and a startup mentor. She is also a startup advisor for early teams working on model deployment.",
+      "location": "Bengaluru, Karnataka, India"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Machine Learning Engineer",
+        "company": "Nimbus Labs"
+      },
+      "work_experience": [
+        {
+          "title": "Machine Learning Engineer",
+          "company_name": "Nimbus Labs",
+          "location": "Bengaluru, Karnataka, India",
+          "description": "Builds machine learning deployment tooling and mentors startup teams."
+        }
+      ],
+      "education": [
+        {
+          "school": "Kyoto University",
+          "degree": "MS",
+          "field_of_study": "Statistics"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "felix-nguyen",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Felix Nguyen",
+      "headline": "Machine learning engineer | San Francisco",
+      "bio": "Felix is a machine learning engineer in San Francisco. He works on recommendation models for a grocery delivery app at Grove Cart.",
+      "location": "San Francisco, California, United States"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Machine Learning Engineer",
+        "company": "Grove Cart"
+      },
+      "work_experience": [
+        {
+          "title": "Machine Learning Engineer",
+          "company_name": "Grove Cart",
+          "location": "San Francisco, California",
+          "description": "Trains machine learning models for grocery recommendations."
+        }
+      ],
+      "education": [
+        {
+          "school": "University of California, Davis",
+          "degree": "BS",
+          "field_of_study": "Statistics"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "caleb-ward",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Caleb Ward",
+      "headline": "Machine learning engineer at Harbor Optics | San Francisco",
+      "bio": "Caleb is a machine learning engineer at Harbor Optics in San Francisco. He builds demand forecasts for warehouse planning.",
+      "location": "San Francisco, California, United States"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Machine Learning Engineer",
+        "company": "Harbor Optics"
+      },
+      "work_experience": [
+        {
+          "title": "Machine Learning Engineer",
+          "company_name": "Harbor Optics",
+          "location": "San Francisco, California",
+          "description": "Builds machine learning demand forecasts for warehouse planning."
+        }
+      ],
+      "education": [
+        {
+          "school": "Purdue University",
+          "degree": "BS",
+          "field_of_study": "Industrial Engineering"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "rita-alvarez",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Rita Alvarez",
+      "headline": "Machine learning engineer at Wavelet | San Francisco",
+      "bio": "Rita is a machine learning engineer at Wavelet in San Francisco. She builds speech models for podcast tooling.",
+      "location": "San Francisco, California, United States"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Machine Learning Engineer",
+        "company": "Wavelet"
+      },
+      "work_experience": [
+        {
+          "title": "Machine Learning Engineer",
+          "company_name": "Wavelet",
+          "location": "San Francisco, California",
+          "description": "Trains machine learning speech models for podcast editors."
+        }
+      ],
+      "education": [
+        {
+          "school": "University of California, Santa Cruz",
+          "degree": "BS",
+          "field_of_study": "Computer Science"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "divya-nair",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Divya Nair",
+      "headline": "Product designer | Bengaluru",
+      "bio": "Divya is a product designer in Bengaluru. She designs mobile screens for a local credit union.",
+      "location": "Bengaluru, Karnataka, India"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Product Designer",
+        "company": "Harbor Credit Union"
+      },
+      "work_experience": [
+        {
+          "title": "Product Designer",
+          "company_name": "Harbor Credit Union",
+          "location": "Bengaluru, Karnataka, India",
+          "description": "Designs mobile screens for member banking tasks."
+        }
+      ],
+      "education": [
+        {
+          "school": "National Institute of Design",
+          "degree": "BDes",
+          "field_of_study": "Industrial Design"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "victor-alvarez",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Victor Alvarez",
+      "headline": "Computer vision researcher and startup mentor | New York",
+      "bio": "Victor is a computer vision researcher in New York and a startup mentor. He is a startup advisor for teams shipping inspection models.",
+      "location": "New York, New York, United States"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Researcher",
+        "company": "Atelier Vision"
+      },
+      "work_experience": [
+        {
+          "title": "Researcher",
+          "company_name": "Atelier Vision",
+          "location": "New York, New York",
+          "description": "Researches computer vision for inspection and mentors startup teams."
+        }
+      ],
+      "education": [
+        {
+          "school": "Columbia University",
+          "degree": "PhD",
+          "field_of_study": "Electrical Engineering"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "paul-adler",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Paul Adler",
+      "headline": "Computer vision startup advisor | London",
+      "bio": "Paul is a computer vision startup advisor in London. He mentors teams that ship inspection models for warehouses.",
+      "location": "London, United Kingdom"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Advisor",
+        "company": "Lane Advisory"
+      },
+      "work_experience": [
+        {
+          "title": "Advisor",
+          "company_name": "Lane Advisory",
+          "location": "London, United Kingdom",
+          "description": "Advises startups on computer vision inspection systems."
+        }
+      ],
+      "education": [
+        {
+          "school": "Imperial College London",
+          "degree": "MSc",
+          "field_of_study": "Electrical Engineering"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "grace-liu",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Grace Liu",
+      "headline": "Computer vision engineer at Northline Robotics | Seattle",
+      "bio": "Grace is a computer vision engineer at Northline Robotics in Seattle. She trains inspection models for assembly lines.",
+      "location": "Seattle, Washington, United States"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Computer Vision Engineer",
+        "company": "Northline Robotics"
+      },
+      "work_experience": [
+        {
+          "title": "Computer Vision Engineer",
+          "company_name": "Northline Robotics",
+          "location": "Seattle, Washington",
+          "description": "Trains computer vision inspection models for assembly lines."
+        }
+      ],
+      "education": [
+        {
+          "school": "University of Washington",
+          "degree": "MS",
+          "field_of_study": "Electrical Engineering"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "tom-becker",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Tom Becker",
+      "headline": "Startup mentor and fundraising advisor | Boston",
+      "bio": "Tom is a startup mentor and fundraising advisor in Boston. He helps early teams prepare a fundraising process and the first sales hire.",
+      "location": "Boston, Massachusetts, United States"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Advisor",
+        "company": "Beacon Desk"
+      },
+      "work_experience": [
+        {
+          "title": "Advisor",
+          "company_name": "Beacon Desk",
+          "location": "Boston, Massachusetts",
+          "description": "Mentors startup teams and advises them on fundraising."
+        }
+      ],
+      "education": [
+        {
+          "school": "Boston University",
+          "degree": "MBA",
+          "field_of_study": "Finance"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "nora-feldman",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Nora Feldman",
+      "headline": "Angel investor and startup fundraising advisor | Boston",
+      "bio": "Nora is an angel investor and startup advisor in Boston. Fundraising is the main way she helps new companies.",
+      "location": "Boston, Massachusetts, United States"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Angel Investor",
+        "company": "Feldman Capital"
+      },
+      "work_experience": [
+        {
+          "title": "Angel Investor",
+          "company_name": "Feldman Capital",
+          "location": "Boston, Massachusetts",
+          "description": "Leads fundraising conversations for startup teams as an angel investor."
+        }
+      ],
+      "education": [
+        {
+          "school": "Harvard University",
+          "degree": "MBA",
+          "field_of_study": "Finance"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "ruth-keller",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Ruth Keller",
+      "headline": "Startup fundraising advisor | Denver",
+      "bio": "Ruth is a startup advisor in Denver focused on fundraising. She mentors people who are raising a seed round.",
+      "location": "Denver, Colorado, United States"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Advisor",
+        "company": "Keller and Co"
+      },
+      "work_experience": [
+        {
+          "title": "Advisor",
+          "company_name": "Keller and Co",
+          "location": "Denver, Colorado",
+          "description": "Advises startups on fundraising and mentors operators during a seed round."
+        }
+      ],
+      "education": [
+        {
+          "school": "University of Colorado Boulder",
+          "degree": "BA",
+          "field_of_study": "Economics"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "amira-hassan",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Amira Hassan",
+      "headline": "Fundraising lead for growth-stage startups | Dubai",
+      "bio": "Amira leads fundraising for growth-stage startups in Dubai. She coordinates investor meetings and financing timelines.",
+      "location": "Dubai, United Arab Emirates"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Fundraising Lead",
+        "company": "Harbor Bridge"
+      },
+      "work_experience": [
+        {
+          "title": "Fundraising Lead",
+          "company_name": "Harbor Bridge",
+          "location": "Dubai, United Arab Emirates",
+          "description": "Runs fundraising processes for growth-stage startups."
+        }
+      ],
+      "education": [
+        {
+          "school": "American University of Beirut",
+          "degree": "BA",
+          "field_of_study": "Economics"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "sofia-rossi",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Sofia Rossi",
+      "headline": "Recruiter at Northbridge Search | London",
+      "bio": "Sofia is a recruiter at Northbridge Search in London. She covers finance and operations roles.",
+      "location": "London, United Kingdom"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Recruiter",
+        "company": "Northbridge Search"
+      },
+      "work_experience": [
+        {
+          "title": "Recruiter",
+          "company_name": "Northbridge Search",
+          "location": "London, United Kingdom",
+          "description": "Recruits finance and operations candidates."
+        }
+      ],
+      "education": [
+        {
+          "school": "University of Edinburgh",
+          "degree": "MA",
+          "field_of_study": "History"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "kenji-sato",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Kenji Sato",
+      "headline": "Hardware engineer | Tokyo",
+      "bio": "Kenji is a hardware engineer in Tokyo. He designs motor controllers for factory equipment.",
+      "location": "Tokyo, Japan"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Hardware Engineer",
+        "company": "Kite Motors"
+      },
+      "work_experience": [
+        {
+          "title": "Hardware Engineer",
+          "company_name": "Kite Motors",
+          "location": "Tokyo, Japan",
+          "description": "Designs motor controllers for factory equipment."
+        }
+      ],
+      "education": [
+        {
+          "school": "Tokyo Institute of Technology",
+          "degree": "MEng",
+          "field_of_study": "Mechanical Engineering"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "patrick-oneil",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Patrick O'Neil",
+      "headline": "Enterprise sales lead at Oracle | Austin",
+      "bio": "Patrick leads enterprise sales at Oracle in Austin. He sells database contracts to regional banks.",
+      "location": "Austin, Texas, United States"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Enterprise Sales Lead",
+        "company": "Oracle"
+      },
+      "work_experience": [
+        {
+          "title": "Enterprise Sales Lead",
+          "company_name": "Oracle",
+          "location": "Austin, Texas",
+          "description": "Sells database contracts to regional banks."
+        }
+      ],
+      "education": [
+        {
+          "school": "Texas A&M University",
+          "degree": "BBA",
+          "field_of_study": "Finance"
+        }
+      ]
+    }
+  },
+  {
+    "actor_type": "PERSON",
+    "platform_identities": [
+      {
+        "platform": "directory",
+        "platform_id": "carlos-mendes",
+        "is_primary": true
+      }
+    ],
+    "profile": {
+      "name": "Carlos Mendes",
+      "headline": "Education researcher | Lisbon",
+      "bio": "Carlos is an education researcher in Lisbon. He studies how adults learn statistics.",
+      "location": "Lisbon, Portugal"
+    },
+    "professional": {
+      "current_position": {
+        "title": "Education Researcher",
+        "company": "Tagus Institute"
+      },
+      "work_experience": [
+        {
+          "title": "Education Researcher",
+          "company_name": "Tagus Institute",
+          "location": "Lisbon, Portugal",
+          "description": "Studies how adults learn statistics in evening courses."
+        }
+      ],
+      "education": [
+        {
+          "school": "University of Lisbon",
+          "degree": "PhD",
+          "field_of_study": "Education"
+        }
+      ]
+    }
+  }
+]

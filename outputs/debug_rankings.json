@@ -1,345 +1,519 @@
 [
   {
     "query": "Find founders in San Francisco",
-    "embedder": "openai/text-embedding-3-small",
-    "candidate_pool_size": 12,
-    "signal_boosts_enabled": true,
-    "similarity_metric": "cosine",
+    "embedder": "hashing-v1-256",
     "results": [
       {
-        "actor_id": "linkedin:mikepatel-founder",
-        "name": "Mike Patel",
-        "headline": "Founder at HealthTech Innovations | YC S21 | Building AI-powered healthcare solutions",
-        "score": 0.9575,
-        "semantic_score": 0.7175,
-        "retrieval_score": 0.9575,
+        "actor_id": "directory:jonah-ellison",
+        "name": "Jonah Ellison",
+        "headline": "Co-founder at Lumenfield | San Francisco",
+        "score": 0.788,
+        "dense_score": 0.7307,
         "evidence": [
-          "semantic:0.7175",
-          "hybrid:0.9575"
+          "dense:0.7307",
+          "location:san francisco",
+          "role:founder"
         ]
       },
       {
-        "actor_id": "linkedin:sarahchen-sf",
-        "name": "Sarah Chen",
-        "headline": "Co-Founder & CEO at CloudFlow AI | Ex-Stripe | Building the future of fintech infrastructure",
-        "score": 0.9559,
-        "semantic_score": 0.7159,
-        "retrieval_score": 0.9559,
+        "actor_id": "directory:lena-ortiz",
+        "name": "Lena Ortiz",
+        "headline": "Founder at Fieldnote | San Francisco Bay Area",
+        "score": 0.7862,
+        "dense_score": 0.7283,
         "evidence": [
-          "semantic:0.7159",
-          "hybrid:0.9559"
+          "dense:0.7283",
+          "location:san francisco",
+          "role:founder"
         ]
       },
       {
-        "actor_id": "linkedin:jessicawong-sf",
-        "name": "Jessica Wong",
-        "headline": "Co-Founder at EcoCommerce | Sustainable e-commerce platform | Forbes 30 Under 30",
-        "score": 0.9497,
-        "semantic_score": 0.7097,
-        "retrieval_score": 0.9497,
+        "actor_id": "directory:maya-kapoor",
+        "name": "Maya Kapoor",
+        "headline": "Founder at Northwind Health | San Francisco",
+        "score": 0.7657,
+        "dense_score": 0.701,
         "evidence": [
-          "semantic:0.7097",
-          "hybrid:0.9497"
+          "dense:0.7010",
+          "location:san francisco",
+          "role:founder"
         ]
       },
       {
-        "actor_id": "linkedin:dwane",
-        "name": "Anne Dwane",
-        "headline": "Co-Founder & Partner at Village Global",
-        "score": 0.9386,
-        "semantic_score": 0.6986,
-        "retrieval_score": 0.9386,
+        "actor_id": "directory:samir-shah",
+        "name": "Samir Shah",
+        "headline": "Backend engineer at Stripe | San Francisco",
+        "score": 0.667,
+        "dense_score": 0.7293,
         "evidence": [
-          "semantic:0.6986",
-          "hybrid:0.9386"
+          "dense:0.7293",
+          "location:san francisco"
         ]
       },
       {
-        "actor_id": "linkedin:anchitjaincfa",
-        "name": "Anchit Jain, CFA",
-        "headline": "Making Insurance Smarter, Cheaper & Decentralized | Fintech + Defi + AI | MBA, UC Berkeley | Ex-Goldman Sachs",
-        "score": 0.9278,
-        "semantic_score": 0.6878,
-        "retrieval_score": 0.9278,
+        "actor_id": "directory:felix-nguyen",
+        "name": "Felix Nguyen",
+        "headline": "Machine learning engineer | San Francisco",
+        "score": 0.6544,
+        "dense_score": 0.7125,
         "evidence": [
-          "semantic:0.6878",
-          "hybrid:0.9278"
+          "dense:0.7125",
+          "location:san francisco"
         ]
       }
     ]
   },
   {
     "query": "Show me people who worked at Google",
-    "embedder": "openai/text-embedding-3-small",
-    "candidate_pool_size": 12,
-    "signal_boosts_enabled": true,
-    "similarity_metric": "cosine",
+    "embedder": "hashing-v1-256",
     "results": [
       {
-        "actor_id": "linkedin:emilyrodriguez-ux",
-        "name": "Emily Rodriguez",
-        "headline": "Principal UX Designer at Adobe | Ex-Google | Design Systems Expert",
-        "score": 0.8821,
-        "semantic_score": 0.7421,
-        "retrieval_score": 0.8821,
+        "actor_id": "directory:leo-martins",
+        "name": "Leo Martins",
+        "headline": "Software engineer at Google | Mountain View",
+        "score": 0.5732,
+        "dense_score": 0.5777,
         "evidence": [
-          "semantic:0.7421",
-          "hybrid:0.8821"
+          "dense:0.5777",
+          "company:google"
         ]
       },
       {
-        "actor_id": "linkedin:pradyumn-sinha-1772b53a",
-        "name": "Pradyumn Sinha",
-        "headline": "Quant Dev at Millennium | ex-Google, Tower Research Capital",
-        "score": 0.875,
-        "semantic_score": 0.735,
-        "retrieval_score": 0.875,
+        "actor_id": "directory:farah-qureshi",
+        "name": "Farah Qureshi",
+        "headline": "Machine learning engineer at Google | Bengaluru",
+        "score": 0.5641,
+        "dense_score": 0.5655,
         "evidence": [
-          "semantic:0.7350",
-          "hybrid:0.8750"
+          "dense:0.5655",
+          "company:google"
         ]
       },
       {
-        "actor_id": "linkedin:ishitva",
-        "name": "Ishitva Goel",
-        "headline": "Lead, Technology at Nagarro",
-        "score": 0.8721,
-        "semantic_score": 0.7321,
-        "retrieval_score": 0.8721,
+        "actor_id": "directory:nina-choudhury",
+        "name": "Nina Choudhury",
+        "headline": "Product manager | Ex-Google | London",
+        "score": 0.5569,
+        "dense_score": 0.5559,
         "evidence": [
-          "semantic:0.7321",
-          "hybrid:0.8721"
+          "dense:0.5559",
+          "company:google"
         ]
       },
       {
-        "actor_id": "linkedin:rajkumar-ml",
-        "name": "Raj Kumar",
-        "headline": "Senior ML Engineer at Netflix | Ex-Google Brain | PhD Stanford",
-        "score": 0.8652,
-        "semantic_score": 0.7252,
-        "retrieval_score": 0.8652,
+        "actor_id": "directory:hannah-brooks",
+        "name": "Hannah Brooks",
+        "headline": "Staff software engineer | Ex-Google | Seattle",
+        "score": 0.5425,
+        "dense_score": 0.5367,
         "evidence": [
-          "semantic:0.7252",
-          "hybrid:0.8652"
+          "dense:0.5367",
+          "company:google"
         ]
       },
       {
-        "actor_id": "linkedin:parullmaathur",
-        "name": "Parul M.",
-        "headline": "Vice President, Talent",
-        "score": 0.8587,
-        "semantic_score": 0.7187,
-        "retrieval_score": 0.8587,
+        "actor_id": "directory:ruth-keller",
+        "name": "Ruth Keller",
+        "headline": "Startup fundraising advisor | Denver",
+        "score": 0.4478,
+        "dense_score": 0.597,
         "evidence": [
-          "semantic:0.7187",
-          "hybrid:0.8587"
+          "dense:0.5970"
         ]
       }
     ]
   },
   {
     "query": "Marketing experts in fintech",
-    "embedder": "openai/text-embedding-3-small",
-    "candidate_pool_size": 12,
-    "signal_boosts_enabled": true,
-    "similarity_metric": "cosine",
+    "embedder": "hashing-v1-256",
     "results": [
       {
-        "actor_id": "linkedin:priyashah-fintechmarketing",
+        "actor_id": "directory:priya-shah",
         "name": "Priya Shah",
-        "headline": "Director of Growth Marketing at Chime | Fintech Growth Expert | Performance Marketing Specialist",
-        "score": 0.989,
-        "semantic_score": 0.789,
-        "retrieval_score": 0.989,
+        "headline": "Head of Marketing at Plaid | Fintech | Ex-Stripe",
+        "score": 0.7498,
+        "dense_score": 0.7331,
         "evidence": [
-          "semantic:0.7890",
-          "hybrid:0.9890"
+          "dense:0.7331",
+          "skill:fintech",
+          "skill:marketing"
         ]
       },
       {
-        "actor_id": "linkedin:davidthompson-fintech",
-        "name": "David Thompson",
-        "headline": "Head of Marketing at Plaid | Fintech Marketing Expert | Ex-Stripe, Robinhood",
-        "score": 0.9861,
-        "semantic_score": 0.7861,
-        "retrieval_score": 0.9861,
+        "actor_id": "directory:rebecca-stone",
+        "name": "Rebecca Stone",
+        "headline": "Growth marketing lead at Brex | Fintech | Austin",
+        "score": 0.6889,
+        "dense_score": 0.6519,
         "evidence": [
-          "semantic:0.7861",
-          "hybrid:0.9861"
+          "dense:0.6519",
+          "skill:fintech",
+          "skill:marketing"
         ]
       },
       {
-        "actor_id": "linkedin:alexchen-b2bfintech",
-        "name": "Alex Chen",
-        "headline": "VP Marketing at Brex | B2B Fintech Marketing Leader | Ex-Coinbase",
-        "score": 0.954,
-        "semantic_score": 0.754,
-        "retrieval_score": 0.954,
+        "actor_id": "directory:noah-klein",
+        "name": "Noah Klein",
+        "headline": "Marketing lead at Coinbase | Fintech | London",
+        "score": 0.6885,
+        "dense_score": 0.6514,
         "evidence": [
-          "semantic:0.7540",
-          "hybrid:0.9540"
+          "dense:0.6514",
+          "skill:fintech",
+          "skill:marketing"
         ]
       },
       {
-        "actor_id": "linkedin:sipraroy",
-        "name": "Sipra Roy Halteman",
-        "headline": "Growth & Marketing Leader | Working Mom",
-        "score": 0.8313,
-        "semantic_score": 0.7313,
-        "retrieval_score": 0.8313,
+        "actor_id": "directory:elena-vasquez",
+        "name": "Elena Vasquez",
+        "headline": "VP of Marketing at Affirm | Fintech | New York",
+        "score": 0.6305,
+        "dense_score": 0.574,
         "evidence": [
-          "semantic:0.7313",
-          "hybrid:0.8313"
+          "dense:0.5740",
+          "skill:fintech",
+          "skill:marketing"
         ]
       },
       {
-        "actor_id": "linkedin:fasna-feroz-363a3219b",
-        "name": "Fasna Feroz",
-        "headline": "Marketing Professional | Expert in Social Media Marketing, Google Analytics, and Email Marketing",
-        "score": 0.8165,
-        "semantic_score": 0.7165,
-        "retrieval_score": 0.8165,
+        "actor_id": "directory:david-okonkwo",
+        "name": "David Okonkwo",
+        "headline": "Marketing director at Northwind Goods | Chicago",
+        "score": 0.5713,
+        "dense_score": 0.6283,
         "evidence": [
-          "semantic:0.7165",
-          "hybrid:0.8165"
+          "dense:0.6283",
+          "skill:marketing"
         ]
       }
     ]
   },
   {
     "query": "someone from blr good with ml",
-    "embedder": "openai/text-embedding-3-small",
-    "candidate_pool_size": 12,
-    "signal_boosts_enabled": true,
-    "similarity_metric": "cosine",
+    "embedder": "hashing-v1-256",
     "results": [
       {
-        "actor_id": "linkedin:mehersaipreetam",
-        "name": "Meher Sai Preetam Madiraju",
-        "headline": "Data Scientist at Tiger Analytics | Georgia Tech Graduate Student",
-        "score": 1.0,
-        "semantic_score": 0.8117,
-        "retrieval_score": 1.0,
+        "actor_id": "directory:meera-iyer",
+        "name": "Meera Iyer",
+        "headline": "Machine learning engineer | Bengaluru",
+        "score": 0.7206,
+        "dense_score": 0.6675,
         "evidence": [
-          "semantic:0.8117",
-          "hybrid:1.1317"
+          "dense:0.6675",
+          "location:bengaluru",
+          "skill:machine learning"
         ]
       },
       {
-        "actor_id": "linkedin:arjunmenon-ml-blr",
-        "name": "Arjun Menon",
-        "headline": "Senior ML Engineer at Flipkart | Building recommendation systems at scale | IIT Bombay | Bangalore",
-        "score": 0.9988,
-        "semantic_score": 0.8104,
-        "retrieval_score": 0.9988,
+        "actor_id": "directory:yuki-tanaka",
+        "name": "Yuki Tanaka",
+        "headline": "Machine learning engineer and startup mentor | Bengaluru",
+        "score": 0.6995,
+        "dense_score": 0.6394,
         "evidence": [
-          "semantic:0.8104",
-          "hybrid:1.1304"
+          "dense:0.6394",
+          "location:bengaluru",
+          "skill:machine learning"
         ]
       },
       {
-        "actor_id": "linkedin:karthikraja-mleng",
-        "name": "Karthik Raja",
-        "headline": "Staff ML Engineer at Swiggy | Building food delivery optimization with AI | Bangalore",
-        "score": 0.985,
-        "semantic_score": 0.7948,
-        "retrieval_score": 0.985,
+        "actor_id": "directory:rohan-gupta",
+        "name": "Rohan Gupta",
+        "headline": "Machine learning engineer at Cashmere Pay | Fintech | Bengaluru",
+        "score": 0.6958,
+        "dense_score": 0.6344,
         "evidence": [
-          "semantic:0.7948",
-          "hybrid:1.1148"
+          "dense:0.6344",
+          "location:bengaluru",
+          "skill:machine learning"
         ]
       },
       {
-        "actor_id": "linkedin:priyankaverma-mlops",
-        "name": "Priyanka Verma",
-        "headline": "ML Research Scientist at Microsoft Research India | NLP & Computer Vision | PhD IISc | Bangalore",
-        "score": 0.9768,
-        "semantic_score": 0.7855,
-        "retrieval_score": 0.9768,
+        "actor_id": "directory:anika-bose",
+        "name": "Anika Bose",
+        "headline": "Machine learning engineer | Bangalore",
+        "score": 0.6832,
+        "dense_score": 0.6176,
         "evidence": [
-          "semantic:0.7855",
-          "hybrid:1.1055"
+          "dense:0.6176",
+          "location:bengaluru",
+          "skill:machine learning"
         ]
       },
       {
-        "actor_id": "linkedin:enrique-ferrao",
-        "name": "Enrique Ferrao",
-        "headline": "Co-Founder, CTO at Pipeshift (YC S24)",
-        "score": 0.9625,
-        "semantic_score": 0.7693,
-        "retrieval_score": 0.9625,
+        "actor_id": "directory:farah-qureshi",
+        "name": "Farah Qureshi",
+        "headline": "Machine learning engineer at Google | Bengaluru",
+        "score": 0.6745,
+        "dense_score": 0.606,
         "evidence": [
-          "semantic:0.7693",
-          "hybrid:1.0893"
+          "dense:0.6060",
+          "location:bengaluru",
+          "skill:machine learning"
         ]
       }
     ]
   },
   {
     "query": "someone who can mentor me for my startup for vison stuff",
-    "embedder": "openai/text-embedding-3-small",
-    "candidate_pool_size": 12,
-    "signal_boosts_enabled": true,
-    "similarity_metric": "cosine",
+    "embedder": "hashing-v1-256",
     "results": [
       {
-        "actor_id": "linkedin:robertjohnson-cvmentor",
-        "name": "Robert Johnson",
-        "headline": "Computer Vision Expert | Ex-Tesla Autopilot | Startup Advisor | Helping founders build vision AI products",
-        "score": 1.0,
-        "semantic_score": 0.808,
-        "retrieval_score": 1.0,
+        "actor_id": "directory:victor-alvarez",
+        "name": "Victor Alvarez",
+        "headline": "Computer vision researcher and startup mentor | New York",
+        "score": 0.8237,
+        "dense_score": 0.6182,
         "evidence": [
-          "semantic:0.8080",
-          "hybrid:1.2080"
+          "dense:0.6182",
+          "skill:computer vision",
+          "intent:mentor",
+          "intent:startup",
+          "completeness:skill+intent"
         ]
       },
       {
-        "actor_id": "linkedin:linachen-visionai",
-        "name": "Lina Chen",
-        "headline": "Co-Founder at VisionAI Labs (acq. by Microsoft) | Computer Vision Mentor | Angel Investor",
-        "score": 0.9911,
-        "semantic_score": 0.7972,
-        "retrieval_score": 0.9911,
+        "actor_id": "directory:helen-cho",
+        "name": "Helen Cho",
+        "headline": "Founder at Milltable | Computer vision startup advisor | San Jose",
+        "score": 0.8192,
+        "dense_score": 0.6122,
         "evidence": [
-          "semantic:0.7972",
-          "hybrid:1.1972"
+          "dense:0.6122",
+          "skill:computer vision",
+          "intent:mentor",
+          "intent:startup",
+          "completeness:skill+intent"
         ]
       },
       {
-        "actor_id": "linkedin:shivkumar-kalyanaraman-1942451",
-        "name": "Shivkumar Kalyanaraman",
-        "headline": "CEO, Anusandhan National Research Foundation (ANRF), Govt of India | Distinguished Alumnus (IIT Madras & Ohio State)",
-        "score": 0.8817,
-        "semantic_score": 0.6651,
-        "retrieval_score": 0.8817,
+        "actor_id": "directory:paul-adler",
+        "name": "Paul Adler",
+        "headline": "Computer vision startup advisor | London",
+        "score": 0.8007,
+        "dense_score": 0.5876,
         "evidence": [
-          "semantic:0.6651",
-          "hybrid:1.0651"
+          "dense:0.5876",
+          "skill:computer vision",
+          "intent:mentor",
+          "intent:startup",
+          "completeness:skill+intent"
         ]
       },
       {
-        "actor_id": "linkedin:startupwithomkar",
-        "name": "Omkar Kulkarni",
-        "headline": "CEO @ Maha Accelerator | VC & Global Ecosystem Builder | Helped 200+ Startups Raise Funding",
-        "score": 0.8671,
-        "semantic_score": 0.7474,
-        "retrieval_score": 0.8671,
+        "actor_id": "directory:tom-becker",
+        "name": "Tom Becker",
+        "headline": "Startup mentor and fundraising advisor | Boston",
+        "score": 0.6609,
+        "dense_score": 0.6679,
         "evidence": [
-          "semantic:0.7474",
-          "hybrid:1.0474"
+          "dense:0.6679",
+          "intent:mentor",
+          "intent:startup"
         ]
       },
       {
-        "actor_id": "linkedin:rahulluminar",
-        "name": "Rahul Mohanakumar",
-        "headline": "Founder & MD at Luminar Technolab | Helping Students to Land IT Jobs | 7000+ IT Fresher Placements Within 6 Years",
-        "score": 0.856,
-        "semantic_score": 0.7341,
-        "retrieval_score": 0.856,
+        "actor_id": "directory:nora-feldman",
+        "name": "Nora Feldman",
+        "headline": "Angel investor and startup fundraising advisor | Boston",
+        "score": 0.6171,
+        "dense_score": 0.6094,
         "evidence": [
-          "semantic:0.7341",
-          "hybrid:1.0341"
+          "dense:0.6094",
+          "intent:mentor",
+          "intent:startup"
+        ]
+      }
+    ]
+  },
+  {
+    "query": "fundraising advisors for a startup",
+    "embedder": "hashing-v1-256",
+    "results": [
+      {
+        "actor_id": "directory:tom-becker",
+        "name": "Tom Becker",
+        "headline": "Startup mentor and fundraising advisor | Boston",
+        "score": 0.7682,
+        "dense_score": 0.7043,
+        "evidence": [
+          "dense:0.7043",
+          "intent:mentor",
+          "intent:startup",
+          "intent:fundraising"
+        ]
+      },
+      {
+        "actor_id": "directory:ruth-keller",
+        "name": "Ruth Keller",
+        "headline": "Startup fundraising advisor | Denver",
+        "score": 0.735,
+        "dense_score": 0.66,
+        "evidence": [
+          "dense:0.6600",
+          "intent:mentor",
+          "intent:startup",
+          "intent:fundraising"
+        ]
+      },
+      {
+        "actor_id": "directory:nora-feldman",
+        "name": "Nora Feldman",
+        "headline": "Angel investor and startup fundraising advisor | Boston",
+        "score": 0.7149,
+        "dense_score": 0.6332,
+        "evidence": [
+          "dense:0.6332",
+          "intent:mentor",
+          "intent:startup",
+          "intent:fundraising"
+        ]
+      },
+      {
+        "actor_id": "directory:yuki-tanaka",
+        "name": "Yuki Tanaka",
+        "headline": "Machine learning engineer and startup mentor | Bengaluru",
+        "score": 0.6747,
+        "dense_score": 0.6863,
+        "evidence": [
+          "dense:0.6863",
+          "intent:mentor",
+          "intent:startup"
+        ]
+      },
+      {
+        "actor_id": "directory:amira-hassan",
+        "name": "Amira Hassan",
+        "headline": "Fundraising lead for growth-stage startups | Dubai",
+        "score": 0.6081,
+        "dense_score": 0.5974,
+        "evidence": [
+          "dense:0.5974",
+          "intent:startup",
+          "intent:fundraising"
+        ]
+      }
+    ]
+  },
+  {
+    "query": "machine learning engineers in San Francisco",
+    "embedder": "hashing-v1-256",
+    "results": [
+      {
+        "actor_id": "directory:rita-alvarez",
+        "name": "Rita Alvarez",
+        "headline": "Machine learning engineer at Wavelet | San Francisco",
+        "score": 0.8386,
+        "dense_score": 0.8248,
+        "evidence": [
+          "dense:0.8248",
+          "location:san francisco",
+          "skill:machine learning"
+        ]
+      },
+      {
+        "actor_id": "directory:felix-nguyen",
+        "name": "Felix Nguyen",
+        "headline": "Machine learning engineer | San Francisco",
+        "score": 0.8324,
+        "dense_score": 0.8165,
+        "evidence": [
+          "dense:0.8165",
+          "location:san francisco",
+          "skill:machine learning"
+        ]
+      },
+      {
+        "actor_id": "directory:caleb-ward",
+        "name": "Caleb Ward",
+        "headline": "Machine learning engineer at Harbor Optics | San Francisco",
+        "score": 0.82,
+        "dense_score": 0.8,
+        "evidence": [
+          "dense:0.8000",
+          "location:san francisco",
+          "skill:machine learning"
+        ]
+      },
+      {
+        "actor_id": "directory:chris-dalton",
+        "name": "Chris Dalton",
+        "headline": "Senior software engineer at Harborline | San Francisco",
+        "score": 0.622,
+        "dense_score": 0.6693,
+        "evidence": [
+          "dense:0.6693",
+          "location:san francisco"
+        ]
+      },
+      {
+        "actor_id": "directory:maya-kapoor",
+        "name": "Maya Kapoor",
+        "headline": "Founder at Northwind Health | San Francisco",
+        "score": 0.6188,
+        "dense_score": 0.6651,
+        "evidence": [
+          "dense:0.6651",
+          "location:san francisco"
+        ]
+      }
+    ]
+  },
+  {
+    "query": "people who worked at Stripe",
+    "embedder": "hashing-v1-256",
+    "results": [
+      {
+        "actor_id": "directory:jordan-hale",
+        "name": "Jordan Hale",
+        "headline": "Product designer | Ex-Stripe | New York",
+        "score": 0.5834,
+        "dense_score": 0.5912,
+        "evidence": [
+          "dense:0.5912",
+          "company:stripe"
+        ]
+      },
+      {
+        "actor_id": "directory:priya-shah",
+        "name": "Priya Shah",
+        "headline": "Head of Marketing at Plaid | Fintech | Ex-Stripe",
+        "score": 0.5484,
+        "dense_score": 0.5445,
+        "evidence": [
+          "dense:0.5445",
+          "company:stripe"
+        ]
+      },
+      {
+        "actor_id": "directory:samir-shah",
+        "name": "Samir Shah",
+        "headline": "Backend engineer at Stripe | San Francisco",
+        "score": 0.538,
+        "dense_score": 0.5307,
+        "evidence": [
+          "dense:0.5307",
+          "company:stripe"
+        ]
+      },
+      {
+        "actor_id": "directory:david-okonkwo",
+        "name": "David Okonkwo",
+        "headline": "Marketing director at Northwind Goods | Chicago",
+        "score": 0.4138,
+        "dense_score": 0.5517,
+        "evidence": [
+          "dense:0.5517"
+        ]
+      },
+      {
+        "actor_id": "directory:noah-klein",
+        "name": "Noah Klein",
+        "headline": "Marketing lead at Coinbase | Fintech | London",
+        "score": 0.3994,
+        "dense_score": 0.5325,
+        "evidence": [
+          "dense:0.5325"
         ]
       }
     ]
