@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "roster"
 version = "0.1.0"
-description = "Natural-language retrieval over a professional directory."
+description = "Hybrid dense, lexical, and facet retrieval over a professional directory."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }

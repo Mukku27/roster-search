@@ -76,6 +76,9 @@ def retriever(tmp_path_factory: pytest.TempPathFactory) -> HybridRetriever:
 
 @pytest.mark.parametrize("query,relevant", RELEVANT.items())
 def test_top_three_profiles_satisfy_the_query(retriever: HybridRetriever, query: str, relevant: set[str]) -> None:
-    found = [result.actor.actor_id for result in retriever.search(query, top_k=3)]
+    results = retriever.search(query, top_k=3)
+    found = [result.actor.actor_id for result in results]
 
     assert set(found) <= relevant
+    assert results[0].evidence[0].startswith("dense:")
+    assert results[0].evidence[1].startswith("lexical:")
