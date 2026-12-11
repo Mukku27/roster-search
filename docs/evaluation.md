@@ -1,6 +1,8 @@
 # Evaluation
 
-`python -m roster eval` ranks every query in `data/labels.json` and writes `outputs/eval_report.json`. The checked-in report is the default configuration: the hashing embedder, BM25, and the facet weights in `roster/features.py`. It does not call a hosted model. A hosted embedding changes the dense channel, so its numbers have to be regenerated with `--embedder openrouter` and are not stored here.
+The [README](../README.md) quotes the headline numbers. This note defines them, and it explains how far a perfect score on this directory can be trusted.
+
+`python -m roster eval` ranks every query in `data/labels.json` and writes `outputs/eval_report.json`. The checked-in report is the default configuration: the hashing embedder, BM25, and the facet weights in `roster/features.py`. It does not call a hosted model. A hosted embedding changes the dense channel, so its numbers have to be regenerated with `--embedder openrouter` and are not stored here. The profile file and the label rule are described in [data/README.md](../data/README.md).
 
 ## What a label means
 

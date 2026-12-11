@@ -1,6 +1,16 @@
 # Directory data
 
-`profiles.json` is a fictional professional directory used to run and test retrieval locally. The people, employers, and biographies are invented. Replace the file with your own export if you want to search a different population; keep the same top-level shape.
+This directory is the corpus Roster ships with. The people, employers, and biographies are fictional. There are 38 profiles. Replace `profiles.json` to search a different population, and keep the same top-level shape.
+
+| File | Role |
+| --- | --- |
+| `profiles.json` | One JSON object per person |
+| `queries.csv` | The eight demo queries. The header cell is `queries` |
+| `labels.json` | The regression set for those queries. See [evaluation](../docs/evaluation.md) |
+
+The stable person id is `{platform}:{platform_id}` from the identity marked `is_primary`. A person is relevant to a labeled query when they satisfy every constraint on that query. Partial matches are left out on purpose: marketing without fintech, a Google mention without employment, computer vision without mentorship. Adding a person who meets a query's constraints without updating `labels.json` fails `tests/test_evaluate.py`.
+
+Keep contact details, private file URLs, and access keys out of any directory you commit.
 
 ## Profile shape
 
@@ -32,11 +42,3 @@
   }
 }
 ```
-
-The stable person id is `{platform}:{platform_id}` from the identity marked `is_primary`.
-
-`queries.csv` holds the demo queries. The first row is the column name `queries`.
-
-`labels.json` is the regression set for those queries. A person is relevant when they satisfy every constraint on the query. The ids are the profiles in this directory that meet that bar. Partial matches are left out on purpose: marketing without fintech, a Google mention without employment, computer vision without mentorship.
-
-Do not put contact details, private file URLs, or access keys in a directory you commit.
