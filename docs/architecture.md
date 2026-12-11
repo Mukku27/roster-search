@@ -1,5 +1,7 @@
 # Retrieval architecture
 
+The [README](../README.md) is the short version. Read this note before changing a weight, the parser, or the embedder.
+
 Roster answers a natural-language query with a ranked list of people. The score is a weighted sum of three channels that fail in different ways: a dense vector, BM25, and structured facets derived from the profile.
 
 ```mermaid
@@ -75,7 +77,7 @@ With the hashing embedder, the dense channel and BM25 are correlated. Both rewar
 
 BM25 uses `k1 = 1.5` and `b = 0.75`. Document and query tokens pass through the same stopword list, so "people who worked at Google" is scored on `worked` and `google` rather than on `who` and `at`. Repeated query tokens count once. IDF uses the non-negative form `log(1 + (N - df + 0.5) / (df + 0.5))`, so a term that appears in every document does not go negative and flip the ranking.
 
-Raw BM25 values are min-max normalized inside the query. The best lexical profile scores 1, the worst scores 0, and a query that matches every profile equally contributes nothing. That normalized value is what `lexical:` in the evidence means. It is not a probability.
+Raw BM25 values are min-max normalized inside the query. The best lexical profile scores 1 and the worst scores 0. A list that is already flat and positive normalizes to 1, so it does not reorder anyone; a flat list of zeros stays 0. The demo queries have a spread, so their `lexical:` values come from that spread. The value in the evidence is the normalized score. It is not a probability.
 
 ## Facet channel
 
@@ -108,4 +110,6 @@ There is no cross-encoder and no chat reranker. Either would add a model call to
 
 There is no vector database. The embedding cache is a JSON file keyed by the model name and the document text. Swapping the scan for an approximate index later means replacing `HybridRetriever._rank`'s cosine loop, not the parser or the facet weights.
 
-There is no learned weight vector. The constants in `roster/ranker.py` and `roster/features.py` are the model. Change them in those modules so the README, the architecture note, and the code cannot drift apart quietly.
+There is no learned weight vector. The constants in `roster/ranker.py` and `roster/features.py` are the model. Change them in those modules so the README, this note, and the code stay on the same formula.
+
+The headline numbers, and the reason they are a regression check, are in [evaluation.md](evaluation.md).
