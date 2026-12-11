@@ -14,7 +14,24 @@ from pathlib import Path
 from .facets import INTENT_GROUPS, SKILL_GROUPS
 from .features import company_matches_actor, location_matches
 from .models import ActorDocument
-from .ranker import HybridRetriever
+from .ranker import DENSE_WEIGHT, LEXICAL_WEIGHT, HybridRetriever, ScoringWeights
+
+ABLATION_PRESETS: dict[str, ScoringWeights] = {
+    "dense_only": ScoringWeights(dense=1.0, lexical=0.0, facet_scale=0.0),
+    "lexical_only": ScoringWeights(dense=0.0, lexical=1.0, facet_scale=0.0),
+    "dense_lexical": ScoringWeights(dense=DENSE_WEIGHT, lexical=LEXICAL_WEIGHT, facet_scale=0.0),
+    "facets_only": ScoringWeights(dense=0.0, lexical=0.0, facet_scale=1.0),
+    "hybrid": ScoringWeights(),
+}
+
+_ABLATION_METRICS = (
+    "precision_at_k",
+    "recall_at_k",
+    "recall_at_5",
+    "mrr",
+    "ndcg_at_k",
+    "constraint_hit_rate",
+)
 
 
 def precision_at_k(relevant: set[str], ranked: list[str], k: int) -> float:
@@ -113,11 +130,16 @@ def load_labels(path: str | Path) -> dict:
     return payload
 
 
-def evaluate_retriever(retriever: HybridRetriever, labels: dict, k: int) -> dict:
+def evaluate_retriever(
+    retriever: HybridRetriever,
+    labels: dict,
+    k: int,
+    weights: ScoringWeights | None = None,
+) -> dict:
     _require_k(k)
     per_query = []
     for item in labels["queries"]:
-        ranked = retriever.rank(item["query"])
+        ranked = retriever.rank(item["query"], weights=weights)
         ranked_ids = [result.actor.actor_id for result in ranked]
         relevant = set(item["relevant_ids"])
         per_query.append(
@@ -147,6 +169,17 @@ def evaluate_retriever(retriever: HybridRetriever, labels: dict, k: int) -> dict
         "constraint_hit_rate": _mean(per_query, "constraint_hit_rate"),
         "queries": per_query,
     }
+
+
+def evaluate_ablations(retriever: HybridRetriever, labels: dict, k: int) -> dict[str, dict[str, float]]:
+    """Macro metrics for each channel preset. The hybrid preset is the default ranker."""
+
+    _require_k(k)
+    summary: dict[str, dict[str, float]] = {}
+    for name, weights in ABLATION_PRESETS.items():
+        report = evaluate_retriever(retriever, labels, k, weights=weights)
+        summary[name] = {metric: float(report[metric]) for metric in _ABLATION_METRICS}
+    return summary
 
 
 def _mean(rows: list[dict], key: str) -> float:

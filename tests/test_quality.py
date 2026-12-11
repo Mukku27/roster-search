@@ -16,7 +16,6 @@ from roster.corpus import load_actor_documents
 from roster.embeddings import HashingEmbedder
 from roster.ranker import HybridRetriever
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 

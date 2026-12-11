@@ -57,7 +57,7 @@ The parser is a small alias table plus the employer names actually present in th
 
 Words outside the vocabulary stay in the expanded query string. That string is what the embedder and the BM25 tokenizer see, so an unrecognized phrase still affects both channels.
 
-Company matching is stricter than a biography search. A profile matches Google when the employer field contains the token, or when a headline, title, or job description says "at Google", "ex Google", "from Google", or "worked at Google". A case note that mentions Google and nothing else does not take the company feature.
+Company matching is stricter than a biography search. A profile matches Google when the employer field contains the token, or when a headline, title, or job description says "at Google", "ex Google", "from Google", or "worked at Google". The same phrases work for a multi-word employer, and the name has to land on a token boundary, so "meta" does not match "metallic". A case note that mentions Google and nothing else does not take the company feature.
 
 ## Dense channel
 
@@ -67,7 +67,7 @@ Two providers implement the same `encode(texts, input_type=...)` method.
 
 `hashing-v1-256` is the default. It hashes tokens and adjacent token pairs into 256 signed buckets and L2-normalizes the result. It does not download a model and it does not change between machines. It is a lexical encoder: two profiles score highly when they share words, not when they paraphrase each other.
 
-`openrouter` calls a hosted embedding model. Document text is sent as `input_type=search_document` and the query as `input_type=search_query`. Models that use different encoders for the two sides need that distinction; models that ignore the field still return a vector. Set `OPENROUTER_EMBEDDING_MODEL` to switch models. Responses are cached on disk by model name and document text.
+`openrouter` calls a hosted embedding model. Document text is encoded as `search_document` and the query as `search_query`. The request includes `input_type` only for model prefixes that use separate encoders for the two sides (`cohere/`, `voyage/`, `nvidia/`, and `intfloat/`). An OpenAI-compatible endpoint can reject an unknown field, so `openai/text-embedding-3-small` does not receive it. Set `OPENROUTER_SEND_INPUT_TYPE` to `true` or `false` to force the choice, or leave it at `auto`. Set `OPENROUTER_EMBEDDING_MODEL` to switch models. Responses are cached on disk by model name and document text.
 
 With the hashing embedder, the dense channel and BM25 are correlated. Both reward shared tokens. The dense weight is still useful as a smoothed overlap signal, but it is not a second opinion about meaning. A hosted embedding model is what makes the dense channel complementary to BM25. The facet layer does not depend on which of the two you pick.
 
@@ -101,6 +101,8 @@ score = clamp(0.55 * dense + 0.20 * lexical + facet weights, 0, 1)
 Sorting uses the sum before the clamp, then `actor_id`. The clamp only keeps a published score inside `[0, 1]`. On the demo queries the facet bonus is at most a few tenths, so the 0.55 and 0.20 channel weights leave those hits below the cap instead of tying at 1.
 
 Evidence is the explanation of that sum, in order: unweighted dense similarity, normalized BM25, then the facet keys that fired. Debug output adds the person's name and headline. The id in the result is `{platform}:{platform_id}` from the identity flagged `is_primary`.
+
+Channel ablations zero these coefficients independently. `dense_only`, `lexical_only`, `dense_lexical`, `facets_only`, and `hybrid` are the presets in `roster/evaluate.py`. The measured comparison is in [evaluation.md](evaluation.md).
 
 ## What is intentionally absent
 

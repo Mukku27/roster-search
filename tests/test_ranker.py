@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
+from roster.documents import build_actor_document
 from roster.embeddings import HashingEmbedder
 from roster.ranker import HybridRetriever, cosine_similarity, dense_similarity
 
@@ -18,9 +21,7 @@ def test_mismatched_or_non_finite_vectors_score_zero() -> None:
     assert cosine_similarity([1.0], [float("nan")]) == 0.0
 
 
-def test_top_k_must_be_positive(tmp_path) -> None:  # type: ignore[no-untyped-def]
-    from roster.documents import build_actor_document
-
+def test_top_k_must_be_positive(tmp_path: Path) -> None:
     actor = build_actor_document(
         {
             "platform_identities": [{"platform": "directory", "platform_id": "ada", "is_primary": True}],
@@ -33,9 +34,7 @@ def test_top_k_must_be_positive(tmp_path) -> None:  # type: ignore[no-untyped-de
         retriever.search("engineer", top_k=0)
 
 
-def test_search_returns_the_whole_directory_when_top_k_exceeds_it(tmp_path) -> None:  # type: ignore[no-untyped-def]
-    from roster.documents import build_actor_document
-
+def test_search_returns_the_whole_directory_when_top_k_exceeds_it(tmp_path: Path) -> None:
     actors = [
         build_actor_document(
             {

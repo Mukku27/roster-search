@@ -5,7 +5,6 @@ from pathlib import Path
 
 from roster.corpus import load_actor_documents, load_queries
 
-
 ROOT = Path(__file__).resolve().parents[1]
 ML = frozenset({"machine learning", "artificial intelligence"})
 FOUNDER = frozenset({"founder", "startup"})

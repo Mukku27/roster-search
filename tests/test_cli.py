@@ -83,3 +83,64 @@ def test_missing_profile_file_exits_with_status_2(tmp_path: Path) -> None:
         )
 
     assert exc.value.code == 2
+
+
+def test_search_uses_the_packaged_directory_outside_the_working_directory(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    monkeypatch.delenv("ROSTER_EMBEDDER", raising=False)
+    monkeypatch.chdir(tmp_path)
+
+    main(
+        [
+            "search",
+            "Find founders in San Francisco",
+            "--top-k",
+            "2",
+            "--cache-dir",
+            str(tmp_path / "cache"),
+        ]
+    )
+
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["query"] == "Find founders in San Francisco"
+    assert len(payload["results"]) == 2
+    assert payload["results"][0]["actor_id"].startswith("directory:")
+
+
+def test_search_prefers_data_in_the_working_directory(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    profile = {
+        "platform_identities": [{"platform": "directory", "platform_id": "local-only", "is_primary": True}],
+        "profile": {
+            "name": "Local Only",
+            "headline": "Founder in San Francisco",
+            "location": "San Francisco, California, United States",
+        },
+    }
+    (data_dir / "profiles.json").write_text(json.dumps([profile]), encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+
+    main(
+        [
+            "search",
+            "Find founders in San Francisco",
+            "--top-k",
+            "1",
+            "--cache-dir",
+            str(tmp_path / "cache"),
+            "--embedder",
+            "hashing",
+        ]
+    )
+
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["results"][0]["actor_id"] == "directory:local-only"

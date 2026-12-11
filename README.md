@@ -22,7 +22,7 @@ python -m roster run
 pytest
 ```
 
-Commands expect to be run from the repository root, where `data/` lives.
+`roster` looks for `data/` in the working directory first, then next to the source checkout, so `roster search` works from any directory after `pip install -e .`. `pytest` still runs from the repository root.
 
 ## What gets returned
 
@@ -125,11 +125,25 @@ outputs/          generated rankings from `roster run`
 
 Recall@3 is below 1 because three queries have more than three relevant people. Recall@5 is 1: every labeled person is inside the top five, ahead of the near misses. With binary labels and at least three relevant people, nDCG@3 is 1 whenever precision@3 is 1, so recall@5 is the number that moves if a relevant person falls behind a distractor.
 
-These queries are a constructed regression set, not a held-out sample. The directory was written so each query has a clear relevant set and a clear near miss. The table says the default configuration still separates them. It does not estimate performance on wording nobody has read. Details are in [docs/evaluation.md](docs/evaluation.md).
+These queries are a constructed regression set, not a held-out sample. The directory was written so each query has a clear relevant set and a clear near miss. The table says the default configuration still separates them. It does not estimate performance on wording nobody has read.
+
+`roster eval` also records five channel weightings. `roster eval --ablation` prints them.
+
+| Configuration | Precision@3 | Recall@3 | Recall@5 | MRR | nDCG@3 | Constraint hit rate@3 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| dense_only | 0.7917 | 0.6896 | 0.8854 | 0.8750 | 0.7716 | 0.8681 |
+| lexical_only | 1.000 | 0.8875 | 1.000 | 1.000 | 1.000 | 1.000 |
+| dense_lexical | 1.000 | 0.8875 | 1.000 | 1.000 | 1.000 | 1.000 |
+| facets_only | 1.000 | 0.8875 | 1.000 | 1.000 | 1.000 | 1.000 |
+| hybrid | 1.000 | 0.8875 | 1.000 | 1.000 | 1.000 | 1.000 |
+
+The hashing embedder alone lets near misses into the top three. BM25 alone, the facets alone, and the full hybrid tie on this set. The labels are the facet constraints, and the biographies were written so the lexical channel separates the same people, so the tie is expected. The table shows that the hashing channel is the one that needs the others. It does not show that the published weights beat BM25 on any other wording. Details are in [docs/evaluation.md](docs/evaluation.md).
 
 ## Development
 
 ```bash
+ruff check .
+mypy roster tests
 pytest
 python -m roster --help
 ```

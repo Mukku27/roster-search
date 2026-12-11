@@ -5,11 +5,12 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from pathlib import Path
 
 from roster import __version__
 from roster.corpus import load_actor_documents, load_queries, write_json
 from roster.embeddings import get_embedder
-from roster.evaluate import evaluate_retriever, load_labels
+from roster.evaluate import evaluate_ablations, evaluate_retriever, load_labels
 from roster.models import RankedResult
 from roster.openrouter import EmbeddingError
 from roster.ranker import HybridRetriever
@@ -25,7 +26,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     run_parser = commands.add_parser("run", help="Rank every query in a CSV file.")
     _add_common_arguments(run_parser)
-    run_parser.add_argument("--queries", default="data/queries.csv", help="CSV file with a queries column.")
+    run_parser.add_argument(
+        "--queries",
+        default=_default_data_path("queries.csv"),
+        help="CSV file with a queries column.",
+    )
     run_parser.add_argument("--output", default="outputs/results.json", help="Ranked JSON output.")
     run_parser.add_argument(
         "--debug-output",
@@ -39,14 +44,31 @@ def build_parser() -> argparse.ArgumentParser:
 
     eval_parser = commands.add_parser("eval", help="Score labeled queries and write a report.")
     _add_common_arguments(eval_parser, top_k=False)
-    eval_parser.add_argument("--labels", default="data/labels.json", help="Labeled query file.")
+    eval_parser.add_argument("--labels", default=_default_data_path("labels.json"), help="Labeled query file.")
     eval_parser.add_argument("--report", default="outputs/eval_report.json", help="Metric report path.")
     eval_parser.add_argument("--k", type=int, default=None, help="Cutoff. Defaults to the label file, then 3.")
+    eval_parser.add_argument(
+        "--ablation",
+        action="store_true",
+        help="Print the channel ablation table. The report stores the ablations either way.",
+    )
     return parser
 
 
+def _default_data_path(filename: str) -> str:
+    """Find a checked-in data file from the working directory, then from the source tree."""
+
+    cwd_path = Path.cwd() / "data" / filename
+    if cwd_path.is_file():
+        return str(cwd_path)
+    packaged = Path(__file__).resolve().parents[1] / "data" / filename
+    if packaged.is_file():
+        return str(packaged)
+    return f"data/{filename}"
+
+
 def _add_common_arguments(parser: argparse.ArgumentParser, *, top_k: bool = True) -> None:
-    parser.add_argument("--profiles", default="data/profiles.json", help="Directory JSON file.")
+    parser.add_argument("--profiles", default=_default_data_path("profiles.json"), help="Directory JSON file.")
     if top_k:
         parser.add_argument("--top-k", type=int, default=5, help="Number of people to return for each query.")
     parser.add_argument("--cache-dir", default=".cache/embeddings", help="Embedding cache directory.")
@@ -70,7 +92,7 @@ def main(argv: list[str] | None = None) -> None:
             json.dump(payload, sys.stdout, indent=2)
             sys.stdout.write("\n")
         elif args.command == "eval":
-            run_eval(retriever, args.labels, args.report, args.k)
+            run_eval(retriever, args.labels, args.report, args.k, show_ablation=args.ablation)
         else:
             parser.error(f"Unknown command {args.command}.")
     except EmbeddingError as exc:
@@ -124,10 +146,20 @@ def run_batch(
     write_json(debug_path, debug)
 
 
-def run_eval(retriever: HybridRetriever, labels_path: str, report_path: str, k: int | None) -> None:
+def run_eval(
+    retriever: HybridRetriever,
+    labels_path: str,
+    report_path: str,
+    k: int | None,
+    show_ablation: bool = False,
+) -> None:
     labels = load_labels(labels_path)
     cutoff = k if k is not None else int(labels.get("k", 3))
     report = evaluate_retriever(retriever, labels, cutoff)
+    per_query = report.pop("queries")
+    ablations = evaluate_ablations(retriever, labels, cutoff)
+    report["ablations"] = ablations
+    report["queries"] = per_query
     write_json(report_path, report)
     print(
         " ".join(
@@ -141,6 +173,31 @@ def run_eval(retriever: HybridRetriever, labels_path: str, report_path: str, k: 
             ]
         )
     )
+    if show_ablation:
+        print(_format_ablation_table(ablations, cutoff))
+
+
+def _format_ablation_table(ablations: dict[str, dict[str, float]], k: int) -> str:
+    header = ("configuration", f"P@{k}", f"R@{k}", "R@5", "MRR", f"nDCG@{k}", "CHR")
+    body = [
+        (
+            name,
+            f"{metrics['precision_at_k']:.4f}",
+            f"{metrics['recall_at_k']:.4f}",
+            f"{metrics['recall_at_5']:.4f}",
+            f"{metrics['mrr']:.4f}",
+            f"{metrics['ndcg_at_k']:.4f}",
+            f"{metrics['constraint_hit_rate']:.4f}",
+        )
+        for name, metrics in ablations.items()
+    ]
+    widths = [max(len(header[index]), *(len(row[index]) for row in body)) for index in range(len(header))]
+
+    def format_row(cells: tuple[str, ...]) -> str:
+        return "  ".join(cell.ljust(widths[index]) for index, cell in enumerate(cells))
+
+    divider = tuple("-" * width for width in widths)
+    return "\n".join([format_row(header), format_row(divider), *(format_row(row) for row in body)])
 
 
 def query_payload(query: str, ranked: list[RankedResult], embedder_name: str) -> dict[str, object]:

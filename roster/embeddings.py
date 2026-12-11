@@ -105,7 +105,7 @@ def _usable_cache(vectors: object, texts: list[str]) -> bool:
 def _hash_text(text: str, dimensions: int) -> list[float]:
     buckets = [0.0] * dimensions
     tokens = tokenize(text)
-    features = tokens + [f"{left}_{right}" for left, right in zip(tokens, tokens[1:])]
+    features = tokens + [f"{left}_{right}" for left, right in zip(tokens, tokens[1:], strict=False)]
     for feature in features:
         digest = hashlib.sha256(feature.encode("utf-8")).digest()
         index = int.from_bytes(digest[:4], "little") % dimensions

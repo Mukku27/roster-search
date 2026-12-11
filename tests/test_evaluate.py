@@ -8,8 +8,10 @@ import pytest
 
 from roster.cli import main
 from roster.corpus import load_actor_documents
+from roster.embeddings import HashingEmbedder
 from roster.evaluate import (
     constraint_hit_rate,
+    evaluate_ablations,
     evaluate_retriever,
     load_labels,
     mean_reciprocal_rank,
@@ -19,8 +21,8 @@ from roster.evaluate import (
     recall_at_k,
     satisfies,
 )
+from roster.ranker import HybridRetriever
 from tests.helpers import make_actor
-
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -88,9 +90,6 @@ def test_labels_are_exactly_the_profiles_that_meet_every_constraint() -> None:
 
 
 def test_default_embedder_meets_the_label_contract(tmp_path: Path) -> None:
-    from roster.embeddings import HashingEmbedder
-    from roster.ranker import HybridRetriever
-
     actors = load_actor_documents(ROOT / "data" / "profiles.json")
     retriever = HybridRetriever.build(actors, cache_dir=tmp_path, embedder=HashingEmbedder())
     report = evaluate_retriever(retriever, load_labels(ROOT / "data" / "labels.json"), k=3)
@@ -140,4 +139,46 @@ def test_eval_command_writes_the_report(tmp_path: Path, capsys: pytest.CaptureFi
     report = json.loads(report_path.read_text(encoding="utf-8"))
     assert report["embedder"] == "hashing-v1-256"
     assert report["precision_at_k"] == 1.0
+    assert set(report["ablations"]) == {"dense_only", "lexical_only", "dense_lexical", "facets_only", "hybrid"}
     assert "precision@3=1.0000" in capsys.readouterr().out
+
+
+def test_ablations_cover_every_channel_preset(tmp_path: Path) -> None:
+    actors = load_actor_documents(ROOT / "data" / "profiles.json")
+    retriever = HybridRetriever.build(actors, cache_dir=tmp_path, embedder=HashingEmbedder())
+    labels = load_labels(ROOT / "data" / "labels.json")
+
+    ablations = evaluate_ablations(retriever, labels, k=3)
+    hybrid = evaluate_retriever(retriever, labels, k=3)
+
+    assert list(ablations) == ["dense_only", "lexical_only", "dense_lexical", "facets_only", "hybrid"]
+    for name in ("dense_only", "lexical_only", "facets_only"):
+        assert ablations["hybrid"]["precision_at_k"] >= ablations[name]["precision_at_k"]
+        assert ablations["hybrid"]["recall_at_5"] >= ablations[name]["recall_at_5"]
+    assert ablations["hybrid"]["precision_at_k"] == hybrid["precision_at_k"]
+    assert ablations["hybrid"]["recall_at_k"] == hybrid["recall_at_k"]
+    assert ablations["hybrid"]["recall_at_5"] == hybrid["recall_at_5"]
+    assert ablations["hybrid"]["mrr"] == hybrid["mrr"]
+    assert ablations["hybrid"]["ndcg_at_k"] == hybrid["ndcg_at_k"]
+    assert ablations["hybrid"]["constraint_hit_rate"] == hybrid["constraint_hit_rate"]
+
+
+def test_eval_ablation_flag_prints_the_channel_table(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    main(
+        [
+            "eval",
+            "--ablation",
+            "--report",
+            str(tmp_path / "report.json"),
+            "--cache-dir",
+            str(tmp_path / "cache"),
+            "--embedder",
+            "hashing",
+        ]
+    )
+
+    printed = capsys.readouterr().out
+    assert "precision@3=1.0000" in printed
+    assert "dense_only" in printed
+    assert "facets_only" in printed
+    assert "hybrid" in printed

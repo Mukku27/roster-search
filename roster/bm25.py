@@ -64,5 +64,5 @@ def normalize_scores(scores: list[float]) -> list[float]:
     low = min(scores)
     high = max(scores)
     if high - low <= 1e-12:
-        return [1.0 if high > 0.0 else 0.0] * len(scores)
+        return [0.0] * len(scores)
     return [(score - low) / (high - low) for score in scores]

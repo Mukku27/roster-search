@@ -15,9 +15,9 @@ from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-
 DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
 DEFAULT_EMBEDDING_MODEL = "openai/text-embedding-3-small"
+ASYMMETRIC_MODEL_PREFIXES = ("cohere/", "voyage/", "nvidia/", "intfloat/")
 
 
 class EmbeddingError(RuntimeError):
@@ -34,9 +34,10 @@ class OpenRouterConfig:
     base_url: str = DEFAULT_BASE_URL
     embedding_model: str = DEFAULT_EMBEDDING_MODEL
     app_name: str = "roster"
+    send_input_type: str = "auto"
 
     @classmethod
-    def from_env(cls) -> "OpenRouterConfig":
+    def from_env(cls) -> OpenRouterConfig:
         load_dotenv(Path.cwd() / ".env")
         api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
         if not api_key:
@@ -49,6 +50,7 @@ class OpenRouterConfig:
             base_url=_setting("OPENROUTER_BASE_URL", DEFAULT_BASE_URL),
             embedding_model=_setting("OPENROUTER_EMBEDDING_MODEL", DEFAULT_EMBEDDING_MODEL),
             app_name=_setting("OPENROUTER_APP_NAME", "roster"),
+            send_input_type=_setting("OPENROUTER_SEND_INPUT_TYPE", "auto").lower(),
         )
 
 
@@ -63,13 +65,14 @@ class OpenRouterClient:
         dimensions: int | None = None,
         input_type: str | None = None,
     ) -> list[list[float]]:
+        model_name = model or self.config.embedding_model
         payload: dict[str, Any] = {
             "input": input_texts,
-            "model": model or self.config.embedding_model,
+            "model": model_name,
         }
         if dimensions is not None:
             payload["dimensions"] = dimensions
-        if input_type is not None:
+        if input_type is not None and should_send_input_type(model_name, self.config.send_input_type):
             payload["input_type"] = input_type
         response = self._request_json("/embeddings", payload)
         data = response.get("data") or []
@@ -108,6 +111,24 @@ class OpenRouterClient:
         if not isinstance(parsed, dict):
             raise OpenRouterError("OpenRouter returned a response that is not a JSON object.")
         return parsed
+
+
+def should_send_input_type(model_name: str, mode: str) -> bool:
+    """Send input_type for asymmetric encoders, or when the caller forces it.
+
+    OpenAI-compatible embedding endpoints can reject an unknown input_type field.
+    auto therefore sends the field only for providers that encode queries and
+    documents with different models.
+    """
+
+    choice = mode.strip().lower()
+    if choice == "true":
+        return True
+    if choice == "false":
+        return False
+    if choice != "auto":
+        raise OpenRouterError(f"OPENROUTER_SEND_INPUT_TYPE must be auto, true, or false. Got {mode!r}.")
+    return model_name.strip().lower().startswith(ASYMMETRIC_MODEL_PREFIXES)
 
 
 def validate_embedding_count(texts: list[str], vectors: list[list[float]], model_name: str) -> None:

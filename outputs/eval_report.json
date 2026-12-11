@@ -8,6 +8,48 @@
   "mrr": 1.0,
   "ndcg_at_k": 1.0,
   "constraint_hit_rate": 1.0,
+  "ablations": {
+    "dense_only": {
+      "precision_at_k": 0.7917,
+      "recall_at_k": 0.6896,
+      "recall_at_5": 0.8854,
+      "mrr": 0.875,
+      "ndcg_at_k": 0.7716,
+      "constraint_hit_rate": 0.8681
+    },
+    "lexical_only": {
+      "precision_at_k": 1.0,
+      "recall_at_k": 0.8875,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "constraint_hit_rate": 1.0
+    },
+    "dense_lexical": {
+      "precision_at_k": 1.0,
+      "recall_at_k": 0.8875,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "constraint_hit_rate": 1.0
+    },
+    "facets_only": {
+      "precision_at_k": 1.0,
+      "recall_at_k": 0.8875,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "constraint_hit_rate": 1.0
+    },
+    "hybrid": {
+      "precision_at_k": 1.0,
+      "recall_at_k": 0.8875,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "constraint_hit_rate": 1.0
+    }
+  },
   "queries": [
     {
       "query": "Find founders in San Francisco",

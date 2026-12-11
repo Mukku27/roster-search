@@ -9,8 +9,7 @@ from __future__ import annotations
 
 from .facets import INTENT_GROUPS, LOCATION_GROUPS, SKILL_GROUPS
 from .models import ActorDocument, FeatureHit, ParsedQuery
-from .text import normalize_text, tokenize
-
+from .text import contains_term, normalize_text, tokenize
 
 LOCATION_WEIGHT = 0.12
 COMPANY_WEIGHT = 0.14
@@ -79,10 +78,10 @@ def company_name_matches(requested_company: str, actor_company: str) -> bool:
 def company_in_employment_context(requested_company: str, text: str) -> bool:
     requested = normalize_text(requested_company)
     actual = normalize_text(text)
-    if not requested or requested not in tokenize(actual):
+    if not requested or not contains_term(actual, requested):
         return False
     return any(
-        marker in actual
+        contains_term(actual, marker)
         for marker in (
             f"at {requested}",
             f"ex {requested}",

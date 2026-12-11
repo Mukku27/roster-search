@@ -2,11 +2,19 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Any
 
 import pytest
 
 from roster.embeddings import HashingEmbedder, get_embedder, load_or_create_embeddings
-from roster.openrouter import OpenRouterClient, OpenRouterConfig, OpenRouterError, load_dotenv, parse_env_value
+from roster.openrouter import (
+    OpenRouterClient,
+    OpenRouterConfig,
+    OpenRouterError,
+    load_dotenv,
+    parse_env_value,
+    should_send_input_type,
+)
 from roster.ranker import cosine_similarity
 
 
@@ -107,13 +115,13 @@ def test_openrouter_client_parses_embedding_vectors(monkeypatch: pytest.MonkeyPa
         def read(self) -> bytes:
             return json.dumps({"data": [{"embedding": [0.1, 0.2]}, {"embedding": [0.3, 0.4]}]}).encode()
 
-        def __enter__(self) -> "FakeResponse":
+        def __enter__(self) -> FakeResponse:
             return self
 
-        def __exit__(self, *args: object) -> bool:
-            return False
+        def __exit__(self, *_args: object) -> None:
+            return None
 
-    def fake_urlopen(request, timeout=0):  # type: ignore[no-untyped-def]
+    def fake_urlopen(request: Any, timeout: int = 0) -> FakeResponse:
         del timeout
         captured["url"] = request.full_url
         captured["body"] = json.loads(request.data.decode())
@@ -122,12 +130,92 @@ def test_openrouter_client_parses_embedding_vectors(monkeypatch: pytest.MonkeyPa
 
     monkeypatch.setattr("roster.openrouter.urlopen", fake_urlopen)
     client = OpenRouterClient(
-        OpenRouterConfig(api_key="test-key", embedding_model="openai/text-embedding-3-small")
+        OpenRouterConfig(
+            api_key="test-key",
+            embedding_model="openai/text-embedding-3-small",
+            send_input_type="true",
+        )
     )
 
     vectors = client.embeddings(["query text", "document text"], input_type="search_query")
 
     assert vectors == [[0.1, 0.2], [0.3, 0.4]]
-    assert captured["body"]["input_type"] == "search_query"
+    body = captured["body"]
+    assert isinstance(body, dict)
+    assert body["input_type"] == "search_query"
     assert captured["authorization"] == "Bearer test-key"
     assert str(captured["url"]).endswith("/embeddings")
+
+
+def test_openrouter_omits_input_type_for_openai_models_by_default(monkeypatch: pytest.MonkeyPatch) -> None:
+    captured = _capture_embedding_request(monkeypatch)
+    client = OpenRouterClient(
+        OpenRouterConfig(api_key="test-key", embedding_model="openai/text-embedding-3-small")
+    )
+
+    client.embeddings(["query text"], input_type="search_query")
+
+    assert "input_type" not in captured["body"]
+
+
+def test_openrouter_sends_input_type_for_asymmetric_encoders(monkeypatch: pytest.MonkeyPatch) -> None:
+    captured = _capture_embedding_request(monkeypatch)
+    client = OpenRouterClient(OpenRouterConfig(api_key="test-key", embedding_model="cohere/embed-english-v3.0"))
+
+    client.embeddings(["query text"], input_type="search_query")
+
+    assert captured["body"]["input_type"] == "search_query"
+
+
+def test_openrouter_send_input_type_can_be_forced_on_or_off(monkeypatch: pytest.MonkeyPatch) -> None:
+    forced_on = _capture_embedding_request(monkeypatch)
+    OpenRouterClient(
+        OpenRouterConfig(api_key="test-key", embedding_model="openai/text-embedding-3-small", send_input_type="true")
+    ).embeddings(["query text"], input_type="search_document")
+    assert forced_on["body"]["input_type"] == "search_document"
+
+    forced_off = _capture_embedding_request(monkeypatch)
+    OpenRouterClient(
+        OpenRouterConfig(api_key="test-key", embedding_model="cohere/embed-english-v3.0", send_input_type="false")
+    ).embeddings(["document text"], input_type="search_document")
+    assert "input_type" not in forced_off["body"]
+
+
+def test_openrouter_send_input_type_rejects_an_unknown_mode() -> None:
+    with pytest.raises(OpenRouterError, match="OPENROUTER_SEND_INPUT_TYPE"):
+        should_send_input_type("openai/text-embedding-3-small", "sometimes")
+
+
+def test_openrouter_send_input_type_is_read_from_the_environment(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    monkeypatch.setenv("OPENROUTER_SEND_INPUT_TYPE", "false")
+
+    config = OpenRouterConfig.from_env()
+
+    assert config.send_input_type == "false"
+
+
+def _capture_embedding_request(monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
+    captured: dict[str, Any] = {}
+
+    class FakeResponse:
+        def read(self) -> bytes:
+            return json.dumps({"data": [{"embedding": [0.1, 0.2]}]}).encode()
+
+        def __enter__(self) -> FakeResponse:
+            return self
+
+        def __exit__(self, *_args: object) -> None:
+            return None
+
+    def fake_urlopen(request: Any, timeout: int = 0) -> FakeResponse:
+        del timeout
+        captured["body"] = json.loads(request.data.decode())
+        return FakeResponse()
+
+    monkeypatch.setattr("roster.openrouter.urlopen", fake_urlopen)
+    return captured

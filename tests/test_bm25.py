@@ -45,7 +45,7 @@ def test_duplicate_query_tokens_are_not_counted_twice() -> None:
 def test_normalize_scores_spreads_the_observed_range() -> None:
     assert normalize_scores([2.0, 4.0, 3.0]) == [0.0, 1.0, 0.5]
     assert normalize_scores([0.0, 0.0]) == [0.0, 0.0]
-    assert normalize_scores([1.5, 1.5]) == [1.0, 1.0]
+    assert normalize_scores([1.5, 1.5]) == [0.0, 0.0]
     assert normalize_scores([]) == []
 
 

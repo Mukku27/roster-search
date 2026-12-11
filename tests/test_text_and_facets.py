@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from roster.facets import derive_location_terms, derive_tags, parse_query
-from roster.text import content_tokens, contains_term, normalize_text
+from roster.text import contains_term, content_tokens, normalize_text
 
 
 def test_hyphenated_words_match_spaced_aliases() -> None:

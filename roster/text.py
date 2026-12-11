@@ -6,7 +6,6 @@ import re
 import unicodedata
 from collections.abc import Iterable
 
-
 TOKEN_RE = re.compile(r"[a-z0-9]+")
 
 STOPWORDS = frozenset(

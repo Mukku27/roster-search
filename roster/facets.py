@@ -12,7 +12,6 @@ from collections.abc import Iterable
 from .models import ParsedQuery
 from .text import GENERIC_COMPANIES, STOPWORDS, contains_phrase, contains_term, normalize_text, tokenize
 
-
 FINTECH_COMPANIES = frozenset(
     {
         "affirm",
